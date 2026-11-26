@@ -57,6 +57,15 @@ export const STYLES = `
   .card .name { grid-column: 1; font-size: 13px; color: #292524; }
   .card .pct { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-weight: 800; font-size: 16px; }
   .card .hint { grid-column: 1 / span 2; font-size: 12px; color: #57534e; }
+  .card dl.fields { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 4px 0 8px; }
+  .card dl.fields dt { font-size: 12px; font-weight: 700; color: #57534e; }
+  .card dl.fields dd { margin: 0; font-size: 13px; color: #292524; }
+  .card p.small { font-size: 12px; color: #78716c; }
+  .card .actions { display: flex; gap: 8px; }
+  .card .actions button { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid #0f766e;
+    background: #fff; color: #0f766e; font-weight: 700; cursor: pointer; }
+  .card .actions button.primary { background: #0f766e; color: #fff; }
+  .card .actions button:disabled { opacity: 0.5; cursor: default; }
   .pct.low { color: #be123c; } .pct.warn { color: #b45309; } .pct.ok { color: #047857; } .pct.none { color: #78716c; }
   .card a { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: #0f766e; }
 

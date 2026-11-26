@@ -136,14 +136,21 @@ async def turn(session_id: str, body: TurnIn, request: Request) -> StreamingResp
     async def events() -> AsyncIterator[bytes]:
         turn_id = uuid.uuid4().hex[:12]
         started = time.perf_counter()
+        pending_store = request.app.state.pending
         state = await graph.ainvoke(
             {
                 "text": body.text,
                 "api_token": session.api_token,
                 "first_name": session.first_name,
                 "page_id": body.page_id or session.page_id,
+                "pending": await pending_store.get(session_id),
             }
         )
+        # A Do action waiting for details or a yes survives to the next turn; else it's cleared.
+        if state.get("pending"):
+            await pending_store.put(session_id, state["pending"])
+        else:
+            await pending_store.clear(session_id)
         reply = state["reply"]
         first_sentence_ms = round((time.perf_counter() - started) * 1000)
         for sentence in reply.sentences:

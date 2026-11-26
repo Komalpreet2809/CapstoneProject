@@ -1,0 +1,227 @@
+"""Do, end to end through the turn API: nothing is written until a clear yes (rule 2), the
+write carries one idempotency key (rule 3), a similar open request is offered first (rule 7).
+
+A fake Mini UMS records every write it receives.
+"""
+
+import json
+from datetime import timedelta
+from typing import Any
+
+import httpx
+import pytest
+from fakeredis import FakeAsyncRedis
+
+from orchestrator.actions import block_from, complaint_from, leave_from, room_from
+from orchestrator.dates import campus_now
+from orchestrator.intent import RulesClassifier
+from orchestrator.main import create_app
+from orchestrator.settings import Settings
+
+TOKEN = "student-token"
+KEY = {"X-Internal-Key": "test-key"}
+PROFILE = {"reg_no": "24100001", "name": "Aarav Mehta", "hostel_block": "BH-3", "room": "412"}
+SIMILAR = {"number": "10019", "speakable": "1 0 0 1 9", "request_id": "ITS/Nov-26/10019",
+           "title": "Wi-Fi keeps disconnecting"}  # fmt: skip
+
+
+class FakeUms:
+    def __init__(self) -> None:
+        self.writes: list[tuple[str, dict[str, Any], str]] = []
+        self.duplicate = False
+
+    def handle(self, request: httpx.Request) -> httpx.Response:
+        if request.headers.get("Authorization") != f"Bearer {TOKEN}" and request.method == "POST":
+            return httpx.Response(401, json={"detail": "Session expired"})
+        path = request.url.path
+        if path == "/me":
+            return httpx.Response(200, json=PROFILE)
+        if path == "/catalogue/rms":
+            return httpx.Response(200, json={"declarations": {"version": "2026-11"}})
+        if request.method == "POST":
+            body = json.loads(request.content)
+            key = request.headers["Idempotency-Key"]
+            replay = any(k == key for _, _, k in self.writes)
+            self.writes.append((path, body, key))
+            if path == "/me/tickets":
+                if self.duplicate and not body.get("allow_duplicate"):
+                    return httpx.Response(409, json={"detail": "similar", "similar": SIMILAR})
+                ticket = {"number": "12107", "speakable": "1 2 1 0 7",
+                          "request_id": "HST/Nov-26/12107", "title": body["title"]}  # fmt: skip
+                return httpx.Response(200 if replay else 201, json=ticket)
+            if path == "/me/hostel-leaves":
+                if body["from_date"] < campus_now().date().isoformat():
+                    return httpx.Response(422, json={"detail": "Leave cannot start in the past"})
+                leave = {"id": 7, "from_date": body["from_date"], "to_date": body["to_date"]}
+                return httpx.Response(201, json=leave | {"days": 3})
+        return httpx.Response(404)
+
+
+@pytest.fixture
+def ums() -> FakeUms:
+    return FakeUms()
+
+
+@pytest.fixture
+def client(ums: FakeUms) -> httpx.AsyncClient:
+    app = create_app(
+        Settings(internal_api_key="test-key"),
+        checks={},
+        redis=FakeAsyncRedis(),
+        ums_transport=httpx.MockTransport(ums.handle),
+        classifier=RulesClassifier(),
+    )
+    return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test")
+
+
+async def session(client: httpx.AsyncClient) -> str:
+    response = await client.post("/sessions", json={"api_token": TOKEN}, headers=KEY)
+    sid: str = response.json()["session_id"]
+    return sid
+
+
+async def say(client: httpx.AsyncClient, sid: str, text: str) -> tuple[str, dict[str, Any]]:
+    response = await client.post(f"/sessions/{sid}/turns", json={"text": text}, headers=KEY)
+    events = [json.loads(line) for line in response.text.splitlines() if line.strip()]
+    spoken = " ".join(e["text"] for e in events if e["type"] == "sentence")
+    card = next(e["card"] for e in events if e["type"] == "card")
+    return spoken, card
+
+
+async def test_complaint_is_read_back_and_written_only_after_yes(
+    client: httpx.AsyncClient, ums: FakeUms
+) -> None:
+    sid = await session(client)
+    spoken, card = await say(client, sid, "Log a complaint, the fan in my room is not working")
+    assert spoken.startswith("I'll log a Hostel request, Electrical, for BH-3 room 412:")
+    assert "accept the RMS declarations" in spoken
+    assert card["kind"] == "confirm"
+    assert ums.writes == []  # read-back only
+
+    spoken, _ = await say(client, sid, "hmm")
+    assert spoken.startswith("I haven't done anything yet.")
+    assert ums.writes == []  # unclear is never a yes
+
+    spoken, card = await say(client, sid, "yes")
+    assert spoken.startswith("Done. Your request number is 1 2 1 0 7.")
+    [(path, body, key)] = ums.writes
+    assert path == "/me/tickets"
+    assert body["category"] == "HOSTEL" and body["sub_category"] == "Electrical"
+    assert (body["block"], body["room"]) == ("BH-3", "412")
+    assert body["declaration_version"] == "2026-11" and body["channel"] == "voice"
+    assert key.startswith("voice-")
+
+    spoken, _ = await say(client, sid, "yes")  # nothing pending any more
+    assert len(ums.writes) == 1
+
+
+async def test_no_cancels_and_two_unclear_answers_drop_the_action(
+    client: httpx.AsyncClient, ums: FakeUms
+) -> None:
+    sid = await session(client)
+    await say(client, sid, "the tap in my washroom is leaking")
+    spoken, _ = await say(client, sid, "nahi")
+    assert spoken == "Okay, I haven't logged the request."
+
+    await say(client, sid, "the tap in my washroom is leaking")
+    await say(client, sid, "what?")
+    spoken, _ = await say(client, sid, "the weather is nice")
+    assert spoken == "Okay, I haven't logged the request."
+    assert ums.writes == []
+
+
+async def test_similar_open_request_is_offered_first(
+    client: httpx.AsyncClient, ums: FakeUms
+) -> None:
+    ums.duplicate = True
+    sid = await session(client)
+    await say(client, sid, "my wifi keeps disconnecting")
+    spoken, card = await say(client, sid, "yes")
+    assert "You already have an open request like this: number 1 0 0 1 9" in spoken
+    assert card["kind"] == "confirm"
+
+    spoken, _ = await say(client, sid, "yes")
+    assert spoken.startswith("Done.")
+    first, second = ums.writes
+    assert first[2] == second[2]  # the same idempotency key for the same action
+    assert second[1]["allow_duplicate"] is True
+
+
+async def test_leave_asks_for_missing_details_then_applies(
+    client: httpx.AsyncClient, ums: FakeUms
+) -> None:
+    sid = await session(client)
+    spoken, _ = await say(client, sid, "I want to apply for hostel leave")
+    assert spoken.startswith("Which dates?")
+    spoken, _ = await say(client, sid, "from friday to sunday")
+    assert spoken == "What's the reason for your leave?"
+    spoken, _ = await say(client, sid, "my cousin's wedding")
+    assert spoken.startswith("I'll apply for hostel leave from ")
+    assert "reason: My cousin's wedding." in spoken
+    assert ums.writes == []
+    spoken, _ = await say(client, sid, "haan")
+    assert spoken.startswith("Done. Your hostel leave for 3 days")
+    [(path, body, _)] = ums.writes
+    assert path == "/me/hostel-leaves" and body["reason"] == "My cousin's wedding"
+
+
+async def test_refused_write_says_so_and_saves_nothing(
+    client: httpx.AsyncClient, ums: FakeUms
+) -> None:
+    sid = await session(client)
+    yesterday = (campus_now().date() - timedelta(days=1)).isoformat()
+    tomorrow = (campus_now().date() + timedelta(days=1)).isoformat()
+    await say(client, sid, f"apply for leave from {yesterday} to {tomorrow} because of a wedding")
+    spoken, _ = await say(client, sid, "yes")
+    assert spoken == (
+        "I couldn't apply for the leave: Leave cannot start in the past. Nothing was saved."
+    )
+
+
+@pytest.mark.parametrize(
+    ("text", "block"),
+    [("BH 3", "BH-3"), ("boys hostel 3", "BH-3"), ("GH-1 room 207", "GH-1"),
+     ("girls hostel 2", "GH-2"), ("block 34 room 201", "Block 34"), ("my room", None)],
+)  # fmt: skip
+def test_block_from(text: str, block: str | None) -> None:
+    assert block_from(text) == block
+
+
+@pytest.mark.parametrize(
+    ("text", "room"), [("room 412", "412"), ("room no. 207", "207"), ("BH-3 412", "412"),
+                       ("my room", None)],
+)  # fmt: skip
+def test_room_from(text: str, room: str | None) -> None:
+    assert room_from(text) == room
+
+
+@pytest.mark.parametrize(
+    ("text", "category", "sub"),
+    [
+        ("the fan is not working", "HOSTEL", "Electrical"),
+        ("wifi keeps disconnecting", "IT", "Wi-Fi"),
+        ("washroom tap leaking", "HOSTEL", "Plumbing"),
+        ("my CA marks are wrong", "ACADEMIC", "Marks Discrepancy"),
+        ("fee payment not updated", "FEE", "Payment Not Updated"),
+        ("log a complaint about something odd", "OTHER", "General Query"),
+    ],
+)
+def test_complaint_category(text: str, category: str, sub: str) -> None:
+    args, _ = complaint_from(text, PROFILE)
+    assert (args["category"], args["sub_category"]) == (category, sub)
+
+
+def test_complaint_location_said_beats_profile_and_missing_is_asked() -> None:
+    args, missing = complaint_from("the light in GH-2 room 118 is broken", PROFILE)
+    assert (args["block"], args["room"], missing) == ("GH-2", "118", None)
+    _, missing = complaint_from("the light is broken", {"hostel_block": None, "room": None})
+    assert missing == "location"
+
+
+def test_leave_dates_and_reason() -> None:
+    today = campus_now().date()
+    args, missing = leave_from("apply for leave tomorrow because I have a doctor visit", today)
+    assert args["from_date"] == args["to_date"] == (today + timedelta(days=1)).isoformat()
+    assert (args["reason"], missing) == ("I have a doctor visit", None)
+    _, missing = leave_from("apply for leave", today)
+    assert missing == "dates"

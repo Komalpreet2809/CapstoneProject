@@ -155,7 +155,7 @@ function mount(): VoiceServeApi {
   }
 
   function card(data: unknown) {
-    log.append(renderCard(data as Card));
+    log.append(renderCard(data as Card, (text) => void ask(text)));
     scroll();
   }
 

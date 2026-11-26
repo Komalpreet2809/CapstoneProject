@@ -1,8 +1,9 @@
 """The agent as a LangGraph state graph (brief §6.4).
 
-classify -> one domain node per Ask feature (attendance, fees, timetable, exams, assignments)
--> reply; every other intent gets a short templated answer. Navigate, confirm and execute
-arrive later in M4; the escalation check after each node in M6.
+classify -> one domain node per feature -> reply; every other intent gets a short templated
+answer. Do (log a request, apply for leave) reads back and waits: while an action is pending,
+the next turn goes to `resume` instead of classify (doing.py). The escalation check after each
+node arrives in M6.
 """
 
 import logging
@@ -12,8 +13,10 @@ from typing import Any, TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from orchestrator import replies
+from orchestrator.actions import PendingAction
 from orchestrator.courses import match_course
 from orchestrator.dates import NOW, campus_now, resolve_after, resolve_day
+from orchestrator.doing import make_do_nodes
 from orchestrator.intent import Classifier, Intent, ReplayMiss
 from orchestrator.navigation import MenuEntry, entries_from_catalogue, match_page
 from orchestrator.replies import Reply
@@ -23,6 +26,8 @@ log = logging.getLogger(__name__)
 
 # Intents with their own domain node; everything else gets a templated answer from `other`.
 ASK_NODES = (
+    "log_request",
+    "apply_leave",
     "navigate",
     "request_status",
     "leave_status",
@@ -41,6 +46,7 @@ class TurnState(TypedDict, total=False):
     page_id: str | None
     intent: Intent
     reply: Reply
+    pending: PendingAction | None  # a Do action waiting for details or a yes (doing.py)
 
 
 def build_graph(classifier: Classifier, ums: MiniUms) -> Any:
@@ -222,11 +228,18 @@ def build_graph(classifier: Classifier, ums: MiniUms) -> Any:
         "assignments": assignments,
         "other": other,
     }
+    do_nodes = make_do_nodes(ums)
+    nodes.update(do_nodes)
+
+    def start(state: TurnState) -> str:
+        # A pending Do action takes the next turn: its missing detail or the yes/no answer.
+        return "resume" if state.get("pending") else "classify"
+
     graph = StateGraph(TurnState)
     graph.add_node("classify", classify)
     for name, node in nodes.items():
         graph.add_node(name, node)
         graph.add_edge(name, END)
-    graph.add_edge(START, "classify")
-    graph.add_conditional_edges("classify", route, {n: n for n in nodes})
+    graph.add_conditional_edges(START, start, {"resume": "resume", "classify": "classify"})
+    graph.add_conditional_edges("classify", route, {n: n for n in nodes if n != "resume"})
     return graph.compile()

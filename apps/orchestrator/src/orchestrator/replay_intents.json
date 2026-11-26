@@ -10,6 +10,6 @@
   "What's my next class?": {"intent": "timetable", "after": "now"},
   "When is my next exam?": {"intent": "exams"},
   "Do I have any pending assignments?": {"intent": "assignments"},
-  "Log a complaint about the fan": {"intent": "unsupported", "feature": "RMS requests"},
+  "Log a complaint about the fan": {"intent": "log_request"},
   "Tell me a joke": {"intent": "out_of_scope"}
 }

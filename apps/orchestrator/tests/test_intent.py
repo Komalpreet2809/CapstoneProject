@@ -36,8 +36,8 @@ from voiceserve_common.budget import BudgetExceeded, BudgetGuard
         ("Where is my seat for CSE326?", "exams", None),
         ("Do I have any pending assignments?", "assignments", None),
         ("When is my assignment due?", "assignments", None),
-        ("Log a complaint about the fan", "unsupported", None),
-        ("Apply for hostel leave", "unsupported", None),
+        ("Log a complaint about the fan", "log_request", None),
+        ("Apply for hostel leave", "apply_leave", None),
         ("What can you do?", "help", None),
         ("Tell me a joke", "out_of_scope", None),
         ("Who won the cricket match", "out_of_scope", None),
@@ -51,8 +51,8 @@ async def test_rules(text: str, intent: str, course: str | None) -> None:
 
 
 async def test_rules_name_the_unsupported_feature() -> None:
-    result = await RulesClassifier().classify("Apply for hostel leave on Friday")
-    assert result.feature == "hostel leave"
+    result = await RulesClassifier().classify("What are the hostel rules?")
+    assert (result.intent, result.feature) == ("unsupported", "university policies")
 
 
 @pytest.mark.parametrize(
@@ -209,8 +209,8 @@ async def test_rules_attendance_rank(text: str, rank: str | None, course: str | 
         ("any update on HST/Nov-26/10019", "request_status", "10019"),
         ("is my hostel leave approved?", "leave_status", None),
         ("status of my hostel leave request", "leave_status", None),
-        ("Log a complaint about the fan", "unsupported", None),
-        ("Apply for hostel leave", "unsupported", None),
+        ("Log a complaint about the fan", "log_request", None),
+        ("Apply for hostel leave", "apply_leave", None),
     ],
 )
 async def test_rules_tracking(text: str, intent: str, number: str | None) -> None:

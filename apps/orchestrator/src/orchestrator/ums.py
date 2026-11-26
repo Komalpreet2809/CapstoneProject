@@ -94,3 +94,41 @@ class MiniUms:
     async def hostel_leaves(self, token: str) -> list[dict[str, Any]]:
         result: list[dict[str, Any]] = await self._get("/me/hostel-leaves", token)
         return result
+
+    async def _post(
+        self, path: str, token: str, body: dict[str, Any], key: str
+    ) -> tuple[int, dict[str, Any]]:
+        """POST a write; return (status, body) so the caller can tell created from replayed,
+        duplicate or refused. Only transport failures and 5xx raise."""
+        try:
+            response = await self._client.post(
+                path,
+                json=body,
+                headers={"Authorization": f"Bearer {token}", "Idempotency-Key": key},
+            )
+        except httpx.HTTPError as exc:
+            raise UmsUnavailable(type(exc).__name__) from exc
+        if response.status_code == 401:
+            raise UmsUnauthorized
+        if response.status_code >= 500:
+            raise UmsUnavailable(f"HTTP {response.status_code}")
+        return response.status_code, response.json()
+
+    async def create_ticket(
+        self, token: str, body: dict[str, Any], key: str
+    ) -> tuple[int, dict[str, Any]]:
+        return await self._post("/me/tickets", token, body, key)
+
+    async def apply_leave(
+        self, token: str, body: dict[str, Any], key: str
+    ) -> tuple[int, dict[str, Any]]:
+        return await self._post("/me/hostel-leaves", token, body, key)
+
+    async def declaration_version(self) -> str:
+        try:
+            response = await self._client.get("/catalogue/rms")
+            response.raise_for_status()
+        except httpx.HTTPError as exc:
+            raise UmsUnavailable(type(exc).__name__) from exc
+        version: str = response.json()["declarations"]["version"]
+        return version

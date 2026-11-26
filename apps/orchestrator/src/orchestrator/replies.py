@@ -11,7 +11,7 @@ from datetime import date, time
 from typing import Any
 
 from orchestrator.courses import CourseMatch, spoken_code
-from orchestrator.dates import spoken_day, spoken_time
+from orchestrator.dates import spoken_date, spoken_day, spoken_time
 from orchestrator.navigation import MenuEntry, NavMatch
 
 ATTENDANCE_LINK = {"href": "/attendance", "label": "Open attendance"}
@@ -197,7 +197,7 @@ def help_reply() -> Reply:
     s = [
         "I can tell you your attendance, fee dues, timetable, exams and seating, "
         "and pending assignments.",
-        "Requests and hostel leave are coming soon.",
+        "I can also log a complaint, apply for hostel leave, track them, and open any page.",
     ]
     return Reply(s, _message("What I can do", " ".join(s)))
 
@@ -239,6 +239,124 @@ TIMETABLE_LINK = {"href": "/m/time-table", "label": "Open time table"}
 EXAMS_LINK = {"href": "/m/exam-date-sheet", "label": "Open date sheet"}
 ASSIGNMENTS_LINK = {"href": "/m/pending-assignments", "label": "Open assignments"}
 SPOKEN_LIMIT = 4  # beyond this, rows go on the card only
+
+
+# --- Do: read-back, confirmation and results (rule 2) -------------------------------------------
+# What is read back is exactly what will be sent: the same dict, rendered here.
+
+CONFIRM_HINT = "Say yes to go ahead, or no to cancel."
+
+
+def _confirm_card(title: str, rows: list[tuple[str, str]], note: str) -> dict[str, Any]:
+    return {
+        "kind": "confirm",
+        "title": title,
+        "rows": [{"label": k, "value": v} for k, v in rows],
+        "note": note,
+        "actions": [{"label": "Confirm", "say": "yes"}, {"label": "Change", "say": "change"}],
+    }
+
+
+def ticket_readback(args: dict[str, Any], category_label: str) -> Reply:
+    where = f" for {args['block']} room {args['room']}" if args.get("block") else ""
+    s = [
+        f"I'll log a {category_label} request, {args['sub_category']},{where}: "
+        f"{args['description']}.",
+        "By confirming, you accept the RMS declarations.",
+        f"Shall I go ahead? {CONFIRM_HINT}",
+    ]
+    rows = [("Category", f"{category_label} › {args['sub_category']}")]
+    if args.get("block"):
+        rows.append(("Location", f"{args['block']}, room {args['room']}"))
+    rows.append(("Description", args["description"]))
+    note = "Confirming accepts the RMS declarations shown on the Log Request page."
+    return Reply(s, _confirm_card("Log this request?", rows, note))
+
+
+def leave_readback(args: dict[str, Any], today: date) -> Reply:
+    start, end = date.fromisoformat(args["from_date"]), date.fromisoformat(args["to_date"])
+    if start == end:
+        when = spoken_day(start, today)
+    else:
+        first = spoken_day(start, today).removeprefix("on ")
+        when = f"from {first} to {spoken_day(end, today).removeprefix('on ')}"
+    s = [
+        f"I'll apply for hostel leave {when}, reason: {args['reason']}.",
+        f"Shall I go ahead? {CONFIRM_HINT}",
+    ]
+    rows = [
+        ("From", spoken_date(start)),
+        ("To", spoken_date(end)),
+        ("Reason", args["reason"]),
+    ]
+    return Reply(s, _confirm_card("Apply for hostel leave?", rows, "Your warden approves it."))
+
+
+def ask_slot(slot: str) -> Reply:
+    question = {
+        "location": "Which block and room is it? For example, BH 3, room 412.",
+        "description": "What's the problem? Describe it in a sentence.",
+        "dates": "Which dates? For example, from Friday to Sunday, or just tomorrow.",
+        "reason": "What's the reason for your leave?",
+    }[slot]
+    return Reply([question], _message("One more detail", question))
+
+
+def not_confirmed() -> Reply:
+    s = ["I haven't done anything yet.", CONFIRM_HINT]
+    return Reply(s, _message("Waiting for your answer", " ".join(s)))
+
+
+def cancelled(kind: str) -> Reply:
+    what = "logged the request" if kind == "ticket" else "applied for leave"
+    s = [f"Okay, I haven't {what}."]
+    return Reply(s, _message("Cancelled", s[0]))
+
+
+def change_request(kind: str) -> Reply:
+    s = [
+        "Okay, let's change it.",
+        "Tell me the request again with the right details."
+        if kind == "ticket"
+        else "Tell me the leave again, with the dates and the reason.",
+    ]
+    return Reply(s, _message("Change", " ".join(s)))
+
+
+def ticket_created(t: dict[str, Any]) -> Reply:
+    s = [
+        f"Done. Your request number is {t['speakable']}.",
+        f"The full request ID is {t['request_id']}. You can follow it in RMS History.",
+    ]
+    items = [_item("Request ID", t["request_id"], t["title"], "ok")]
+    return Reply(s, _list("Request logged", s[0], items, RMS_HISTORY_LINK))
+
+
+def duplicate_offer(similar: dict[str, Any]) -> Reply:
+    s = [
+        f"You already have an open request like this: number {similar['speakable']}, "
+        f"{similar['title']}.",
+        f"Shall I log a new one anyway? {CONFIRM_HINT}",
+    ]
+    rows = [("Open request", similar["request_id"]), ("Title", similar["title"])]
+    return Reply(s, _confirm_card("Log a second request?", rows, "No new request is logged yet."))
+
+
+def leave_applied(leave: dict[str, Any], today: date) -> Reply:
+    start = date.fromisoformat(leave["from_date"])
+    days = leave["days"]
+    s = [
+        f"Done. Your hostel leave for {days} day{'s' if days != 1 else ''}, starting "
+        f"{spoken_day(start, today).removeprefix('on ')}, is applied and pending approval."
+    ]
+    return Reply(s, _list("Leave applied", s[0], [], LEAVE_LINK))
+
+
+def write_refused(detail: str, kind: str) -> Reply:
+    what = "log the request" if kind == "ticket" else "apply for the leave"
+    s = [f"I couldn't {what}: {detail.rstrip('.')}.", "Nothing was saved."]
+    link = RMS_HISTORY_LINK if kind == "ticket" else LEAVE_LINK
+    return Reply(s, _message("Not saved", " ".join(s), link))
 
 
 # --- Track: requests and hostel leave -------------------------------------------------------

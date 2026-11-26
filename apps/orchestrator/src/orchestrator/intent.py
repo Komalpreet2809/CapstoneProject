@@ -26,6 +26,8 @@ from voiceserve_common.pricing import llm_cost
 log = logging.getLogger(__name__)
 
 IntentName = Literal[
+    "log_request",
+    "apply_leave",
     "navigate",
     "request_status",
     "leave_status",
@@ -64,6 +66,8 @@ class Intent(BaseModel):
 
     intent: IntentName = Field(
         description=(
+            "log_request: they want to log a new RMS request or complaint (something broken, "
+            "an issue to report). apply_leave: they want to apply for hostel leave. "
             "request_status: the status of one of their RMS requests or complaints. "
             "leave_status: the status of their hostel leave. "
             "navigate: open a page of the portal (open, go to, take me to). "
@@ -147,8 +151,6 @@ _ASK: tuple[tuple[re.Pattern[str], IntentName], ...] = (
 )
 # Other UMS features that arrive later in M4/M5, with the name the reply uses.
 _FEATURES: tuple[tuple[re.Pattern[str], str], ...] = (
-    (re.compile(r"\b(rms|complaint|ticket|request)\b", re.I), "RMS requests"),
-    (re.compile(r"\b(hostel\s+leave|leave|outing)\b", re.I), "hostel leave"),
     (re.compile(r"\b(rule|rules|policy|policies)\b", re.I), "university policies"),
 )
 _CODE = re.compile(r"\b[A-Za-z]{2,4}\s*-?\s*\d{3}\b")
@@ -162,6 +164,23 @@ _NOT_A_COURSE = {
     "this semester", "this term", "any of my", "all of my", "my courses", "all courses",
 }  # fmt: skip
 
+
+# Do: "log a complaint about the fan", "the tap in my washroom is leaking",
+# "apply for hostel leave from Friday to Sunday".
+_LOG_REQUEST = re.compile(
+    r"\b(log|raise|file|register|lodge|make|create|submit)\s+(a\s+|an\s+)?(new\s+)?(rms\s+)?"
+    r"(complaint|request|ticket)\b|\bcomplain(ing)?\s+about\b",
+    re.IGNORECASE,
+)
+_BROKEN = re.compile(
+    r"\b(not working|isn'?t working|stopped working|broken|leaking|damaged|not cleaned|"
+    r"keeps disconnecting|no signal)\b",
+    re.IGNORECASE,
+)
+_APPLY_LEAVE = re.compile(
+    r"\b(apply|applying|want|need|take|request)\b.{0,20}\bleave\b|\bleave application\b",
+    re.IGNORECASE,
+)
 
 # Track: "status of my latest complaint", "what happened to request 1 0 0 1 9".
 _TRACK = re.compile(
@@ -233,6 +252,10 @@ class RulesClassifier:
             return Intent(intent="navigate", target=nav.group(1).strip())
         if _LEAVE_WORD.search(text) and _LEAVE_STATUS.search(text):
             return Intent(intent="leave_status")
+        if _APPLY_LEAVE.search(text):
+            return Intent(intent="apply_leave")
+        if _LOG_REQUEST.search(text) or _BROKEN.search(text):
+            return Intent(intent="log_request")
         tracking, number = _TRACK.search(text), _NUMBER.search(text)
         if ((tracking or number) and _REQUEST_WORD.search(text)) or (tracking and number):
             return Intent(intent="request_status", number=request_number(text))

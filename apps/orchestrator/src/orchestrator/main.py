@@ -13,6 +13,7 @@ import httpx
 import redis.asyncio as aioredis
 from fastapi import FastAPI
 
+from orchestrator.actions import PendingStore
 from orchestrator.api import router
 from orchestrator.graph import build_graph
 from orchestrator.intent import (
@@ -86,6 +87,7 @@ def create_app(
     app.state.redis = redis
     app.state.ums = ums
     app.state.sessions = SessionStore(redis, settings.session_ttl_seconds)
+    app.state.pending = PendingStore(redis)
     app.state.graph = build_graph(classifier, ums)
     app.state.log = log
     app.include_router(

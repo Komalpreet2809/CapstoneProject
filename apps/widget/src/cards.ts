@@ -28,7 +28,14 @@ export type Card =
       link?: { href: string; label: string };
     }
   | { kind: "message"; title: string; body: string; link?: { href: string; label: string } }
-  | { kind: "navigate"; title: string; body: string; href: string };
+  | { kind: "navigate"; title: string; body: string; href: string }
+  | {
+      kind: "confirm";
+      title: string;
+      rows: { label: string; value: string }[];
+      note: string;
+      actions: { label: string; say: string }[];
+    };
 
 /** How long the spoken "Opening …" gets before the page changes. */
 export const NAVIGATE_DELAY_MS = 1200;
@@ -56,7 +63,11 @@ function safeHref(href: string): string | null {
   return /^\/(?![/\\])/.test(href) ? href : null;
 }
 
-export function renderCard(card: Card): HTMLElement {
+/**
+ * `onSay` sends a reply as if the student had said it (the confirm card's buttons).
+ * The card never writes anything itself: "yes" goes back through the same turn as speech.
+ */
+export function renderCard(card: Card, onSay?: (text: string) => void): HTMLElement {
   const box = el("section", "card");
   box.setAttribute("aria-label", card.title);
   box.append(el("h3", undefined, card.title));
@@ -89,6 +100,23 @@ export function renderCard(card: Card): HTMLElement {
       }
       box.append(list);
     }
+  } else if (card.kind === "confirm") {
+    const list = el("dl", "fields");
+    for (const row of card.rows) {
+      list.append(el("dt", undefined, row.label), el("dd", undefined, row.value));
+    }
+    box.append(list, el("p", "small", card.note));
+    const buttons = el("div", "actions");
+    for (const action of card.actions) {
+      const b = el("button", action.say === "yes" ? "primary" : undefined, action.label);
+      b.type = "button";
+      b.addEventListener("click", () => {
+        buttons.querySelectorAll("button").forEach((x) => (x.disabled = true)); // answer once
+        onSay?.(action.say);
+      });
+      buttons.append(b);
+    }
+    box.append(buttons);
   } else if (card.kind === "navigate") {
     box.append(el("p", undefined, card.body));
     const href = safeHref(card.href);
