@@ -27,6 +27,8 @@ log = logging.getLogger(__name__)
 
 IntentName = Literal[
     "navigate",
+    "request_status",
+    "leave_status",
     "attendance",
     "fees",
     "timetable",
@@ -62,6 +64,8 @@ class Intent(BaseModel):
 
     intent: IntentName = Field(
         description=(
+            "request_status: the status of one of their RMS requests or complaints. "
+            "leave_status: the status of their hostel leave. "
             "navigate: open a page of the portal (open, go to, take me to). "
             "attendance: their own attendance, overall or for a course. fees: fee dues or fee "
             "status. timetable: their classes on a day, after a time, or the next class. "
@@ -92,6 +96,10 @@ class Intent(BaseModel):
     target: str | None = Field(
         default=None,
         description="For navigate: the page they want, as said, e.g. 'fee dashboard'; else null.",
+    )
+    number: str | None = Field(
+        default=None,
+        description="For request_status: the request number's digits if they said one, else null.",
     )
     rank: Rank | None = Field(
         default=None,
@@ -155,6 +163,24 @@ _NOT_A_COURSE = {
 }  # fmt: skip
 
 
+# Track: "status of my latest complaint", "what happened to request 1 0 0 1 9".
+_TRACK = re.compile(
+    r"\b(status|update|what happened|progress|resolved|closed|any news)\b", re.IGNORECASE
+)
+_REQUEST_WORD = re.compile(r"\b(requests?|complaints?|tickets?|rms)\b", re.IGNORECASE)
+_NUMBER = re.compile(r"(?<![\d])(?:\d[\s-]?){4}\d(?![\d])")  # 5 digits, spoken apart or not
+_LEAVE_WORD = re.compile(r"\bleave\b", re.IGNORECASE)
+_LEAVE_STATUS = re.compile(
+    r"\b(status|approved?|pending|rejected|sanctioned|accepted|what happened)\b", re.IGNORECASE
+)
+
+
+def request_number(text: str) -> str | None:
+    """'request 1 0 0 1 9' / 'HST/Nov-26/10019' -> '10019'; none said -> None."""
+    match = _NUMBER.search(text)
+    return re.sub(r"\D", "", match.group(0)) if match else None
+
+
 # "open fee dashboard", "take me to the hostel leave page", "go to RMS".
 _NAVIGATE = re.compile(
     r"^\s*(?:please\s+|can you\s+|could you\s+)?"
@@ -205,6 +231,11 @@ class RulesClassifier:
             return Intent(intent="greeting")
         if nav := _NAVIGATE.match(text):
             return Intent(intent="navigate", target=nav.group(1).strip())
+        if _LEAVE_WORD.search(text) and _LEAVE_STATUS.search(text):
+            return Intent(intent="leave_status")
+        tracking, number = _TRACK.search(text), _NUMBER.search(text)
+        if ((tracking or number) and _REQUEST_WORD.search(text)) or (tracking and number):
+            return Intent(intent="request_status", number=request_number(text))
         if _ATTENDANCE.search(text):
             rank = attendance_rank(text)
             if rank is not None and not _CODE.search(text):

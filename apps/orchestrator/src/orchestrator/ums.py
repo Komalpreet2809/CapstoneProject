@@ -18,6 +18,10 @@ class UmsUnavailable(Exception):
     """The Mini UMS API couldn't be reached or answered with an error."""
 
 
+class UmsNotFound(Exception):
+    """The record asked for doesn't exist for this student (404)."""
+
+
 class MiniUms:
     def __init__(self, client: httpx.AsyncClient) -> None:
         self._client = client
@@ -31,6 +35,8 @@ class MiniUms:
             raise UmsUnavailable(type(exc).__name__) from exc
         if response.status_code == 401:
             raise UmsUnauthorized
+        if response.status_code == 404:
+            raise UmsNotFound(path)
         if response.status_code >= 400:
             raise UmsUnavailable(f"HTTP {response.status_code}")
         return response.json()
@@ -72,4 +78,19 @@ class MiniUms:
         result: list[dict[str, Any]] = await self._get(
             "/me/assignments", token, {"status": "pending"}
         )
+        return result
+
+    async def ticket(self, token: str, number: str) -> dict[str, Any]:
+        result: dict[str, Any] = await self._get(f"/me/tickets/{number}", token)
+        return result
+
+    async def latest_ticket(self, token: str) -> dict[str, Any] | None:
+        try:
+            result: dict[str, Any] = await self._get("/me/tickets/latest", token)
+        except UmsNotFound:
+            return None
+        return result
+
+    async def hostel_leaves(self, token: str) -> list[dict[str, Any]]:
+        result: list[dict[str, Any]] = await self._get("/me/hostel-leaves", token)
         return result

@@ -17,12 +17,21 @@ from orchestrator.dates import NOW, campus_now, resolve_after, resolve_day
 from orchestrator.intent import Classifier, Intent, ReplayMiss
 from orchestrator.navigation import MenuEntry, entries_from_catalogue, match_page
 from orchestrator.replies import Reply
-from orchestrator.ums import MiniUms, UmsUnauthorized, UmsUnavailable
+from orchestrator.ums import MiniUms, UmsNotFound, UmsUnauthorized, UmsUnavailable
 
 log = logging.getLogger(__name__)
 
 # Intents with their own domain node; everything else gets a templated answer from `other`.
-ASK_NODES = ("navigate", "attendance", "fees", "timetable", "exams", "assignments")
+ASK_NODES = (
+    "navigate",
+    "request_status",
+    "leave_status",
+    "attendance",
+    "fees",
+    "timetable",
+    "exams",
+    "assignments",
+)
 
 
 class TurnState(TypedDict, total=False):
@@ -80,6 +89,30 @@ def build_graph(classifier: Classifier, ums: MiniUms) -> Any:
         if match.ambiguous:
             return {"reply": replies.page_ambiguous(match)}
         return {"reply": replies.page_not_found(said)}
+
+    async def request_status(state: TurnState) -> dict[str, Any]:
+        token, number = state["api_token"], state["intent"].number
+        try:
+            found = await (ums.ticket(token, number) if number else ums.latest_ticket(token))
+            if found is None:
+                return {"reply": replies.no_requests()}
+            ticket: dict[str, Any] = found
+        except UmsNotFound:
+            return {"reply": replies.request_not_found(number or "")}
+        except UmsUnauthorized:
+            return {"reply": replies.session_ended()}
+        except UmsUnavailable:
+            return {"reply": replies.data_unavailable("requests", replies.RMS_HISTORY_LINK)}
+        return {"reply": replies.request_status(ticket, latest=not number)}
+
+    async def leave_status(state: TurnState) -> dict[str, Any]:
+        rows, failed = await lookup(
+            state,
+            "hostel leave records",
+            replies.LEAVE_LINK,
+            lambda: ums.hostel_leaves(state["api_token"]),
+        )
+        return {"reply": failed or replies.leave_status(rows, campus_now().date())}
 
     async def fees(state: TurnState) -> dict[str, Any]:
         data, failed = await lookup(
@@ -180,6 +213,8 @@ def build_graph(classifier: Classifier, ums: MiniUms) -> Any:
 
     nodes = {
         "navigate": navigate,
+        "request_status": request_status,
+        "leave_status": leave_status,
         "attendance": attendance,
         "fees": fees,
         "timetable": timetable,

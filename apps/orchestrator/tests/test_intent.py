@@ -197,3 +197,27 @@ async def test_rules_extract_assignment_course() -> None:
 async def test_rules_attendance_rank(text: str, rank: str | None, course: str | None) -> None:
     result = await RulesClassifier().classify(text)
     assert (result.intent, result.rank, result.course) == ("attendance", rank, course)
+
+
+@pytest.mark.parametrize(
+    ("text", "intent", "number"),
+    [
+        ("what's the status of my latest request", "request_status", None),
+        ("what happened to my complaint?", "request_status", None),
+        ("status of request 10019", "request_status", "10019"),
+        ("what's the status of request 1 0 0 1 9", "request_status", "10019"),
+        ("any update on HST/Nov-26/10019", "request_status", "10019"),
+        ("is my hostel leave approved?", "leave_status", None),
+        ("status of my hostel leave request", "leave_status", None),
+        ("Log a complaint about the fan", "unsupported", None),
+        ("Apply for hostel leave", "unsupported", None),
+    ],
+)
+async def test_rules_tracking(text: str, intent: str, number: str | None) -> None:
+    result = await RulesClassifier().classify(text)
+    assert (result.intent, result.number) == (intent, number)
+
+
+async def test_a_registration_number_is_not_a_request_number() -> None:
+    result = await RulesClassifier().classify("my reg no is 24100001, what's my attendance")
+    assert result.intent == "attendance"

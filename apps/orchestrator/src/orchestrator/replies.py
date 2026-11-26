@@ -241,6 +241,82 @@ ASSIGNMENTS_LINK = {"href": "/m/pending-assignments", "label": "Open assignments
 SPOKEN_LIMIT = 4  # beyond this, rows go on the card only
 
 
+# --- Track: requests and hostel leave -------------------------------------------------------
+
+RMS_HISTORY_LINK = {"href": "/rms?tab=history", "label": "Open RMS history"}
+LEAVE_LINK = {"href": "/m/hostel-leave", "label": "Open hostel leave"}
+_TICKET_STATUS = {
+    "OPEN": "is open and waiting for the department",
+    "IN_PROGRESS": "is in progress with the department",
+    "CLOSED": "is closed",
+    "REOPENED": "was reopened and is with the department again",
+}
+_LEAVE_STATUS = {
+    "PENDING": "is pending approval",
+    "APPROVED": "has been approved",
+    "REJECTED": "was not approved",
+    "CANCELLED": "was cancelled",
+}
+
+
+def request_status(t: dict[str, Any], latest: bool) -> Reply:
+    which = "Your latest request" if latest else "Request"
+    s = [
+        f"{which}, number {t['speakable']}, {t['title']}, {_TICKET_STATUS[t['status']]}.",
+    ]
+    if t["status"] == "CLOSED" and t.get("closing_remarks"):
+        s.append(f"The department's note: {t['closing_remarks']}")
+    if t.get("can_give_feedback"):
+        s.append("Was your issue resolved? You can give feedback in RMS History.")
+    items = [
+        _item("Request ID", t["request_id"]),
+        _item(
+            "Status",
+            t["status"].replace("_", " ").title(),
+            t["sub_category"],
+            "ok" if t["status"] == "CLOSED" else "warn",
+        ),
+    ]
+    return Reply(s, _list(t["title"], s[0], items, RMS_HISTORY_LINK))
+
+
+def no_requests() -> Reply:
+    s = ["You haven't logged any requests yet."]
+    return Reply(s, _message("RMS", s[0], {"href": "/rms", "label": "Log a request"}))
+
+
+def request_not_found(number: str) -> Reply:
+    spoken = " ".join(number)
+    s = [f"I couldn't find request {spoken} among your requests.", "Please check the number."]
+    return Reply(s, _message("Request not found", " ".join(s), RMS_HISTORY_LINK))
+
+
+def leave_status(leaves: list[dict[str, Any]], today: date) -> Reply:
+    if not leaves:
+        s = ["You don't have any hostel leave applications."]
+        return Reply(s, _list("Hostel leave", s[0], [], LEAVE_LINK))
+    latest = leaves[0]  # the API lists newest first
+    start = date.fromisoformat(latest["from_date"])
+    end = date.fromisoformat(latest["to_date"])
+    if start == end:
+        span = spoken_day(start, today)
+    else:
+        first = spoken_day(start, today).removeprefix("on ")
+        span = f"from {first} to {spoken_day(end, today).removeprefix('on ')}"
+    s = [f"Your latest hostel leave, {span}, {_LEAVE_STATUS[latest['status']]}."]
+    items = [
+        _item(
+            f"{_short_date(date.fromisoformat(r['from_date']))}-"
+            f"{_short_date(date.fromisoformat(r['to_date']))}",
+            r["status"].title(),
+            r["reason"],
+            {"APPROVED": "ok", "PENDING": "warn"}.get(r["status"], "low"),
+        )
+        for r in leaves[:5]
+    ]
+    return Reply(s, _list("Hostel leave", s[0], items, LEAVE_LINK))
+
+
 def navigate(entry: MenuEntry) -> Reply:
     s = [f"Opening {entry.label}."]
     card = {"kind": "navigate", "title": entry.label, "body": entry.path, "href": entry.href}
