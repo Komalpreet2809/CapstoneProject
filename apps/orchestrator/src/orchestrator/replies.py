@@ -260,7 +260,8 @@ def _confirm_card(title: str, rows: list[tuple[str, str]], note: str) -> dict[st
 def ticket_readback(args: dict[str, Any], category_label: str) -> Reply:
     where = f" for {args['block']} room {args['room']}" if args.get("block") else ""
     s = [
-        f"I'll log a {category_label} request, {args['sub_category']},{where}: "
+        f"I'll log {'an' if category_label[0] in 'AEIOU' else 'a'} {category_label} request, "
+        f"{args['sub_category']},{where}: "
         f"{args['description']}.",
         "By confirming, you accept the RMS declarations.",
         f"Shall I go ahead? {CONFIRM_HINT}",

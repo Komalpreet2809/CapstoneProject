@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VoiceServe Weekly Update</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: #1f2933; font-size: 10.5pt; line-height: 1.45; }
+  h1 { font-size: 20pt; margin: 0 0 2px; color: #0f4c5c; }
+  .meta { color: #52606d; margin-bottom: 14px; }
+  h2 { font-size: 13pt; color: #0f4c5c; border-bottom: 1.5px solid #c9d6df; padding-bottom: 3px; margin: 18px 0 8px; break-after: avoid; }
+  p { margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 4px; break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 5px 7px; border-bottom: 1px solid #e4e7eb; }
+  th { background: #f0f4f8; font-weight: 600; }
+  .lead { background: #f0f7f4; border-left: 4px solid #1e7b45; padding: 8px 10px; }
+  ul, ol { margin: 4px 0 4px 18px; padding: 0; break-inside: avoid; }
+  li { margin: 3px 0; }
+  .q { font-style: italic; }
+  .done { color: #1e7b45; font-weight: 600; }
+  .small { color: #52606d; font-size: 9.5pt; }
+  .flow { background: #f8fafc; border: 1px solid #e4e7eb; padding: 8px 10px; }
+</style>
+</head>
+<body>
+
+<h1>VoiceServe: Weekly Update</h1>
+<div class="meta">12 to 26 November 2026 · Last update: 12 November (Milestone 4, part 1)</div>
+
+<p class="lead"><b>Milestone 4 is now built.</b> Besides answering questions, the assistant can now
+<b>open any portal page</b>, <b>track requests</b>, and <b>file a complaint or hostel leave by voice</b>,
+saving it only after the student clearly says "yes".</p>
+
+<h2>1. What's new</h2>
+<table>
+  <tr><th style="width:24%">Feature</th><th style="width:38%">Student says</th><th>Assistant does</th></tr>
+  <tr><td><b>Open pages</b></td><td class="q">"Open fee dashboard"<br>"Take me to hostel leave"</td><td>Says "Opening Fee Dashboard" and opens it (196 menu pages)</td></tr>
+  <tr><td><b>Track requests</b></td><td class="q">"Status of my latest complaint"<br>"Status of request 1 0 0 1 9"</td><td>Reads the request number digit by digit, with its status</td></tr>
+  <tr><td><b>Track leave</b></td><td class="q">"Is my hostel leave approved?"</td><td>Gives the dates and status (pending / approved)</td></tr>
+  <tr><td><b>File a complaint</b></td><td class="q">"Log a complaint, the fan in my room is not working"</td><td>Works out the type (Hostel, Electrical) and room, reads it back, saves on "yes"</td></tr>
+  <tr><td><b>Apply for leave</b></td><td class="q">"Apply for leave from Friday to Sunday because of a wedding"</td><td>Reads back the dates and reason, saves on "yes"</td></tr>
+</table>
+
+<h2>2. How filing works safely</h2>
+<div class="flow">
+<b>Student:</b> "Log a complaint, the fan in my room is not working."<br>
+<b>Assistant:</b> "I'll log a Hostel request, Electrical, for BH-3 room 412: the fan in my room is not working.
+By confirming, you accept the RMS declarations. Shall I go ahead?" <i>(shows a card with Confirm / Change buttons)</i><br>
+<b>Student:</b> "Yes."<br>
+<b>Assistant:</b> "Done. Your request number is 1 2 1 0 7."
+</div>
+<ul>
+  <li><b>Nothing is saved without a clear "yes".</b> "Haan" and "theek hai" also count. "No" cancels. Unclear answers or silence are never taken as yes.</li>
+  <li><b>No double filing:</b> saying "yes" twice still creates only one request.</li>
+  <li><b>No duplicates:</b> if a similar complaint is already open, it offers that one first.</li>
+  <li><b>Asks for missing details,</b> such as the room number or leave dates, instead of guessing.</li>
+</ul>
+
+<h2>3. Numbers</h2>
+<table>
+  <tr><th>Measure</th><th>12 Nov</th><th>26 Nov</th></tr>
+  <tr><td>Things the assistant can do</td><td>5 kinds of questions</td><td>5 questions + open pages + track + file requests</td></tr>
+  <tr><td>Automated tests passing</td><td>355</td><td>448</td></tr>
+  <tr><td>Milestone 4</td><td>1 of 3 parts</td><td class="done">3 of 3 parts built</td></tr>
+</table>
+
+<h2>4. Next</h2>
+<ul>
+  <li>Done this week: a live check of filing on the real app found and fixed 3 small bugs (leave dates, leave reason, wording).</li>
+  <li><b>Milestone 5:</b> Hindi and Hinglish, and answers from university rules with sources.</li>
+</ul>
+
+<h2>5. Need your input</h2>
+<ol>
+  <li>Can we use a small paid budget (capped at $5 a day) for Hindi and Hinglish testing?</li>
+  <li>May we record volunteer students' voices to test accuracy? Is a consent form needed?</li>
+</ol>
+
+<p class="small">Demo login: 24100001 / Demo@1234. All data is synthetic; no real university system or student record is used.</p>
+</body>
+</html>

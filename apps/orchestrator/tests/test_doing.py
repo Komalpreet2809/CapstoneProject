@@ -225,3 +225,26 @@ def test_leave_dates_and_reason() -> None:
     assert (args["reason"], missing) == ("I have a doctor visit", None)
     _, missing = leave_from("apply for leave", today)
     assert missing == "dates"
+
+
+def test_leave_span_from_next_friday_to_next_sunday() -> None:
+    """Found in live testing: on a Friday, 'next Sunday' came before 'next Friday'."""
+    from datetime import date
+
+    friday = date(2026, 12, 4)
+    args, missing = leave_from(
+        "Apply for leave from next friday to next sunday because of my cousin's wedding", friday
+    )
+    assert (args["from_date"], args["to_date"]) == ("2026-12-11", "2026-12-13")
+    assert (args["reason"], missing) == ("my cousin's wedding", None)
+
+
+def test_readback_uses_an_before_vowels() -> None:
+    from orchestrator import replies
+
+    args, _ = complaint_from("my wifi keeps disconnecting", PROFILE)
+    assert replies.ticket_readback(args, "IT Services").text.startswith(
+        "I'll log an IT Services request"
+    )
+    args, _ = complaint_from("the fan is broken", PROFILE)
+    assert replies.ticket_readback(args, "Hostel").text.startswith("I'll log a Hostel request")

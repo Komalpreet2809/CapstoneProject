@@ -95,7 +95,8 @@ def make_do_nodes(ums: MiniUms) -> dict[str, Any]:
             detail = detail[0].get("msg", "the details were not accepted") if detail else None
         return {
             "reply": replies.write_refused(
-                str(detail or "the request was not accepted"), action.kind
+                str(detail or "the request was not accepted").removeprefix("Value error, "),
+                action.kind,
             ),
             "pending": None,
         }

@@ -13,12 +13,12 @@ import json
 import re
 import secrets
 from dataclasses import asdict, dataclass, field
-from datetime import date
+from datetime import date, timedelta
 from typing import Any, Literal
 
 import redis.asyncio as aioredis
 
-from orchestrator.dates import resolve_day
+from orchestrator.dates import WEEKDAYS, resolve_day
 
 Kind = Literal["ticket", "leave"]
 Stage = Literal["slot", "confirm", "duplicate"]
@@ -173,15 +173,19 @@ _ONE_DAY = re.compile(
     r"tomorrow|day after tomorrow)\b|\b(tomorrow|day after tomorrow)\b",
     re.IGNORECASE,
 )
-_REASON = re.compile(r"\b(?:because|since|due to|reason is|as)\s+(.{4,})$", re.IGNORECASE)
+_REASON = re.compile(r"\b(?:because(?:\s+of)?|since|due to|reason is|as)\s+(.{4,})$", re.IGNORECASE)
 
 
 def leave_from(text: str, today: date) -> tuple[dict[str, Any], str | None]:
     args: dict[str, Any] = {"channel": "voice"}
     if span := _SPAN.search(text):
         try:
-            args["from_date"] = resolve_day(span.group(1), today).isoformat()
-            args["to_date"] = resolve_day(span.group(2), today).isoformat()
+            start = resolve_day(span.group(1), today)
+            end = resolve_day(span.group(2), today)
+            # "from next Friday to next Sunday": the end weekday is the one after the start.
+            while end < start and span.group(2).strip().lower().split()[-1] in WEEKDAYS:
+                end += timedelta(days=7)
+            args["from_date"], args["to_date"] = start.isoformat(), end.isoformat()
         except ValueError:
             args.pop("from_date", None)
     elif one := _ONE_DAY.search(text):
