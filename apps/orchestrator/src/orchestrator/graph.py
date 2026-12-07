@@ -21,6 +21,8 @@ from orchestrator.intent import Classifier, Intent, ReplayMiss
 from orchestrator.navigation import MenuEntry, entries_from_catalogue, match_page
 from orchestrator.replies import Reply
 from orchestrator.ums import MiniUms, UmsNotFound, UmsUnauthorized, UmsUnavailable
+from voiceserve_language.detect import detect
+from voiceserve_language.working_form import to_working_form
 
 log = logging.getLogger(__name__)
 
@@ -40,7 +42,9 @@ ASK_NODES = (
 
 
 class TurnState(TypedDict, total=False):
-    text: str
+    text: str  # the English working form the rules and domain nodes read
+    said: str  # exactly what the student said (confirmation answers are read from this)
+    language: str  # this turn's detected language (en, hi, hinglish, pa)
     api_token: str
     first_name: str
     page_id: str | None
@@ -51,13 +55,19 @@ class TurnState(TypedDict, total=False):
 
 def build_graph(classifier: Classifier, ums: MiniUms) -> Any:
     async def classify(state: TurnState) -> dict[str, Any]:
+        said = state["text"]
+        language = detect(said)
+        text = said if language == "en" else to_working_form(said)
         try:
-            intent = await classifier.classify(state["text"])
+            intent = await classifier.classify(text)
         except ReplayMiss:
             log.warning("no replay recording for this utterance")
             intent = Intent(intent="out_of_scope")
-        log.info("classified", extra={"intent": intent.intent, "classifier": classifier.name})
-        return {"intent": intent}
+        log.info(
+            "classified",
+            extra={"intent": intent.intent, "classifier": classifier.name, "language": language},
+        )
+        return {"intent": intent, "text": text, "said": said, "language": language}
 
     def route(state: TurnState) -> str:
         name = state["intent"].intent

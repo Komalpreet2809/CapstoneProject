@@ -31,6 +31,8 @@ extend-exclude = ["apps/mini_ums_web", "apps/dashboard", "apps/widget"]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "ASYNC", "RUF"]
 # The brief's banner text is "Demo – synthetic data" (en dash).
 allowed-confusables = ["–", "›"]
+# Word lists read best as one split string (language/), not one quoted word per line.
+ignore = ["SIM905"]
 
 [tool.ruff.lint.isort]
 known-first-party = [
@@ -73,4 +75,5 @@ testpaths = [
   "apps/mini_ums_api/tests",
   "apps/orchestrator/tests",
   "apps/gateway/tests",
+  "language/tests",
 ]

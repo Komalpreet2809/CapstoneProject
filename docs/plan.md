@@ -349,3 +349,50 @@ gets table-driven tests.
 ### Not in M4
 
 Hindi, Punjabi and Hinglish (M5); rulebook answers (M5); frustration and hand-off (M6).
+
+---
+
+## M5 — Languages and rulebook
+
+**Goal:** students can ask in English, Hindi, Hinglish (Latin or Devanagari script) and
+Punjabi, and get answers in their language; policy questions are answered from the rulebook
+with a citation.
+
+**Done when (brief):** a per-language accuracy table exists; rulebook answers carry citations;
+unanswerable questions fall back.
+
+Everything runs on the free setup (no paid model or speech budget confirmed yet). The LLM
+classifier, when a key is added, gets the same few-shot Hinglish/Punjabi examples; it is not
+required for any of this.
+
+### Part 1 — understanding (language layer, `language/`)
+
+1. **Detection per turn** (script + word lists): `en`, `hi` (Devanagari), `hinglish` (Hindi in
+   Latin script), `pa` (Gurmukhi or Punjabi words). **Sticky session language:** switch after two
+   consecutive turns in a new language, or on an explicit request ("Hindi mein bolo").
+2. **Normalisers** (pure functions, table-driven tests, brief §8): number words (Hindi,
+   Punjabi, English) for rooms and request numbers; relative days (aaj, kal, parso,
+   Hindi/Punjabi weekday names); yes/no (extends the confirmation parser); course codes
+   spoken as letters and Hindi numbers.
+3. **Working form:** the transcript is normalised to an English-keyword form before the rules
+   classifier (strategy `hybrid` by default; `translate` and `native` flags kept for the
+   ablation in M7).
+
+### Part 2 — replies in the student's language
+
+Templates for every reply in Hindi (Devanagari) and Hinglish; Punjabi for the most common
+replies. Numbers and IDs stay exactly as from tool output (rule 4).
+
+### Part 3 — rulebook (`rag/`)
+
+Synthetic policy documents (attendance, examination, hostel), written for this project and
+dated; section-aware chunking; Postgres full-text search (hybrid vector + re-rank is the M7
+ablation and needs an embedding model); answers quote the matching section with document
+name, section and date; below a score threshold: "I'm not sure" + offer an RMS request.
+
+### Tests
+
+Table-driven normaliser tests per language; detection and sticky-language tests; a labelled
+utterance set (EN / HI / Hinglish / PA) with expected intent and entities, scored per language
+into `docs/eval/language_accuracy.md`; rulebook Q&A set with answerable and unanswerable
+questions.

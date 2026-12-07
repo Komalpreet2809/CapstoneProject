@@ -29,6 +29,8 @@ from orchestrator.confirm import parse_confirmation
 from orchestrator.dates import campus_now
 from orchestrator.intent import Intent
 from orchestrator.ums import MiniUms, UmsUnauthorized, UmsUnavailable
+from voiceserve_language.detect import detect
+from voiceserve_language.working_form import to_working_form
 
 log = logging.getLogger(__name__)
 Node = dict[str, Any]
@@ -103,7 +105,11 @@ def make_do_nodes(ums: MiniUms) -> dict[str, Any]:
 
     async def resume(state: dict[str, Any]) -> Node:
         action: PendingAction = state["pending"]
-        text = state["text"]
+        said = state["text"]  # resume runs before classify: this is exactly what was said
+        language = detect(said)
+        # Details (dates, room) are read from the English working form; yes/no from the words
+        # as said, because the confirmation parser knows "haan", "theek hai", "nahi".
+        text = said if language == "en" else to_working_form(said)
         intent = Intent(intent="log_request" if action.kind == "ticket" else "apply_leave")
         if action.stage == "slot":
             if action.kind == "ticket":
@@ -126,7 +132,7 @@ def make_do_nodes(ums: MiniUms) -> dict[str, Any]:
             action.stage, action.missing = "confirm", None
             return {"reply": _readback(action), "pending": action, "intent": intent}
 
-        answer = parse_confirmation(text)
+        answer = parse_confirmation(said)
         if answer == "yes":
             return {**await execute(state, action), "intent": intent}
         if answer == "no":

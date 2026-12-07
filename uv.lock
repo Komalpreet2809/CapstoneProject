@@ -1314,6 +1314,7 @@ dependencies = [
     { name = "tzdata" },
     { name = "uvicorn", extra = ["standard"] },
     { name = "voiceserve-common" },
+    { name = "voiceserve-language" },
 ]
 
 [package.metadata]
@@ -1324,6 +1325,7 @@ requires-dist = [
     { name = "tzdata", specifier = ">=2025.2" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.38" },
     { name = "voiceserve-common", editable = "libs/common" },
+    { name = "voiceserve-language", editable = "language" },
 ]
 
 [[package]]
