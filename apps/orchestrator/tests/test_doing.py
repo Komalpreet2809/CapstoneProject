@@ -248,3 +248,16 @@ def test_readback_uses_an_before_vowels() -> None:
     )
     args, _ = complaint_from("the fan is broken", PROFILE)
     assert replies.ticket_readback(args, "Hostel").text.startswith("I'll log a Hostel request")
+
+
+async def test_another_question_drops_the_pending_action(
+    client: httpx.AsyncClient, ums: FakeUms
+) -> None:
+    sid = await session(client)
+    await say(client, sid, "the fan in my room is not working")
+    spoken, card = await say(client, sid, "what's the status of my latest complaint")
+    assert "haven't done anything" not in spoken
+    assert card["kind"] != "confirm"
+    assert ums.writes == []
+    spoken, _ = await say(client, sid, "yes")  # nothing is pending any more
+    assert ums.writes == []

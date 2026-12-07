@@ -51,6 +51,7 @@ class TurnState(TypedDict, total=False):
     intent: Intent
     reply: Reply
     pending: PendingAction | None  # a Do action waiting for details or a yes (doing.py)
+    reroute: bool  # resume dropped the action for a new question: classify this turn
 
 
 def build_graph(classifier: Classifier, ums: MiniUms) -> Any:
@@ -238,7 +239,7 @@ def build_graph(classifier: Classifier, ums: MiniUms) -> Any:
         "assignments": assignments,
         "other": other,
     }
-    do_nodes = make_do_nodes(ums)
+    do_nodes = make_do_nodes(ums, classifier)
     nodes.update(do_nodes)
 
     def start(state: TurnState) -> str:
@@ -249,7 +250,11 @@ def build_graph(classifier: Classifier, ums: MiniUms) -> Any:
     graph.add_node("classify", classify)
     for name, node in nodes.items():
         graph.add_node(name, node)
-        graph.add_edge(name, END)
+        if name != "resume":
+            graph.add_edge(name, END)
+    graph.add_conditional_edges(
+        "resume", lambda s: "classify" if s.get("reroute") else END, ["classify", END]
+    )
     graph.add_conditional_edges(START, start, {"resume": "resume", "classify": "classify"})
     graph.add_conditional_edges("classify", route, {n: n for n in nodes if n != "resume"})
     return graph.compile()

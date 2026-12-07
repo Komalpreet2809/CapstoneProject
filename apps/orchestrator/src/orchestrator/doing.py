@@ -27,7 +27,7 @@ from orchestrator.actions import (
 )
 from orchestrator.confirm import parse_confirmation
 from orchestrator.dates import campus_now
-from orchestrator.intent import Intent
+from orchestrator.intent import Classifier, Intent
 from orchestrator.ums import MiniUms, UmsUnauthorized, UmsUnavailable
 from voiceserve_language.detect import detect
 from voiceserve_language.working_form import to_working_form
@@ -42,7 +42,14 @@ def _readback(action: PendingAction) -> replies.Reply:
     return replies.leave_readback(action.args, campus_now().date())
 
 
-def make_do_nodes(ums: MiniUms) -> dict[str, Any]:
+# Intents that mean the student has moved on to something else while a read-back waits.
+_OTHER_QUESTIONS = frozenset({
+    "navigate", "request_status", "leave_status", "attendance", "fees", "timetable", "exams",
+    "assignments", "help",
+})  # fmt: skip
+
+
+def make_do_nodes(ums: MiniUms, classifier: Classifier) -> dict[str, Any]:
     async def start_ticket(state: dict[str, Any]) -> Node:
         try:
             profile = await ums.profile(state["api_token"])
@@ -139,6 +146,15 @@ def make_do_nodes(ums: MiniUms) -> dict[str, Any]:
             return {"reply": replies.cancelled(action.kind), "pending": None, "intent": intent}
         if answer == "change":
             return {"reply": replies.change_request(action.kind), "pending": None, "intent": intent}
+        # Not a yes/no but clearly another question ("what's my attendance?"): drop the pending
+        # action, write nothing, and answer the new question (the graph reroutes to classify).
+        try:
+            other = await classifier.classify(text)
+        except Exception:  # a failed classification must never turn into a yes
+            other = Intent(intent="out_of_scope")
+        if other.intent in _OTHER_QUESTIONS:
+            log.info("pending action dropped for a new question", extra={"kind": action.kind})
+            return {"pending": None, "reroute": True}
         if action.reasks >= 1:  # asked twice without a clear answer: drop it, write nothing
             return {"reply": replies.cancelled(action.kind), "pending": None, "intent": intent}
         action.reasks += 1

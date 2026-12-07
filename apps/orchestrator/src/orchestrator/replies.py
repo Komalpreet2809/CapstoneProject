@@ -527,7 +527,8 @@ def fee_for_head(data: dict[str, Any], head: str, today: date) -> Reply:
         when = spoken_day(date.fromisoformat(i["due_date"]), today)
         if i["overdue"]:
             s.append(
-                f"Your {i['head']} has {rupees(i['due'])} rupees pending, overdue since {when}."
+                f"Your {i['head']} has {rupees(i['due'])} rupees pending, overdue since "
+                f"{when.removeprefix('on ')}."
             )
         else:
             s.append(f"Your {i['head']} has {rupees(i['due'])} rupees pending, due {when}.")
