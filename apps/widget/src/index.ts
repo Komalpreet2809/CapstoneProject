@@ -31,7 +31,10 @@ export interface VoiceServeApi {
 interface VoiceServeConfig {
   sessionEndpoint?: string;
   textEndpoint?: string;
+  nudgesEndpoint?: string;
 }
+
+type Nudge = { id: string; kind: string; text: string; ask: string; priority: string };
 
 declare global {
   interface Window {
@@ -47,7 +50,7 @@ type Session = {
   voice_unavailable_reason?: string;
 };
 
-const VERSION = "0.3.0";
+const VERSION = "0.4.0";
 const HOST_ID = "voiceserve-widget";
 
 const MIC_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none"
@@ -75,6 +78,7 @@ function mount(): VoiceServeApi {
   const config = window.VoiceServeConfig ?? {};
   const sessionEndpoint = config.sessionEndpoint ?? "/api/voice/session";
   const textEndpoint = config.textEndpoint ?? "/api/voice/text";
+  const nudgesEndpoint = config.nudgesEndpoint ?? "/api/voice/nudges";
 
   const host = document.createElement("div");
   host.id = HOST_ID;
@@ -82,7 +86,7 @@ function mount(): VoiceServeApi {
   root.innerHTML = `
     <style>${STYLES}</style>
     <button class="fab" type="button" aria-label="Open VoiceServe voice assistant"
-      aria-expanded="false" aria-controls="vs-panel">${MIC_ICON}</button>
+      aria-expanded="false" aria-controls="vs-panel">${MIC_ICON}<span class="badge" hidden></span></button>
     <section id="vs-panel" class="panel" role="dialog" aria-label="VoiceServe assistant" hidden>
       <header>
         <div><div class="title">VoiceServe</div>
@@ -110,6 +114,7 @@ function mount(): VoiceServeApi {
   const input = root.querySelector<HTMLInputElement>("input")!;
   const send = root.querySelector<HTMLButtonElement>(".send")!;
   const closeButton = root.querySelector<HTMLButtonElement>(".close")!;
+  const badge = root.querySelector<HTMLElement>(".badge")!;
 
   let state: WidgetState = "idle";
   let session: Session | null = null;
@@ -182,6 +187,71 @@ function mount(): VoiceServeApi {
       note(UNAVAILABLE[session.voice_unavailable_reason ?? "unavailable"] ?? UNAVAILABLE.unavailable!);
     }
     return session;
+  }
+
+  // --- nudges: proactive reminders behind a badge on the button ---------------------------
+
+  const SEEN_KEY = "voiceserve-nudges-seen";
+  let reminders: Nudge[] = [];
+  let remindersShown = false;
+
+  function seen(): Set<string> {
+    try {
+      return new Set(JSON.parse(sessionStorage.getItem(SEEN_KEY) ?? "[]") as string[]);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function showBadge() {
+    const fresh = reminders.filter((n) => !seen().has(n.id)).length;
+    badge.hidden = fresh === 0;
+    badge.textContent = String(fresh);
+    fab.setAttribute(
+      "aria-label",
+      fresh ? `Open VoiceServe voice assistant, ${fresh} new reminder${fresh === 1 ? "" : "s"}` :
+        "Open VoiceServe voice assistant",
+    );
+  }
+
+  async function loadNudges() {
+    const res = await fetch(nudgesEndpoint, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    }).catch(() => null);
+    if (!res?.ok) return; // signed out or unavailable: no badge
+    reminders = ((await res.json()) as { nudges: Nudge[] }).nudges ?? [];
+    showBadge();
+  }
+
+  function showReminders() {
+    if (remindersShown || reminders.length === 0) return;
+    remindersShown = true;
+    const box = document.createElement("section");
+    box.className = "reminders";
+    box.setAttribute("aria-label", "Reminders");
+    const title = document.createElement("div");
+    title.className = "reminders-title";
+    title.textContent = "Reminders";
+    box.append(title);
+    for (const n of reminders) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `reminder ${n.priority === "high" ? "high" : ""}`;
+      b.textContent = n.text;
+      b.title = `Ask: ${n.ask}`;
+      b.addEventListener("click", () => void ask(n.ask));
+      box.append(b);
+    }
+    log.prepend(box);
+    try {
+      sessionStorage.setItem(SEEN_KEY, JSON.stringify([...seen(), ...reminders.map((n) => n.id)]));
+    } catch {
+      /* storage blocked: the badge just shows again next page */
+    }
+    showBadge();
   }
 
   // --- typed questions ------------------------------------------------------------------
@@ -311,6 +381,7 @@ function mount(): VoiceServeApi {
   fab.addEventListener("click", async () => {
     if (!panel.hidden) return setOpen(false);
     setOpen(true);
+    showReminders();
     const s = await ensureSession();
     if (s?.voice) await toggleTalk(); // voice first: tapping the mic starts listening
     else input.focus();
@@ -335,6 +406,7 @@ function mount(): VoiceServeApi {
   });
 
   setState("idle");
+  void loadNudges();
   return { version: VERSION, open: () => setOpen(true), close: () => setOpen(false) };
 }
 

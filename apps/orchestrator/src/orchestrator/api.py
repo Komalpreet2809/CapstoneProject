@@ -20,7 +20,8 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from orchestrator import replies
+from orchestrator import nudges, replies
+from orchestrator.dates import campus_now
 from orchestrator.localize import SWITCHED, localize
 from orchestrator.replies import Reply
 from orchestrator.sessions import SessionStore, VoiceSession
@@ -119,6 +120,30 @@ async def get_session(session_id: str, request: Request) -> SessionInfo:
         page_id=session.page_id,
         course_titles=sorted({row["course_title"] for row in rows}),
     )
+
+
+class NudgesIn(_In):
+    api_token: str = Field(min_length=10, max_length=200)
+
+
+@router.post("/nudges")
+async def get_nudges(body: NudgesIn, request: Request) -> dict[str, Any]:
+    """Proactive reminders for the widget badge, from the student's own portal data."""
+    ums: MiniUms = request.app.state.ums
+
+    async def safe(load: Any) -> Any:
+        try:
+            return await load
+        except UmsUnauthorized:
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Portal session not valid") from None
+        except Exception:  # one source down shouldn't hide the others
+            return None
+
+    fees = await safe(ums.fees(body.api_token))
+    attendance = await safe(ums.attendance(body.api_token))
+    assignments = await safe(ums.assignments(body.api_token))
+    items = nudges.build(fees, attendance, assignments, campus_now().date())
+    return {"nudges": items}
 
 
 @router.delete("/sessions/{session_id}", status_code=status.HTTP_204_NO_CONTENT)

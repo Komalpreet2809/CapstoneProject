@@ -380,3 +380,38 @@ The brief's pipeline (multilingual embeddings in pgvector, hybrid with full-text
 cross-encoder re-rank) needs an embedding model; it is built and compared against this
 baseline in M7. Hindi and Hinglish questions reach the rulebook through the language layer;
 the quoted rule stays in the document's English.
+
+### D-043 — Frustration: free, explainable signals fused by probabilistic OR
+*M6 · 2026-12-07 · Accepted (re-tuned on the M7 evaluation set)*
+
+Each turn gets three 0-1 signals with no model or paid service: text tone (small negative and
+positive word lists in English, Hindi, Hinglish and Punjabi), lexical urgency ("third time",
+"jaldi", repeated punctuation, capitals) and conversation (consecutive failed turns, the same
+question repeated). They are fused as 1 − Π(1 − sₖ)^(wₖ / max w) with the plan's weights
+(text 0.4, lexical 0.2, conversation 0.3; prosody 0.1 is reserved and contributes 0), so one
+strong signal is enough and the score stays explainable. Escalation: score ≥ 0.65, an
+explicit request for a person, or two failed turns in a row. Safety words bypass the score
+and escalate at once with HIGH priority. A request to change language is never a failure.
+
+### D-044 — Staff desk: hand-off package in Redis, live over SSE, dashboard as BFF
+*M6 · 2026-12-07 · Accepted*
+
+After every turn the orchestrator updates the conversation in Redis and, on escalation,
+stores one hand-off package per conversation (a new safety concern always adds one): a
+three-line summary, extracted details, language, the frustration trace and a suggested next
+step. Events go out on a Redis channel and the orchestrator's internal `/staff/stream` (SSE).
+The staff dashboard is a backend-for-frontend: the browser never holds the internal key; it
+signs staff in with an HMAC-signed cookie (demo accounts `admin` and `viewer`, from env) and
+masks student IDs for viewers on the server, including inside the live stream (rule 11).
+
+### D-045 — Nudges: built by code from the student's own data, behind a badge
+*M6 · 2026-12-07 · Accepted*
+
+When a signed-in page loads, the widget asks the portal for reminders; the portal asks the
+orchestrator with the student's token. Rules: a fee overdue (high) or due within 7 days, a
+course below the attendance line (high; the lowest is named), an assignment due today or
+tomorrow. The text is templated from the API's numbers (rule 4). A badge on the mic button
+counts reminders not yet seen in this browser session; opening the panel lists them, most
+urgent first, and tapping one asks the matching question through the normal turn path. No
+push notifications and nothing stored server-side. The ticket board and analytics are left for
+after M7 unless time allows.

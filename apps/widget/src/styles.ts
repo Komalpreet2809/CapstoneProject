@@ -11,6 +11,21 @@ export const STYLES = `
     box-shadow: 0 6px 20px rgb(0 0 0 / 0.25); transition: transform .15s;
   }
   .fab:hover { background: #115e59; }
+  .badge {
+    position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px;
+    border-radius: 11px; background: #dc2626; color: #fff; font-size: 12px; font-weight: 700;
+    display: grid; place-items: center; border: 2px solid #fff;
+  }
+  .badge[hidden] { display: none; }
+  .reminders { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 12px;
+    background: #fffbeb; border: 1px solid #fcd34d; }
+  .reminders-title { font-size: 12px; font-weight: 700; color: #92400e; text-transform: uppercase;
+    letter-spacing: .04em; }
+  .reminder { text-align: left; font-size: 13px; padding: 8px 10px; border-radius: 8px;
+    border: 1px solid #fde68a; background: #fff; color: #1c1917; cursor: pointer; }
+  .reminder:hover { background: #fef3c7; }
+  .reminder.high { border-color: #fca5a5; border-left: 4px solid #dc2626; }
+  .reminder:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
   .fab:focus-visible, .mic:focus-visible, .send:focus-visible, input:focus-visible {
     outline: 3px solid #f59e0b; outline-offset: 2px;
   }

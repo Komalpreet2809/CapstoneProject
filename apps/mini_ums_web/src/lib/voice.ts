@@ -68,3 +68,22 @@ export async function textTurn(
     signal: AbortSignal.timeout(20000),
   });
 }
+
+export type Nudge = { id: string; kind: string; text: string; ask: string; priority: string };
+
+/** Proactive reminders for the widget badge; an empty list whenever they can't be loaded. */
+export async function nudges(apiToken: string): Promise<Nudge[] | null> {
+  try {
+    const res = await fetch(`${ORCHESTRATOR_URL}/nudges`, {
+      method: "POST",
+      headers: internal,
+      body: JSON.stringify({ api_token: apiToken }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (res.status === 401) return null;
+    if (!res.ok) return [];
+    return ((await res.json()) as { nudges: Nudge[] }).nudges;
+  } catch {
+    return [];
+  }
+}
