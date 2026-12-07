@@ -33,7 +33,7 @@ export default defineConfig({
     { name: "setup", testMatch: /\.setup\.ts$/, use: browser },
     {
       name: "signed-in",
-      testMatch: /(portal|assistant)\.spec\.ts$/,
+      testMatch: /(portal|assistant|handoff)\.spec\.ts$/,
       dependencies: ["setup"],
       use: { ...browser, storageState: HOSTELLER_STATE },
     },

@@ -209,6 +209,10 @@ services:
         gateway_worker=http://livekit:8081/,
         widget=http://widget/health,
         mini_ums_web=http://mini-ums-web:3000/api/health
+      ORCHESTRATOR_URL: http://orchestrator:8000
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-dev-internal-key}
+      STAFF_SESSION_SECRET: ${STAFF_SESSION_SECRET:-dev-staff-session-secret}
+      STAFF_ACCOUNTS: ${STAFF_ACCOUNTS:-admin:Staff@1234:admin,viewer:Staff@1234:viewer}
     ports:
       - "${DASHBOARD_PORT:-3001}:3000"
     healthcheck: *node-healthcheck
