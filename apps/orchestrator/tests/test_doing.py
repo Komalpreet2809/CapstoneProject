@@ -318,3 +318,66 @@ async def test_rulebook_in_hindi_keeps_the_quote_and_numbers(client: httpx.Async
     spoken, _ = await say(client, sid, "What is the fine for late entry in the hostel?")
     assert spoken.startswith("नियमावली (Hostel Rules, सेक्शन 8) के अनुसार:")
     assert "500 rupees" in spoken and "स्रोत: Hostel Rules, जारी 1 जुलाई 2026।" in spoken
+
+
+# --- escalation and hand-off (M6) -------------------------------------------------------------
+
+
+async def staff(client: httpx.AsyncClient, path: str) -> Any:
+    return (await client.get(f"/staff/{path}", headers=KEY)).json()
+
+
+async def test_asking_for_a_person_hands_off(client: httpx.AsyncClient) -> None:
+    sid = await session(client)
+    spoken, card = await say(client, sid, "I want to talk to a real person")
+    assert spoken == "I've passed this to a staff member, who will follow up with you."
+    assert card["title"] == "Passed to staff"
+    [esc] = await staff(client, "escalations")
+    assert (esc["reason"], esc["priority"], esc["status"]) == ("asked_human", "NORMAL", "OPEN")
+    assert esc["summary"][0].startswith("Student asked for a person")
+    assert esc["session_id"] == sid and esc["reg_no"] == "24100001"
+
+
+async def test_safety_words_escalate_as_urgent_in_the_students_language(
+    client: httpx.AsyncClient,
+) -> None:
+    sid = await session(client)
+    await say(client, sid, "Hindi mein bolo")
+    spoken, _ = await say(client, sid, "hostel mein aag lagi hai, jaldi madad karo")
+    assert spoken.startswith("अगर आप खतरे में हैं")
+    [esc] = await staff(client, "escalations")
+    assert (esc["reason"], esc["priority"], esc["language"]) == ("safety", "HIGH", "hi")
+    assert esc["suggested_action"].startswith("Call the student now")
+
+
+async def test_two_failures_hand_off_once(client: httpx.AsyncClient) -> None:
+    sid = await session(client)
+    await say(client, sid, "blorp zibble")
+    spoken, _ = await say(client, sid, "wibble wobble")
+    assert spoken.endswith("I've passed this to a staff member, who will follow up with you.")
+    await say(client, sid, "flim flam")  # already handed off: no second package
+    assert len(await staff(client, "escalations")) == 1
+    [conv] = await staff(client, "conversations")
+    assert conv["turns"] == 3 and conv["escalation_id"]
+
+
+async def test_calm_conversation_is_logged_without_escalating(client: httpx.AsyncClient) -> None:
+    sid = await session(client)
+    await say(client, sid, "open fee dashboard")
+    await say(client, sid, "thanks")
+    assert await staff(client, "escalations") == []
+    detail = await staff(client, f"conversations/{sid}")
+    assert [t["said"] for t in detail["history"]] == ["open fee dashboard", "thanks"]
+
+
+async def test_staff_can_acknowledge(client: httpx.AsyncClient) -> None:
+    sid = await session(client)
+    await say(client, sid, "talk to staff please")
+    [esc] = await staff(client, "escalations")
+    response = await client.post(f"/staff/escalations/{esc['id']}/ack?by=warden", headers=KEY)
+    assert response.json()["status"] == "ACKNOWLEDGED"
+    assert (await staff(client, "escalations"))[0]["acknowledged_by"] == "warden"
+
+
+async def test_staff_routes_need_the_internal_key(client: httpx.AsyncClient) -> None:
+    assert (await client.get("/staff/escalations")).status_code in (401, 403)

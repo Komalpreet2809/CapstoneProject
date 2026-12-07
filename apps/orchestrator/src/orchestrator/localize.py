@@ -242,6 +242,18 @@ RULES: list[tuple[str, Templates, dict[str, Callable[[str, str], str]]]] = [
     (r"Shall I log an RMS request with your question, so the right office can answer\? Say yes to go ahead, or no to cancel\.",
      {"hi": "क्या मैं आपका सवाल RMS रिक्वेस्ट के रूप में दर्ज करूँ, ताकि सही ऑफ़िस जवाब दे सके? हाँ या ना कहें।",
       "hinglish": "Kya main aapka sawaal RMS request ke roop mein daal doon, taaki sahi office jawab de sake? Haan ya nahi bolein."}, {}),
+    # hand-off to staff
+    (r"If you are in danger, call campus security or 112 right now\.",
+     {"hi": "अगर आप खतरे में हैं, तो अभी कैंपस सिक्योरिटी या 112 पर कॉल करें।",
+      "hinglish": "Agar aap khatre mein hain, toh abhi campus security ya 112 par call karein."}, {}),
+    (r"I've alerted staff as urgent, and someone will contact you\.",
+     {"hi": "मैंने स्टाफ़ को तुरंत सूचना दे दी है, कोई आपसे संपर्क करेगा।",
+      "hinglish": "Maine staff ko urgent alert bhej diya hai, koi aapse contact karega."}, {}),
+    (r"I've passed this to a staff member, who will follow up with you\.",
+     {"hi": "मैंने यह बात स्टाफ़ तक पहुँचा दी है, वे आपसे संपर्क करेंगे।",
+      "hinglish": "Maine yeh baat staff tak pahuncha di hai, woh aapse contact karenge."}, {}),
+    (r"I'm sorry this has been frustrating\.",
+     {"hi": "मुझे खेद है कि आपको परेशानी हुई।", "hinglish": "Sorry, aapko pareshani hui."}, {}),
     # general
     (r"Hi (?P<x>[\w ]+)!", {"hi": "नमस्ते {x}!", "hinglish": "Namaste {x}!"}, {}),
     (r"Ask me about your attendance, fees, timetable, exams or assignments\.",

@@ -82,4 +82,5 @@ testpaths = [
   "language/tests",
   "rag/tests",
   "eval/tests",
+  "sentiment/tests",
 ]

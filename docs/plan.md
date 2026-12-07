@@ -412,3 +412,43 @@ Done on the free setup.
   this development set. A held-out set of recorded speech is the real measure (M7).
 - **Tests:** 591 across the project.
 - **Not verified:** spoken Hindi replies (needs an Indian-language TTS and a budget).
+
+---
+
+## M6 — Staff side: frustration, hand-off, dashboard, nudges
+
+**Done when (brief):** an escalation produces a live hand-off card.
+
+### Part 1 — frustration score (`sentiment/`)
+
+Free, explainable signals per turn, each normalised to 0-1 and fused with the PDF's weights
+(text 0.4, lexical 0.2, conversation 0.3; prosody 0.1 is a stretch goal and contributes 0):
+- **lexical urgency:** per-language word lists ("urgent", "third time", "nobody is responding",
+  "jaldi", "kab se", "pareshan") and repeated punctuation/caps;
+- **text tone:** a small negative/positive lexicon (English, Hindi, Hinglish);
+- **conversation:** consecutive failed turns (out of scope, unclear, not found, unavailable),
+  the same question repeated, corrections.
+
+`should_escalate`: score ≥ 0.65, or an explicit request for a human, or two consecutive
+failures. **Safety keywords** (fire, ragging, medical emergency, harassment, self-harm) bypass
+the score and escalate at once with HIGH priority. Table-driven tests; a labelled calm vs
+frustrated set reports precision and recall (tuned again in M7).
+
+### Part 2 — escalation and hand-off (orchestrator)
+
+The check runs after every turn (brief §6.4). The conversation (turns, intents, language,
+score) is kept per session in Redis. On escalation: the student is told a staff member will
+follow up; a hand-off package is stored and published (3-line summary, extracted details,
+language, sentiment trace, suggested next action). Staff endpoints (internal key): list
+conversations, list escalations, acknowledge, and a server-sent event stream.
+
+### Part 3 — staff dashboard
+
+Login (demo staff accounts: admin, viewer); **Live conversations** and **Escalation queue**
+pages updating live over SSE; viewers see masked student IDs (rule 11). Playwright test: an
+escalation in the widget appears as a hand-off card on the dashboard.
+
+### Part 4 — nudges, ticket board, analytics
+
+Widget badge with proactive nudges (fee due soon, attendance below the line, assignment due
+tomorrow); ticket board and analytics as time allows before the M7 feature freeze.

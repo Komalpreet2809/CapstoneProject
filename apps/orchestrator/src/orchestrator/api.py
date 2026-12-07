@@ -20,9 +20,11 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from orchestrator import replies
 from orchestrator.localize import SWITCHED, localize
 from orchestrator.replies import Reply
 from orchestrator.sessions import SessionStore, VoiceSession
+from orchestrator.staff import FAILED_TITLES
 from orchestrator.ums import MiniUms, UmsUnauthorized, UmsUnavailable
 from voiceserve_common import latency
 from voiceserve_language.detect import SessionLanguage, requested_language
@@ -176,6 +178,30 @@ async def turn(session_id: str, body: TurnIn, request: Request) -> StreamingResp
         for key in ("summary", "body"):  # the card's sentence-like text follows the reply
             if isinstance(card.get(key), str):
                 card[key] = localize(card[key], language)
+        # Escalation check after every turn (brief §6.4, rule 8).
+        intent = state["intent"]
+        # A language request ("Hindi mein bolo") is not a failure, even though nothing else matched.
+        failed = not requested_language(body.text) and (
+            intent.intent == "out_of_scope"
+            or str(reply.card.get("title", "")).startswith(FAILED_TITLES)
+        )
+        handoff_package = await request.app.state.staff.after_turn(
+            session_id=session_id,
+            reg_no=session.reg_no,
+            name=session.first_name,
+            said=body.text,
+            reply=" ".join(sentences),
+            intent=intent.intent,
+            language=language,
+            failed=failed,
+            entities=intent.model_dump(exclude={"intent"}),
+        )
+        if handoff_package is not None:
+            notice = replies.handoff(handoff_package["reason"])
+            if handoff_package["reason"] in ("safety", "asked_human"):
+                sentences = []  # the hand-off is the answer
+            sentences += [localize(s, language) for s in notice.sentences]
+            card = dict(notice.card, body=localize(notice.card["body"], language))
         first_sentence_ms = round((time.perf_counter() - started) * 1000)
         for sentence in sentences:
             yield _line({"type": "sentence", "text": sentence})

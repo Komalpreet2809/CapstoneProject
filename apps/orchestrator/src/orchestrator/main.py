@@ -14,7 +14,7 @@ import redis.asyncio as aioredis
 from fastapi import FastAPI
 
 from orchestrator.actions import PendingStore
-from orchestrator.api import router
+from orchestrator.api import require_internal_key, router
 from orchestrator.graph import build_graph
 from orchestrator.intent import (
     Classifier,
@@ -25,6 +25,7 @@ from orchestrator.intent import (
 )
 from orchestrator.sessions import SessionStore
 from orchestrator.settings import Settings
+from orchestrator.staff import StaffDesk, staff_router
 from orchestrator.ums import MiniUms
 from voiceserve_common.budget import BudgetGuard
 from voiceserve_common.health import Check, health_router, http_check, redis_check
@@ -88,6 +89,7 @@ def create_app(
     app.state.ums = ums
     app.state.sessions = SessionStore(redis, settings.session_ttl_seconds)
     app.state.pending = PendingStore(redis)
+    app.state.staff = StaffDesk(redis)
     app.state.graph = build_graph(classifier, ums)
     app.state.log = log
     app.include_router(
@@ -98,4 +100,5 @@ def create_app(
         )
     )
     app.include_router(router)
+    app.include_router(staff_router(require_internal_key))
     return app

@@ -1316,6 +1316,7 @@ dependencies = [
     { name = "voiceserve-common" },
     { name = "voiceserve-language" },
     { name = "voiceserve-rag" },
+    { name = "voiceserve-sentiment" },
 ]
 
 [package.metadata]
@@ -1328,6 +1329,7 @@ requires-dist = [
     { name = "voiceserve-common", editable = "libs/common" },
     { name = "voiceserve-language", editable = "language" },
     { name = "voiceserve-rag", editable = "rag" },
+    { name = "voiceserve-sentiment", editable = "sentiment" },
 ]
 
 [[package]]

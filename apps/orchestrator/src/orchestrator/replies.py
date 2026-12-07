@@ -361,6 +361,25 @@ def write_refused(detail: str, kind: str) -> Reply:
     return Reply(s, _message("Not saved", " ".join(s), link))
 
 
+# --- Hand-off to staff (rule 8) --------------------------------------------------------------
+
+
+def handoff(reason: str) -> Reply:
+    if reason == "safety":
+        s = [
+            "If you are in danger, call campus security or 112 right now.",
+            "I've alerted staff as urgent, and someone will contact you.",
+        ]
+    elif reason == "asked_human":
+        s = ["I've passed this to a staff member, who will follow up with you."]
+    else:
+        s = [
+            "I'm sorry this has been frustrating.",
+            "I've passed this to a staff member, who will follow up with you.",
+        ]
+    return Reply(s, _message("Passed to staff", " ".join(s)))
+
+
 # --- Learn: rulebook answers, always cited ---------------------------------------------------
 
 POLICY_PAGES = {
