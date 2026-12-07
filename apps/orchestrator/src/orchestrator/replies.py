@@ -13,6 +13,7 @@ from typing import Any
 from orchestrator.courses import CourseMatch, spoken_code
 from orchestrator.dates import spoken_date, spoken_day, spoken_time
 from orchestrator.navigation import MenuEntry, NavMatch
+from voiceserve_rag.rulebook import Answer
 
 ATTENDANCE_LINK = {"href": "/attendance", "label": "Open attendance"}
 
@@ -358,6 +359,37 @@ def write_refused(detail: str, kind: str) -> Reply:
     s = [f"I couldn't {what}: {detail.rstrip('.')}.", "Nothing was saved."]
     link = RMS_HISTORY_LINK if kind == "ticket" else LEAVE_LINK
     return Reply(s, _message("Not saved", " ".join(s), link))
+
+
+# --- Learn: rulebook answers, always cited ---------------------------------------------------
+
+POLICY_PAGES = {
+    "attendance-policy": "/m/attendance-policy",
+    "examination-policy": "/m/exam-guidelines",
+    "hostel-rules": "/m/hostel-guidelines",
+}
+
+
+def policy_answer(answer: Answer) -> Reply:
+    """The rule quoted word for word, with document, section and date (brief: always cite)."""
+    sec = answer.section
+    s = [
+        f"According to the {sec.title}, section {sec.number}: {answer.quote}",
+        f"Source: {sec.title}, issued {sec.date_words}.",
+    ]
+    items = [_item(f"Section {sec.number}", sec.heading, f"Issued {sec.date_words}", "ok")]
+    link = {"href": POLICY_PAGES.get(sec.doc_id, "/"), "label": f"Open {sec.title}"}
+    return Reply(s, _list(sec.title, answer.quote, items, link))
+
+
+def policy_unsure() -> Reply:
+    s = [
+        "I'm not sure about that from the university rules.",
+        "Shall I log an RMS request with your question, so the right office can answer? "
+        f"{CONFIRM_HINT}",
+    ]
+    rows = [("Category", "Other › General Query")]
+    return Reply(s, _confirm_card("Ask the office?", rows, "Nothing is logged unless you say yes."))
 
 
 # --- Track: requests and hostel leave -------------------------------------------------------

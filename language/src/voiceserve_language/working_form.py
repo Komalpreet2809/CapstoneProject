@@ -29,7 +29,8 @@ PHRASES: list[tuple[str, str]] = [
      r"(karo|kar do|kardo|karni hai|karna hai|करो|कर दो|करनी है)", "log a complaint"),
     (r"(log|darj|register|file) (karo|kar do) (complaint|shikayat)", "log a complaint"),
     # hostel leave
-    (r"(chutti|chhutti|छुट्टी|ਛੁੱਟੀ) (chahiye|chahidi|चाहिए|apply karni hai|lena hai|leni hai)",
+    (r"(chutti|chhutti|छुट्टी|ਛੁੱਟੀ) (chahiye|chahidi|chahida|चाहिए|ਚਾਹੀਦੀ|ਚਾਹੀਦਾ|"
+     r"apply karni hai|lena hai|leni hai)",
      "apply for leave"),
     (r"leave (apply|lagani|lagana) (karni|karna|karo|kar do)( hai)?", "apply for leave"),
     # questions
@@ -92,7 +93,9 @@ WORDS: dict[str, str] = {
     "sabse": "most", "सबसे": "most", "kam": "least", "कम": "least",
     "baaki": "due", "bacha": "due", "बाकी": "due", "ਬਾਕੀ": "due",
     "pending": "pending", "lambit": "pending",
-    "status": "status", "स्थिति": "status",
+    "status": "status", "स्थिति": "status", "स्टेटस": "status", "ਸਟੇਟਸ": "status",
+    "niyam": "rules", "नियम": "rules", "ਨਿਯਮ": "rules", "हॉस्टल": "hostel", "ਹੋਸਟਲ": "hostel",
+    "ਕਲਾਸਾਂ": "classes", "ਪੇਪਰ": "exam", "पेपर": "exam",
     "kholo": "open", "khol": "open", "खोलो": "open",
 }  # fmt: skip
 

@@ -50,9 +50,9 @@ async def test_rules(text: str, intent: str, course: str | None) -> None:
         assert result.course == course
 
 
-async def test_rules_name_the_unsupported_feature() -> None:
+async def test_rules_questions_go_to_the_rulebook() -> None:
     result = await RulesClassifier().classify("What are the hostel rules?")
-    assert (result.intent, result.feature) == ("unsupported", "university policies")
+    assert result.intent == "policy"
 
 
 @pytest.mark.parametrize(
@@ -221,3 +221,22 @@ async def test_rules_tracking(text: str, intent: str, number: str | None) -> Non
 async def test_a_registration_number_is_not_a_request_number() -> None:
     result = await RulesClassifier().classify("my reg no is 24100001, what's my attendance")
     assert result.intent == "attendance"
+
+
+@pytest.mark.parametrize(
+    ("text", "intent"),
+    [
+        ("What is the minimum attendance required?", "policy"),
+        ("What happens if my attendance is below 75?", "policy"),
+        ("What are the mess timings?", "policy"),
+        ("Are visitors allowed in the hostel?", "policy"),
+        ("How much is the re-appear fee?", "policy"),
+        ("hostel rules", "policy"),
+        ("What's my attendance?", "attendance"),  # own data: no policy cue
+        ("Is my attendance below 75?", "attendance"),
+        ("What's my hostel fee?", "fees"),
+        ("When is my next exam?", "exams"),
+    ],
+)
+async def test_rules_policy_vs_own_data(text: str, intent: str) -> None:
+    assert (await RulesClassifier().classify(text)).intent == intent

@@ -1,0 +1,52 @@
+{"lang": "en", "text": "What is my attendance?", "intent": "attendance"}
+{"lang": "en", "text": "Am I short in Computer Networks?", "intent": "attendance"}
+{"lang": "en", "text": "Which subject has my lowest attendance?", "intent": "attendance"}
+{"lang": "en", "text": "How much fee do I owe?", "intent": "fees"}
+{"lang": "en", "text": "What's my hostel fee?", "intent": "fees"}
+{"lang": "en", "text": "What classes do I have tomorrow?", "intent": "timetable"}
+{"lang": "en", "text": "Any classes after 2 pm on Monday?", "intent": "timetable"}
+{"lang": "en", "text": "When is my next exam?", "intent": "exams"}
+{"lang": "en", "text": "Do I have any pending assignments?", "intent": "assignments"}
+{"lang": "en", "text": "Open fee dashboard", "intent": "navigate"}
+{"lang": "en", "text": "Take me to hostel leave", "intent": "navigate"}
+{"lang": "en", "text": "What's the status of my latest complaint?", "intent": "request_status"}
+{"lang": "en", "text": "Is my hostel leave approved?", "intent": "leave_status"}
+{"lang": "en", "text": "Log a complaint, the fan in my room is not working", "intent": "log_request"}
+{"lang": "en", "text": "Apply for leave from Friday to Sunday", "intent": "apply_leave"}
+{"lang": "en", "text": "What is the minimum attendance required?", "intent": "policy"}
+{"lang": "en", "text": "Tell me a joke", "intent": "out_of_scope"}
+{"lang": "hinglish", "text": "meri attendance kitni hai", "intent": "attendance"}
+{"lang": "hinglish", "text": "CSE326 mein meri hazri kitni hai", "intent": "attendance"}
+{"lang": "hinglish", "text": "kis subject mein sabse kam attendance hai", "intent": "attendance"}
+{"lang": "hinglish", "text": "meri fees kitni baaki hai", "intent": "fees"}
+{"lang": "hinglish", "text": "mera hostel fee kitna baaki hai", "intent": "fees"}
+{"lang": "hinglish", "text": "kal ki classes kya hain", "intent": "timetable"}
+{"lang": "hinglish", "text": "aaj meri agli class kab hai", "intent": "timetable"}
+{"lang": "hinglish", "text": "agla exam kab hai", "intent": "exams"}
+{"lang": "hinglish", "text": "mere pending assignment kitne hain", "intent": "assignments"}
+{"lang": "hinglish", "text": "fee dashboard kholo", "intent": "navigate"}
+{"lang": "hinglish", "text": "hostel leave wala page khol do", "intent": "navigate"}
+{"lang": "hinglish", "text": "meri complaint ka status kya hai", "intent": "request_status"}
+{"lang": "hinglish", "text": "meri chutti approve hui kya", "intent": "leave_status"}
+{"lang": "hinglish", "text": "pankha kaam nahi kar raha mere kamre mein", "intent": "log_request"}
+{"lang": "hinglish", "text": "mujhe shukravar se ravivar tak chutti chahiye", "intent": "apply_leave"}
+{"lang": "hinglish", "text": "minimum attendance kitni chahiye", "intent": "policy"}
+{"lang": "hinglish", "text": "hostel ke rules kya hain", "intent": "policy"}
+{"lang": "hi", "text": "मेरी अटेंडेंस कितनी है", "intent": "attendance"}
+{"lang": "hi", "text": "मेरी फीस कितनी बाकी है", "intent": "fees"}
+{"lang": "hi", "text": "कल की क्लासें क्या हैं", "intent": "timetable"}
+{"lang": "hi", "text": "मेरी अगली परीक्षा कब है", "intent": "exams"}
+{"lang": "hi", "text": "मेरे असाइनमेंट कितने बाकी हैं", "intent": "assignments"}
+{"lang": "hi", "text": "फीस डैशबोर्ड खोलो", "intent": "navigate"}
+{"lang": "hi", "text": "मेरी शिकायत का स्टेटस क्या है", "intent": "request_status"}
+{"lang": "hi", "text": "पंखा काम नहीं कर रहा", "intent": "log_request"}
+{"lang": "hi", "text": "मुझे छुट्टी चाहिए", "intent": "apply_leave"}
+{"lang": "hi", "text": "हॉस्टल के नियम क्या हैं", "intent": "policy"}
+{"lang": "pa", "text": "ਮੇਰੀ ਹਾਜ਼ਰੀ ਕਿੰਨੀ ਹੈ", "intent": "attendance"}
+{"lang": "pa", "text": "ਮੇਰੀ ਫੀਸ ਕਿੰਨੀ ਬਾਕੀ ਹੈ", "intent": "fees"}
+{"lang": "pa", "text": "ਕੱਲ੍ਹ ਦੀਆਂ ਕਲਾਸਾਂ ਕਿਹੜੀਆਂ ਹਨ", "intent": "timetable"}
+{"lang": "pa", "text": "ਪੱਖਾ ਕੰਮ ਨਹੀਂ ਕਰ ਰਿਹਾ", "intent": "log_request"}
+{"lang": "pa", "text": "ਮੈਨੂੰ ਛੁੱਟੀ ਚਾਹੀਦੀ ਹੈ", "intent": "apply_leave"}
+{"lang": "pa", "text": "mainu dasso meri fees kinni baaki aa", "intent": "fees"}
+{"lang": "pa", "text": "meri hazri kinni aa", "intent": "attendance"}
+{"lang": "pa", "text": "kal diyan classes kehdiyan ne", "intent": "timetable"}

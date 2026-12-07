@@ -80,4 +80,6 @@ testpaths = [
   "apps/orchestrator/tests",
   "apps/gateway/tests",
   "language/tests",
+  "rag/tests",
+  "eval/tests",
 ]

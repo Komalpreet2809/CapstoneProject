@@ -6,6 +6,7 @@ requires-python = ">=3.11,<3.12"
 dependencies = [
   "voiceserve-common",
   "voiceserve-language",
+  "voiceserve-rag",
   "uvicorn[standard]>=0.38",
   "langgraph>=1.2",
   "anthropic>=2.3",
@@ -16,6 +17,7 @@ dependencies = [
 [tool.uv.sources]
 voiceserve-common = { workspace = true }
 voiceserve-language = { workspace = true }
+voiceserve-rag = { workspace = true }
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14"]

@@ -23,11 +23,13 @@ from orchestrator.replies import Reply
 from orchestrator.ums import MiniUms, UmsNotFound, UmsUnauthorized, UmsUnavailable
 from voiceserve_language.detect import detect
 from voiceserve_language.working_form import to_working_form
+from voiceserve_rag.rulebook import Rulebook
 
 log = logging.getLogger(__name__)
 
 # Intents with their own domain node; everything else gets a templated answer from `other`.
 ASK_NODES = (
+    "policy",
     "log_request",
     "apply_leave",
     "navigate",
@@ -85,6 +87,29 @@ def build_graph(classifier: Classifier, ums: MiniUms) -> Any:
         except (UmsUnavailable, UmsNotFound):  # rule 5: say we couldn't get it, never guess
             log.warning("lookup failed", extra={"feature": what})
             return None, replies.data_unavailable(what, link)
+
+    rulebook = Rulebook()
+
+    async def policy(state: TurnState) -> dict[str, Any]:
+        answer = rulebook.answer(state["text"])
+        if answer is not None:
+            log.info("rulebook answer", extra={"section": answer.section.citation,
+                                               "score": answer.score})  # fmt: skip
+            return {"reply": replies.policy_answer(answer)}
+        # Not sure: say so, and offer to ask the office through RMS (same confirm-before-write).
+        question = (state.get("said") or state["text"]).strip()
+        description = question if len(question) >= 10 else f"Question about the rules: {question}"
+        action = PendingAction(
+            kind="ticket",
+            args={
+                "category": "OTHER",
+                "sub_category": "General Query",
+                "title": description[:60],
+                "description": description[:500],
+                "channel": "voice",
+            },
+        )
+        return {"reply": replies.policy_unsure(), "pending": action}
 
     menu: list[MenuEntry] = []  # loaded once, on the first navigate request
 
@@ -229,6 +254,7 @@ def build_graph(classifier: Classifier, ums: MiniUms) -> Any:
         return {"reply": replies.out_of_scope()}
 
     nodes = {
+        "policy": policy,
         "navigate": navigate,
         "request_status": request_status,
         "leave_status": leave_status,

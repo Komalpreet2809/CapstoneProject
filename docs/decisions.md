@@ -362,3 +362,21 @@ Known limits, reported honestly: Punjabi is understood (Gurmukhi and romanised) 
 in English until Punjabi templates exist; text-to-speech voices are English-first, so spoken
 Hindi replies need an Indian-language TTS (e.g. Sarvam) once a budget allows. The LLM classifier,
 when a key is set, remains the better path for free-form mixed speech.
+
+### D-042 — Rulebook: keyword retrieval and verbatim quotes, before any model
+*M5 · 2026-12-07 · Accepted (vector + re-rank is the M7 ablation)*
+
+Policy answers come from three dated documents written for this project (`rag/.../docs/`,
+marked synthetic): Attendance Policy, Examination Policy, Hostel Rules. Each is split at its
+numbered sections; questions are matched with BM25 (title and heading counted twice) plus a
+small, explicit table of equivalent word forms (attendance/attend, eligible/eligibility,
+timings/time). The answer is the best section's one or two most relevant sentences **quoted
+word for word**, with document, section and issue date, so nothing is generated and every
+number is the document's. When the best section covers less than 60% of the question's
+terms, the assistant says it isn't sure and offers to log the question as an RMS request,
+through the same confirm-before-write flow.
+
+The brief's pipeline (multilingual embeddings in pgvector, hybrid with full-text, RRF,
+cross-encoder re-rank) needs an embedding model; it is built and compared against this
+baseline in M7. Hindi and Hinglish questions reach the rulebook through the language layer;
+the quoted rule stays in the document's English.

@@ -396,3 +396,19 @@ Table-driven normaliser tests per language; detection and sticky-language tests;
 utterance set (EN / HI / Hinglish / PA) with expected intent and entities, scored per language
 into `docs/eval/language_accuracy.md`; rulebook Q&A set with answerable and unanswerable
 questions.
+
+### Outcome (2026-12-07)
+
+Done on the free setup.
+
+- **Understanding:** Hindi (Devanagari), Hinglish, Punjabi (Gurmukhi and romanised) through
+  detection + an English working form; number words and relative days normalised.
+- **Replies:** Hindi and Hinglish templates for every reply; numbers carried over unchanged;
+  sticky session language. Punjabi is answered in English for now (D-041).
+- **Rulebook:** 3 synthetic policy documents, 24 sections; 24/24 answerable questions cite the
+  right section and 6/6 unanswerable ones fall back (D-042).
+- **Per-language accuracy table:** `docs/eval/language_accuracy.md` — first run 92% overall
+  (EN 100%, Hinglish 100%, Hindi 80%, Punjabi 75%); after adding four missing words, 100% on
+  this development set. A held-out set of recorded speech is the real measure (M7).
+- **Tests:** 591 across the project.
+- **Not verified:** spoken Hindi replies (needs an Indian-language TTS and a budget).

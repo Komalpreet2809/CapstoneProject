@@ -287,3 +287,34 @@ async def test_asking_for_a_language_is_acknowledged(client: httpx.AsyncClient) 
     assert spoken == "ठीक है, अब मैं हिंदी में जवाब दूँगा।"
     spoken, _ = await say(client, sid, "reply in English please")
     assert spoken == "Okay, I'll reply in English from now on."
+
+
+async def test_rulebook_answer_is_cited(client: httpx.AsyncClient, ums: FakeUms) -> None:
+    sid = await session(client)
+    spoken, card = await say(client, sid, "What is the minimum attendance required?")
+    assert spoken.startswith("According to the Attendance Policy, section 2:")
+    assert "75 percent" in spoken and "Source: Attendance Policy, issued 1 July 2026." in spoken
+    assert card["title"] == "Attendance Policy"
+    assert ums.writes == []
+
+
+async def test_rulebook_unsure_offers_an_rms_request(
+    client: httpx.AsyncClient, ums: FakeUms
+) -> None:
+    sid = await session(client)
+    spoken, card = await say(client, sid, "What are the rules for keeping a pet in the hostel?")
+    assert spoken.startswith("I'm not sure about that from the university rules.")
+    assert card["kind"] == "confirm" and ums.writes == []
+    spoken, _ = await say(client, sid, "yes")
+    assert spoken.startswith("Done. Your request number is")
+    [(_, body, _)] = ums.writes
+    assert (body["category"], body["sub_category"]) == ("OTHER", "General Query")
+    assert "pet in the hostel" in body["description"]
+
+
+async def test_rulebook_in_hindi_keeps_the_quote_and_numbers(client: httpx.AsyncClient) -> None:
+    sid = await session(client)
+    await say(client, sid, "Hindi mein bolo")
+    spoken, _ = await say(client, sid, "What is the fine for late entry in the hostel?")
+    assert spoken.startswith("नियमावली (Hostel Rules, सेक्शन 8) के अनुसार:")
+    assert "500 rupees" in spoken and "स्रोत: Hostel Rules, जारी 1 जुलाई 2026।" in spoken

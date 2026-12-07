@@ -26,6 +26,7 @@ from voiceserve_common.pricing import llm_cost
 log = logging.getLogger(__name__)
 
 IntentName = Literal[
+    "policy",
     "log_request",
     "apply_leave",
     "navigate",
@@ -66,6 +67,9 @@ class Intent(BaseModel):
 
     intent: IntentName = Field(
         description=(
+            "policy: a question about university rules or policies (minimum attendance, "
+            "condonation, exam rules, re-appear, hostel timings, visitors, fines), not their "
+            "own data. "
             "log_request: they want to log a new RMS request or complaint (something broken, "
             "an issue to report). apply_leave: they want to apply for hostel leave. "
             "request_status: the status of one of their RMS requests or complaints. "
@@ -149,10 +153,9 @@ _ASK: tuple[tuple[re.Pattern[str], IntentName], ...] = (
     (re.compile(r"\b(exams?|date\s*sheet|seating|seat|admit card)\b", re.I), "exams"),
     (re.compile(r"\b(time\s*table|schedule|class(es)?|lectures?|period)\b", re.I), "timetable"),
 )
-# Other UMS features that arrive later in M4/M5, with the name the reply uses.
-_FEATURES: tuple[tuple[re.Pattern[str], str], ...] = (
-    (re.compile(r"\b(rule|rules|policy|policies)\b", re.I), "university policies"),
-)
+# UMS features not built yet, with the name the reply uses (none left after M5).
+_FEATURES: tuple[tuple[re.Pattern[str], str], ...] = ()
+_RULES_WORD = re.compile(r"\b(rule|rules|policy|policies|niyam)\b", re.IGNORECASE)
 _CODE = re.compile(r"\b[A-Za-z]{2,4}\s*-?\s*\d{3}\b")
 _COURSE_PHRASE = re.compile(
     r"\b(?:in|for|of)\s+(?:the\s+)?([a-z][a-z0-9 &]{2,60}?)"
@@ -164,6 +167,23 @@ _NOT_A_COURSE = {
     "this semester", "this term", "any of my", "all of my", "my courses", "all courses",
 }  # fmt: skip
 
+
+# Learn: a question about the rules, not about the student's own records. "What is the minimum
+# attendance?" is policy; "what's my attendance?" is not (no policy cue).
+_POLICY = re.compile(
+    r"\b(rules?|polic(y|ies)|allowed|permitted|required|requirement|minimum|maximum|"
+    r"eligib\w*|what happens if|penalty|fines?|curfew|in-?time|hostel timings?|visit(or|ors|ing)|"
+    r"guests?|ragging|condon\w*|detain\w*|re-?appear|re-?evaluation|pass(ing)? marks?|"
+    r"admit card|duty leave|medical (leave|certificate)|late to class|come late|reporting time|"
+    r"mess timings?|kettle|heater|appliances?|unfair means|mobile phones?|assessed|"
+    r"assessment|grading)\b",
+    re.IGNORECASE,
+)
+_QUESTION = re.compile(
+    r"\?|^\s*(how|what|when|where|can|could|is|are|do|does|am|which|who|why|will|should|"
+    r"may)\b|\b(how much|how many|what is|what are|kya)\b",
+    re.IGNORECASE,
+)
 
 # Do: "log a complaint about the fan", "the tap in my washroom is leaking",
 # "apply for hostel leave from Friday to Sunday".
@@ -250,6 +270,8 @@ class RulesClassifier:
             return Intent(intent="greeting")
         if nav := _NAVIGATE.match(text):
             return Intent(intent="navigate", target=nav.group(1).strip())
+        if (_POLICY.search(text) and _QUESTION.search(text)) or _RULES_WORD.search(text):
+            return Intent(intent="policy")
         if _LEAVE_WORD.search(text) and _LEAVE_STATUS.search(text):
             return Intent(intent="leave_status")
         if _APPLY_LEAVE.search(text):

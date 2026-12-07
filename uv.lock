@@ -1315,6 +1315,7 @@ dependencies = [
     { name = "uvicorn", extra = ["standard"] },
     { name = "voiceserve-common" },
     { name = "voiceserve-language" },
+    { name = "voiceserve-rag" },
 ]
 
 [package.metadata]
@@ -1326,6 +1327,7 @@ requires-dist = [
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.38" },
     { name = "voiceserve-common", editable = "libs/common" },
     { name = "voiceserve-language", editable = "language" },
+    { name = "voiceserve-rag", editable = "rag" },
 ]
 
 [[package]]
@@ -1979,6 +1981,16 @@ requires-dist = [
 name = "voiceserve-eval"
 version = "0.1.0"
 source = { editable = "eval" }
+dependencies = [
+    { name = "orchestrator" },
+    { name = "voiceserve-language" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "orchestrator", editable = "apps/orchestrator" },
+    { name = "voiceserve-language", editable = "language" },
+]
 
 [[package]]
 name = "voiceserve-language"
