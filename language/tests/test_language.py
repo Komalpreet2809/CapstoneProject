@@ -32,6 +32,7 @@ def test_detect(text: str, lang: str) -> None:
     ("text", "lang"),
     [
         ("Hindi mein bolo", "hi"),
+        ("Hinglish mein bolo", "hinglish"),
         ("please reply in English", "en"),
         ("Punjabi vich gall karo bolo", "pa"),
         ("what is hindi for fee", None),

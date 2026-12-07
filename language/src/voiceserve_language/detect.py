@@ -110,6 +110,7 @@ PUNJABI_MARKERS = frozenset(
 _SHARED = frozenset(["ki", "karo", "ji", "mera", "meri"])
 
 _ASK_LANG = (
+    (re.compile(r"\b(hinglish|roman hindi)\b", re.I), "hinglish"),
     (re.compile(r"\b(hindi|हिंदी|हिन्दी)\b", re.I), "hi"),
     (re.compile(r"\b(punjabi|ਪੰਜਾਬੀ)\b", re.I), "pa"),
     (re.compile(r"\b(english|angrezi|ਅੰਗਰੇਜ਼ੀ|अंग्रेज़ी)\b", re.I), "en"),
