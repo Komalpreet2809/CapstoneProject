@@ -36,6 +36,12 @@ class FakeUms:
         path = request.url.path
         if path == "/me":
             return httpx.Response(200, json=PROFILE)
+        if path == "/catalogue/menu":
+            entry = {"id": "fee-dashboard", "label": "Fee Dashboard", "keywords": ["fee"]}
+            group = {"label": "Fees", "entries": [entry]}
+            return httpx.Response(
+                200, json={"menu": [{"label": "Administrative", "groups": [group]}]}
+            )
         if path == "/catalogue/rms":
             return httpx.Response(200, json={"declarations": {"version": "2026-11"}})
         if request.method == "POST":
@@ -261,3 +267,23 @@ async def test_another_question_drops_the_pending_action(
     assert ums.writes == []
     spoken, _ = await say(client, sid, "yes")  # nothing is pending any more
     assert ums.writes == []
+
+
+async def test_replies_follow_the_sticky_language(client: httpx.AsyncClient, ums: FakeUms) -> None:
+    sid = await session(client)
+    first, _ = await say(client, sid, "open fee dashboard")
+    assert first == "Opening Fee Dashboard."
+    one, _ = await say(client, sid, "mera fee dashboard kholo")  # one Hinglish turn: no switch
+    two, _ = await say(client, sid, "mera fee dashboard khol do na")  # second in a row: switch
+    assert "khol raha hoon" not in one and two.endswith("khol raha hoon.")
+    await say(client, sid, "Hindi mein bolo")  # an explicit request switches at once
+    hindi, _ = await say(client, sid, "fee dashboard kholo")
+    assert hindi.endswith("खोल रहा हूँ।")
+
+
+async def test_asking_for_a_language_is_acknowledged(client: httpx.AsyncClient) -> None:
+    sid = await session(client)
+    spoken, _ = await say(client, sid, "Hindi mein bolo")
+    assert spoken == "ठीक है, अब मैं हिंदी में जवाब दूँगा।"
+    spoken, _ = await say(client, sid, "reply in English please")
+    assert spoken == "Okay, I'll reply in English from now on."

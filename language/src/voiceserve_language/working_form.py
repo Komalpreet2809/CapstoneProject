@@ -42,7 +42,9 @@ PHRASES: list[tuple[str, str]] = [
     (r"kahan hai|kithe aa|कहाँ है|कहां है", "where is"),
     (r"day after tomorrow|parso|परसों|ਪਰਸੋਂ", "day after tomorrow"),
     (r"status kya hai|kya hua|ki hoya|क्या हुआ", "status"),
-    (r"(khol|kholo|khol do|open karo|dikhao|ਖੋਲ੍ਹੋ|खोलो)\s*$", "open"),
+    # "<page> kholo / khol do / dikhao" -> "open <page>" (the verb comes last in Hindi)
+    (r"(?P<page>\S.*?)\s+(?:kholo|khol do|kholdo|open karo|open kar do|dikhao|khol de|"
+     r"खोलो|खोल दो|दिखाओ|ਖੋਲ੍ਹੋ|ਖੋਲ੍ਹ ਦਿਓ)(?:\s+.*)?$", r"open \g<page>"),
 ]  # fmt: skip
 
 WORDS: dict[str, str] = {

@@ -19,6 +19,8 @@ from voiceserve_language.working_form import to_working_form
         ("ਮੇਰੀ ਹਾਜ਼ਰੀ ਕਿੰਨੀ ਹੈ", "pa"),
         ("mainu dasso meri fees kinni aa", "pa"),
         ("haan", "hinglish"),
+        ("mera fee dashboard kholo", "hinglish"),
+        ("open fee dashboard na", "en"),
         ("", "en"),
     ],
 )
@@ -98,6 +100,9 @@ def test_replace_number_words(text: str, expected: str) -> None:
         ("मेरी फीस कितनी बाकी है", "my fee how much due"),
         ("ਮੇਰੀ ਹਾਜ਼ਰੀ ਕਿੰਨੀ ਹੈ", "my attendance how much"),
         ("room chaar sau baarah ka pankha kharab hai", "room 412 fan is broken"),
+        ("mera fee dashboard kholo", "open my fee dashboard"),
+        ("hostel leave wala page khol do na", "open hostel leave wala page"),
+        ("फीस डैशबोर्ड खोलो", "open fee डैशबोर्ड"),
     ],
 )
 def test_working_form(said: str, working: str) -> None:

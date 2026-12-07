@@ -65,6 +65,14 @@ HINGLISH_MARKERS = frozenset(
         "baaki",
         "bacha",
         "bachi",
+        # verbs and fillers that mark short Hinglish commands ("fee dashboard kholo")
+        "kholo",
+        "khol",
+        "dikhao",
+        "yaar",
+        "na",
+        "wala",
+        "chahiye",
     ]
 )
 PUNJABI_MARKERS = frozenset(

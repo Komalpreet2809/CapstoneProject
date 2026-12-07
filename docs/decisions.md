@@ -341,3 +341,24 @@ the interim guess. Three changes:
 
 While the agent is thinking the mic button is disabled, so a late "done" tap, after the agent
 already heard the pause, can't barge in on its own answer.
+
+### D-041 — Languages without a model: rules in, templates out
+*M5 · 2026-12-07 · Accepted*
+
+No paid model or speech budget is confirmed, so Hindi, Hinglish and Punjabi run on code:
+- **Understanding:** per-turn detection from script and marker words; the transcript is turned
+  into an English working form (phrases, then words, then number words to digits) that the
+  existing intent rules read (`language/`). Hybrid strategy (brief §8): understand in English,
+  reply in the student's language.
+- **Replies:** each English reply template has a Hindi (Devanagari) and a Hinglish version
+  (`localize.py`). Values captured from the English sentence (amounts, counts, dates, IDs)
+  are carried over unchanged, so rule 4 holds in every language; a sentence without a
+  template stays English rather than being guessed.
+- **Sticky language:** two turns in a row, or an explicit "Hindi mein bolo".
+- **"kal" means tomorrow.** In this assistant's questions (classes, exams, leave) "yesterday"
+  is rare; recorded as an assumption, revisited with the M7 utterance set.
+
+Known limits, reported honestly: Punjabi is understood (Gurmukhi and romanised) but answered
+in English until Punjabi templates exist; text-to-speech voices are English-first, so spoken
+Hindi replies need an Indian-language TTS (e.g. Sarvam) once a budget allows. The LLM classifier,
+when a key is set, remains the better path for free-form mixed speech.

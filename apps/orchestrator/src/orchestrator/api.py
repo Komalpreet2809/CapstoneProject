@@ -13,15 +13,19 @@ import secrets
 import time
 import uuid
 from collections.abc import AsyncIterator
+from dataclasses import asdict
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from orchestrator.localize import SWITCHED, localize
+from orchestrator.replies import Reply
 from orchestrator.sessions import SessionStore, VoiceSession
 from orchestrator.ums import MiniUms, UmsUnauthorized, UmsUnavailable
 from voiceserve_common import latency
+from voiceserve_language.detect import SessionLanguage, requested_language
 
 
 def require_internal_key(
@@ -120,6 +124,16 @@ async def end_session(session_id: str, request: Request) -> None:
     await _store(request).delete(session_id)
 
 
+async def _reply_language(redis: Any, session_id: str, said: str) -> str:
+    """Update the session's sticky language with this turn (brief §8) and return it."""
+    key = f"voice:lang:{session_id}"
+    raw = await redis.get(key)
+    session_language = SessionLanguage(**json.loads(raw)) if raw else SessionLanguage()
+    language = session_language.observe(said)
+    await redis.set(key, json.dumps(asdict(session_language)), ex=3600)
+    return language
+
+
 def _line(event: dict[str, Any]) -> bytes:
     return (json.dumps(event, ensure_ascii=False) + "\n").encode()
 
@@ -152,10 +166,20 @@ async def turn(session_id: str, body: TurnIn, request: Request) -> StreamingResp
         else:
             await pending_store.clear(session_id)
         reply = state["reply"]
+        language = await _reply_language(redis, session_id, body.text)
+        if requested_language(body.text) and state["intent"].intent == "out_of_scope":
+            # "Hindi mein bolo" on its own: acknowledge the switch instead of refusing.
+            reply = Reply([SWITCHED[language]], {"kind": "message", "title": "Language",
+                                                 "body": SWITCHED[language]})  # fmt: skip
+        sentences = [localize(s, language) for s in reply.sentences]
+        card = dict(reply.card)
+        for key in ("summary", "body"):  # the card's sentence-like text follows the reply
+            if isinstance(card.get(key), str):
+                card[key] = localize(card[key], language)
         first_sentence_ms = round((time.perf_counter() - started) * 1000)
-        for sentence in reply.sentences:
+        for sentence in sentences:
             yield _line({"type": "sentence", "text": sentence})
-        yield _line({"type": "card", "card": reply.card})
+        yield _line({"type": "card", "card": card})
         timings = {
             "agent_first_sentence_ms": first_sentence_ms,
             "agent_total_ms": round((time.perf_counter() - started) * 1000),
@@ -174,6 +198,7 @@ async def turn(session_id: str, body: TurnIn, request: Request) -> StreamingResp
                 "type": "done",
                 "turn_id": turn_id,
                 "intent": state["intent"].intent,
+                "language": language,
                 "timings": timings,
             }
         )

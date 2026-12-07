@@ -82,7 +82,7 @@ def build_graph(classifier: Classifier, ums: MiniUms) -> Any:
             return await call(), None
         except UmsUnauthorized:
             return None, replies.session_ended()
-        except UmsUnavailable:
+        except (UmsUnavailable, UmsNotFound):  # rule 5: say we couldn't get it, never guess
             log.warning("lookup failed", extra={"feature": what})
             return None, replies.data_unavailable(what, link)
 
