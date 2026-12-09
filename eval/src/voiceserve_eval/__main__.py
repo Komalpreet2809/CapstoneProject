@@ -83,7 +83,7 @@ def main() -> None:
     if "--stdout" in sys.argv:
         print(text)
         return
-    OUT.write_text(text, encoding="utf-8")
+    OUT.write_text(text, encoding="utf-8", newline="\n")
     print(f"wrote {OUT.relative_to(ROOT)}")
 
 

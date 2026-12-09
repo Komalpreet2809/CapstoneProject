@@ -35,6 +35,12 @@ CASES = [
     ("the fan is still broken", None),
     ("yesterday", None),  # "yes" inside another word doesn't count
     ("nowhere", None),
+    # a yes word under "not" is never a yes (found by the M7 simulator)
+    ("not sure", None),
+    ("I'm not really sure", None),
+    ("not right now", None),
+    ("that's not correct", None),
+    ("why not, go ahead", "yes"),  # "not" there doesn't negate the yes
 ]
 
 

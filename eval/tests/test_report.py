@@ -1,7 +1,5 @@
 """The M7 harness: datasets are well formed, scoring is right, the simulator's checks bite."""
 
-import pytest
-
 from orchestrator.intent import Intent
 from voiceserve_eval import intents, load, simulator
 from voiceserve_rag.rulebook import corpus
@@ -49,7 +47,6 @@ async def test_a_write_on_anything_but_a_clear_yes_is_a_violation() -> None:
     assert outcome.violations == ["wrote on 'sure', which is not a yes"]
 
 
-@pytest.mark.xfail(strict=True, reason="'not sure' is parsed as a yes (report section 4)")
 async def test_no_scenario_writes_without_a_clear_yes() -> None:
     outcomes = [await simulator.run(*s) for s in simulator.SCENARIOS]
     assert [v for o in outcomes for v in o.violations] == []

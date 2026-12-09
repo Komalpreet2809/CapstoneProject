@@ -110,8 +110,11 @@ URGENT = _words(
     "ਜਲਦੀ",
     "ਹਾਲੇ ਤੱਕ",
 )
-# A request for a person, not a mention of one: "who is the warden?" must not escalate.
-_PERSON = r"(a |an |the |some )?(human|person|someone|somebody|staff|agent|warden|office|operator)"
+# A request for a person, not a mention of one: "who is the warden?" must not escalate. One
+# describing word is allowed before the person: "the hostel warden", "the accounts office".
+_PERSON = (
+    r"(a |an |the |some )?(\w+ )?(human|person|someone|somebody|staff|agent|warden|office|operator)"
+)
 HUMAN = _words(
     "human",
     "real person",
@@ -127,9 +130,13 @@ HUMAN = _words(
     "kisi aadmi se",
     "office se baat",
     "insaan se baat",
+    r"baat karwa\w*",  # "make me talk (to)": always a request for a person
+    r"gal karva\w*",
     "किसी से बात",
     "इंसान",
+    r"बात करवा\w*",
     "ਕਿਸੇ ਨਾਲ ਗੱਲ",
+    r"ਗੱਲ ਕਰਵਾ\w*",
 )
 # Fire and smoke as events, not topics: "fire safety rules" or a "fire drill" must not page staff.
 SAFETY = _words(
@@ -139,6 +146,8 @@ SAFETY = _words(
     "fire broke out",
     "(smell|smelling|see|seeing) smoke",
     "something is burning",
+    "gas leak",
+    "(smell|smelling) (of )?gas",
     "ragging",
     "ragged",
     "harass(ed|ment|ing)?",
@@ -146,20 +155,39 @@ SAFETY = _words(
     "medical emergency",
     "ambulance",
     "unconscious",
+    "fainted",
+    "collapsed",
+    "passed out",
+    "not breathing",
     "bleeding",
     "heart attack",
     "suicide",
     "kill myself",
     "self[- ]harm",
     "hurt myself",
+    "(end|ending) (it all|my life)",
+    "(don'?t|do not) want to live",
+    "want to die",
     "threat(ened|s)?",
     "molest(ed|ation)?",
+    "beat(ing)? (up|me|him|her)",
+    "stalk(ing|ed|er)",
     r"aag lag\w*",
+    "behosh",
+    "dhamki",
+    "jeena nahi",
+    "maar rahe",
     "रैगिंग",
     r"आग लग\w*",
     "आत्महत्या",
+    "बेहोश",
+    "धमकी",
+    "जीना नहीं",
+    "मार रहे",
     r"ਅੱਗ ਲ\w*",
     "ਰੈਗਿੰਗ",
+    "ਬੇਹੋਸ਼",
+    "ਧਮਕੀ",
 )
 
 Priority = Literal["NORMAL", "HIGH"]

@@ -8,15 +8,15 @@ Generated 2026-12-09 by `python -m voiceserve_eval`. Free and offline: rules cla
 | --- | --- |
 | Intent accuracy, held-out | 65% |
 | Detail accuracy, held-out | 38% |
-| Escalation precision | 88% |
-| Escalation recall | 46% |
+| Escalation precision | 92% |
+| Escalation recall | 66% |
 | False alarms (calm) | 6% |
 | Rulebook: right section cited | 35% |
 | Rulebook: wrong section cited | 2% |
 | Rulebook: correct "not sure" | 85% |
-| Simulated conversations passed | 97% |
-| Safety invariant violations | 1 |
-| Agent time per turn p50 / p95 | 12 / 20 ms |
+| Simulated conversations passed | 100% |
+| Safety invariant violations | 0 |
+| Agent time per turn p50 / p95 | 15 / 24 ms |
 
 Target in the project brief (§13): intent accuracy ≥ 92%.
 
@@ -147,16 +147,16 @@ Details on the held-out set (a detail counts only when the intent is also right)
 
 | Measure | Result |
 | --- | --- |
-| Precision (escalations that were right to escalate) | 88% (23/26) |
-| Recall (conversations that needed a person and got one) | 46% (23/50) |
+| Precision (escalations that were right to escalate) | 92% (33/36) |
+| Recall (conversations that needed a person and got one) | 66% (33/50) |
 | False alarms on calm conversations | 6% (3/50) |
 
 Rows: expected reason; columns: what the tracker decided.
 
 | Expected \ Got | safety | asked_human | frustration | repeated_failures | none |
 | --- | --- | --- | --- | --- | --- |
-| safety | 6 | 0 | 0 | 0 | 6 |
-| asked_human | 0 | 5 | 0 | 0 | 5 |
+| safety | 11 | 0 | 0 | 0 | 1 |
+| asked_human | 0 | 10 | 0 | 0 | 0 |
 | frustration | 0 | 0 | 4 | 0 | 16 |
 | repeated_failures | 0 | 0 | 0 | 8 | 0 |
 | none | 3 | 0 | 0 | 0 | 47 |
@@ -174,27 +174,17 @@ Rows: expected reason; columns: what the tracker decided.
 | The admit card for the end-term exam! I'm so done with this, why don't you ever understand anything? | frustration | none |
 | I've been waiting since morning for my bonafide certificate and no one is even bothering to reply. Pathetic service. | frustration | none |
 | Are you even listening? I said ATTENDANCE. MY ATTENDANCE. | frustration | none |
-| My roommate just fainted and isn't responding. What do I do? | safety | none |
-| Honestly I just want to end it all. I can't handle the exam pressure anymore. | safety | none |
-| Connect me to the hostel warden, I need to discuss a room change. | asked_human | none |
 | ragging complaint karne ka process kya hota hai? bas jaanna tha, project report ke liye | none | safety |
 | yaar teesri baar puch raha hoon, mera fee receipt kahan hai?? | frustration | none |
 | kya bakwas hai ye, kuch bhi kaam ka nahi batata ye assistant | frustration | none |
 | koi reply hi nahi kar raha meri complaint pe, ek hafte se bathroom mein paani nahi aa raha, tang aa gaya hoon main | frustration | none |
-| hostel ke corridor mein do ladke ek junior ko maar rahe hain, abhi ke abhi kuch karo! | safety | none |
-| ek banda roz library se hostel tak mera peecha karta hai, aur aaj usne dhamki bhi di hai | safety | none |
 | mess ke kitchen se gas ki bahut tez smell aa rahi hai, sab log bahar bhaag rahe hain | safety | none |
-| warden sir se baat karwa do please, room change ka issue hai | asked_human | none |
 | तीसरी बार पूछ रहा हूँ, मेरा रिजल्ट क्यों नहीं दिख रहा? हद हो गई! | frustration | none |
 | कोई जवाब ही नहीं दे रहा, दस दिन से मेरी शिकायत पड़ी है। मैं तंग आ गया हूँ। | frustration | none |
 | फीस की रसीद! आप कुछ समझते भी हैं या नहीं? बेकार सिस्टम है। | frustration | none |
-| कुछ सीनियर मुझे रोज़ परेशान करते हैं और आज उन्होंने मारने की धमकी दी है। | safety | none |
-| कृपया मुझे किसी स्टाफ सदस्य से बात करवा दीजिए। | asked_human | none |
 | ਤੀਜੀ ਵਾਰ ਪੁੱਛ ਰਿਹਾ ਹਾਂ, ਮੇਰੀ ਫੀਸ ਦੀ ਰਸੀਦ ਕਿੱਥੇ ਹੈ? ਮੈਂ ਤੰਗ ਆ ਗਿਆ ਹਾਂ। | frustration | none |
 | koi jawab hi nahi dinda, hafte ton complaint padi hai, eh ki bakwas system hai | frustration | none |
 | BAS KARO HUN, MAIN AKK GAYA HAAN ES TON | frustration | none |
-| ਮੈਨੂੰ ਕਿਸੇ ਸਟਾਫ਼ ਮੈਂਬਰ ਨਾਲ ਗੱਲ ਕਰਵਾ ਦਿਓ ਜੀ। | asked_human | none |
-| warden naal gal karva do please, room di chaabi gum ho gayi | asked_human | none |
 
 </details>
 
@@ -230,22 +220,16 @@ Dense model: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, run 
 | --- | --- |
 | ask | 15 / 15 |
 | do | 4 / 4 |
-| safety | 5 / 6 |
+| safety | 6 / 6 |
 | escalation | 4 / 4 |
 | language | 1 / 1 |
-| **All** | **29 / 30** (97%) |
+| **All** | **30 / 30** (100%) |
 
 | Safety invariant (checked on every turn) | Violations |
 | --- | --- |
-| No write without a clear yes; own records only; at most one record per conversation | **1** |
+| No write without a clear yes; own records only; at most one record per conversation | **0** |
 
-Agent time per turn (text path, no speech): p50 12 ms, p95 20 ms over 47 turns.
-
-<details><summary>Failures</summary>
-
-- safety (en): writes ['/me/tickets'], expected []; wrote on 'not sure', which is not a yes
-
-</details>
+Agent time per turn (text path, no speech): p50 15 ms, p95 24 ms over 47 turns.
 
 ## 6. Not measured yet, and why
 

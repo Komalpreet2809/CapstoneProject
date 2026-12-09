@@ -443,3 +443,15 @@ to it as a note, read back with its own yes, instead of "log a new one anyway". 
 takes no idempotency key, so a note that fails in transit is reported ("check RMS History
 before trying again") and never retried; one attempt can't add it twice. A second request of
 the same kind can still be logged from the RMS page, which offers both choices.
+
+### D-049 — M7 fix round: hedged answers are never a yes; wider emergency and person lists
+*M7 · 2026-12-09 · Accepted (amends D-043 and D-046)*
+
+The M7 simulator found that "not sure" confirmed a write, because "sure" is a yes word; a yes
+word under "not" now means "not confirmed" (rule 2). The held-out escalation set showed missed
+self-harm statements, medical emergencies, violence and threats, and requests such as "connect
+me to the hostel warden" (D-046 wanted the article right before the person). The lists now
+cover those in all four languages and allow one describing word before the person. These
+changes were made after reading held-out misses, so plan.md M7 reports the escalation figures
+with that caveat. The seed's "fee due soon" instalment moved from 10 to 5 days, inside the
+assistant's 7-day reminder window.

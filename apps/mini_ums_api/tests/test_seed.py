@@ -22,6 +22,15 @@ def _persona_rows(ds: Dataset) -> dict[str, list[dict[str, object]]]:
     }
 
 
+def test_due_soon_personas_get_a_fee_reminder() -> None:
+    # The assistant reminds about fees due within 7 days (orchestrator/nudges.py
+    # FEE_WINDOW_DAYS); "due soon" must fall inside it, or the nudges e2e test has nothing.
+    due_soon = {p.reg_no for p in PERSONAS if p.fees == "due_soon" and p.hostel}
+    unpaid = [f for f in _ds().rows("fees") if f["reg_no"] in due_soon and f["paid"] < f["amount"]]
+    soon = {f["reg_no"] for f in unpaid if 0 <= (f["due_date"] - TODAY).days <= 7}
+    assert due_soon and soon == due_soon
+
+
 def test_same_inputs_same_dataset() -> None:
     assert generate(42, TODAY, 60).tables == generate(42, TODAY, 60).tables
 

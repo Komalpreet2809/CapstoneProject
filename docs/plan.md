@@ -497,3 +497,22 @@ held-out miss is noted here.
   to 62%. Wrong citations are rare (2%): the gate is safe but too strict.
 - **Agent logic is fast:** p50 12 ms, p95 20 ms per text turn; voice latency is dominated by the
   speech providers, which are not measured yet.
+
+### Fix round (2026-12-09)
+
+1. **Consent:** a yes word under "not" ("not sure", "not really sure", "not right now") is no
+   longer a yes. The simulator now has 0 invariant violations (was 1) and 30/30 conversations.
+2. **Escalation:** self-harm statements, fainting and collapse, beatings, stalking, gas leaks and
+   threats (English, Hinglish, Hindi, Punjabi); "baat karwa do" / "gal karva do" / "बात करवा"
+   as requests for a person; one describing word allowed before the person ("the hostel
+   warden"), which fixes the regression from D-046.
+3. **Seed:** the "fee due soon" personas' instalment falls due in 5 days, inside the 7-day
+   reminder window (it was 10, so the nudges browser test never had a fee reminder in CI).
+
+Escalation after the round: precision 92% (was 88%), recall 66% (was 46%); safety 11/12 (was
+6/12), asked for a person 10/10 (was 5/10), false alarms unchanged at 6%. **Caveat:** changes
+2 were made after reading the held-out misses, so the escalation set is no longer fully
+held-out for safety and person requests; the new phrases were tested with sentences written
+fresh (sentiment/tests), and a fresh labelled set is needed for an unbiased figure.
+Still open: frustration recall 4/20 (the tone and urgency word lists miss most angry turns),
+held-out intent accuracy 65%, and the rulebook's coverage gate.

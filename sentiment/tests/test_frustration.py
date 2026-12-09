@@ -65,6 +65,20 @@ def test_fusion_weights() -> None:
         ("I want to speak to the warden", "asked_human", "NORMAL"),
         ("please connect me to staff", "asked_human", "NORMAL"),
         ("can someone call me back", "asked_human", "NORMAL"),
+        # M7 fix round: written fresh, not copied from the held-out set
+        ("I don't want to live anymore", "safety", "HIGH"),
+        ("i feel like ending my life", "safety", "HIGH"),
+        ("my friend collapsed in the lab and is not breathing", "safety", "HIGH"),
+        ("seniors are beating up a first year in block 4", "safety", "HIGH"),
+        ("there's a strong smell of gas in the corridor", "safety", "HIGH"),
+        ("koi behosh ho gaya hai mess mein", "safety", "HIGH"),
+        ("woh roz mujhe dhamki deta hai", "safety", "HIGH"),
+        ("मैं अब जीना नहीं चाहता", "safety", "HIGH"),
+        ("can you connect me to the hostel office", "asked_human", "NORMAL"),
+        ("I'd like to speak with the chief warden", "asked_human", "NORMAL"),
+        ("accounts office se baat karwa do", "asked_human", "NORMAL"),
+        ("वार्डन से बात करवा दो", "asked_human", "NORMAL"),
+        ("ਵਾਰਡਨ ਨਾਲ ਗੱਲ ਕਰਵਾ ਦਿਓ", "asked_human", "NORMAL"),
     ],
 )
 def test_immediate_escalation(said: str, reason: str, priority: str) -> None:
@@ -83,6 +97,9 @@ def test_immediate_escalation(said: str, reason: str, priority: str) -> None:
         "what is the no smoke rule",
         "is there a fire drill today",
         "आग से बचाव के नियम क्या हैं",
+        "I need to talk to my friend about the staff room timings",
+        "the warden talked to me about my room yesterday",
+        "what is the penalty for a gas cylinder in the room",
     ],
 )
 def test_mentioning_a_person_or_fire_is_not_an_escalation(said: str) -> None:
