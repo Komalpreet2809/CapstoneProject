@@ -3,6 +3,7 @@
 Each test uses its own persona or sub-category so tests stay independent.
 """
 
+import asyncio
 import uuid
 from collections.abc import Awaitable, Callable
 from datetime import timedelta
@@ -211,6 +212,19 @@ async def test_hostel_leave_apply_and_retry(client: httpx.AsyncClient, login: Lo
     assert (first.status_code, retry.status_code) == (201, 200)
     assert first.json()["id"] == retry.json()["id"]
     assert first.json()["days"] == 2 and first.json()["status"] == "PENDING"
+
+
+async def test_hostel_leave_concurrent_retries_return_one_leave(
+    client: httpx.AsyncClient, login: Login
+) -> None:
+    # A voice retry can arrive while the first attempt is still being saved.
+    headers = await login("24100002") | new_key()
+    first, second = await asyncio.gather(
+        client.post("/me/hostel-leaves", json=leave(30, 31), headers=headers),
+        client.post("/me/hostel-leaves", json=leave(30, 31), headers=headers),
+    )
+    assert sorted([first.status_code, second.status_code]) == [200, 201], second.text
+    assert first.json()["id"] == second.json()["id"]
 
 
 async def test_hostel_leave_rules(client: httpx.AsyncClient, login: Login) -> None:

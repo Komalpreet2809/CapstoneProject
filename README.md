@@ -8,8 +8,10 @@ with citations, and opens any portal page.
 It runs against the **Mini UMS**, a self-built portal with fully synthetic data. No real
 university system or student data is ever used.
 
-**Status:** M3 (voice MVP) done. The Univra portal (M2) works end to end, and the assistant
-answers attendance questions by voice and by text. See [docs/plan.md](docs/plan.md) for
+**Status:** M1–M6 done; M7 (evaluation) is next. The assistant answers attendance, fees,
+timetable, exams and assignments, opens portal pages, files RMS requests and hostel leave after
+an explicit yes, tracks them, and answers rulebook questions with citations, in English, Hindi,
+Hinglish and Punjabi. Staff see live conversations and hand-offs on the dashboard. See [docs/plan.md](docs/plan.md) for
 milestones, [docs/architecture.md](docs/architecture.md) for how a voice turn flows, and
 [docs/decisions.md](docs/decisions.md) for design decisions.
 
@@ -25,7 +27,7 @@ make up      # build and start everything, wait until healthy, run smoke checks
 | What | URL |
 |---|---|
 | Mini UMS (student portal) | http://localhost:3000 |
-| Staff dashboard (service status for now) | http://localhost:3001 |
+| Staff dashboard (live conversations, hand-offs, service status) | http://localhost:3001 |
 | Mini UMS API docs | http://localhost:8001/docs |
 | Orchestrator / gateway API docs | http://localhost:8002/docs, http://localhost:8003/docs |
 | Widget bundle | http://localhost:4100/widget.js |

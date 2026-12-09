@@ -6,8 +6,9 @@ Flow (brief §6.4: domain node -> confirm -> execute -> respond):
 - `resume` handles the next turn while an action is pending: a missing detail, or the answer
   to the read-back. Only "yes" executes; "no" cancels; "change" starts over; anything else is
   not a yes (rule 2) and is asked once more, then the action is dropped.
-- Execute sends the action's fixed idempotency key (rule 3). A similar open request (rule 7)
-  is offered instead of a new one, and needs its own yes.
+- Execute sends the action's fixed idempotency key (rule 3). When a similar request is already
+  open (rule 7), adding what was said to it as a note is offered instead, with its own yes.
+  The notes API has no idempotency key, so a failed note is reported, never retried.
 
 The pending action travels in the graph state as `pending`; the API stores whatever the turn
 leaves there (None clears it).
@@ -72,13 +73,31 @@ def make_do_nodes(ums: MiniUms, classifier: Classifier) -> dict[str, Any]:
             return {"reply": replies.ask_slot(missing), "pending": action}
         return {"reply": _readback(action), "pending": action}
 
+    async def add_note(token: str, action: PendingAction) -> Node:
+        assert action.similar is not None
+        try:
+            status, result = await ums.add_note(
+                token, action.similar["number"], action.args["description"]
+            )
+        except UmsUnauthorized:
+            return {"reply": replies.session_ended(), "pending": None}
+        except UmsUnavailable:
+            # Not kept pending: notes have no idempotency key, so a second yes could add it twice.
+            log.warning("note write failed")
+            return {"reply": replies.note_unconfirmed(), "pending": None}
+        if status == 200:
+            log.info("note added")
+            return {"reply": replies.note_added(result), "pending": None}
+        detail = result.get("detail") or "the note was not accepted"
+        return {"reply": replies.write_refused(str(detail), "ticket"), "pending": None}
+
     async def execute(state: dict[str, Any], action: PendingAction) -> Node:
         token = state["api_token"]
+        if action.stage == "duplicate":
+            return await add_note(token, action)
         try:
             if action.kind == "ticket":
                 body = dict(action.args, declaration_version=await ums.declaration_version())
-                if action.stage == "duplicate":
-                    body["allow_duplicate"] = True
                 status, result = await ums.create_ticket(token, body, action.key)
             else:
                 status, result = await ums.apply_leave(token, action.args, action.key)
@@ -90,7 +109,8 @@ def make_do_nodes(ums: MiniUms, classifier: Classifier) -> dict[str, Any]:
             return {"reply": replies.data_unavailable("requests"), "pending": action}
         if action.kind == "ticket" and status == 409 and "similar" in result:
             action.stage, action.similar = "duplicate", result["similar"]
-            return {"reply": replies.duplicate_offer(result["similar"]), "pending": action}
+            reply = replies.duplicate_offer(result["similar"], action.args["description"])
+            return {"reply": reply, "pending": action}
         if status in (200, 201):
             log.info("write confirmed", extra={"kind": action.kind, "replayed": status == 200})
             if action.kind == "ticket":

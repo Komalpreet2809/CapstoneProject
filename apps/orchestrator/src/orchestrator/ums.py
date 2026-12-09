@@ -96,16 +96,15 @@ class MiniUms:
         return result
 
     async def _post(
-        self, path: str, token: str, body: dict[str, Any], key: str
+        self, path: str, token: str, body: dict[str, Any], key: str | None
     ) -> tuple[int, dict[str, Any]]:
         """POST a write; return (status, body) so the caller can tell created from replayed,
         duplicate or refused. Only transport failures and 5xx raise."""
+        headers = {"Authorization": f"Bearer {token}"}
+        if key is not None:
+            headers["Idempotency-Key"] = key
         try:
-            response = await self._client.post(
-                path,
-                json=body,
-                headers={"Authorization": f"Bearer {token}", "Idempotency-Key": key},
-            )
+            response = await self._client.post(path, json=body, headers=headers)
         except httpx.HTTPError as exc:
             raise UmsUnavailable(type(exc).__name__) from exc
         if response.status_code == 401:
@@ -118,6 +117,10 @@ class MiniUms:
         self, token: str, body: dict[str, Any], key: str
     ) -> tuple[int, dict[str, Any]]:
         return await self._post("/me/tickets", token, body, key)
+
+    async def add_note(self, token: str, number: str, note: str) -> tuple[int, dict[str, Any]]:
+        """The notes API takes no idempotency key: callers must not retry it."""
+        return await self._post(f"/me/tickets/{number}/notes", token, {"note": note}, None)
 
     async def apply_leave(
         self, token: str, body: dict[str, Any], key: str

@@ -334,14 +334,32 @@ def ticket_created(t: dict[str, Any]) -> Reply:
     return Reply(s, _list("Request logged", s[0], items, RMS_HISTORY_LINK))
 
 
-def duplicate_offer(similar: dict[str, Any]) -> Reply:
+def duplicate_offer(similar: dict[str, Any], note: str) -> Reply:
+    # Rule 7: offer a note on the open request instead of a second one.
     s = [
         f"You already have an open request like this: number {similar['speakable']}, "
         f"{similar['title']}.",
-        f"Shall I log a new one anyway? {CONFIRM_HINT}",
+        f"Shall I add what you said to it as a note? {CONFIRM_HINT}",
     ]
-    rows = [("Open request", similar["request_id"]), ("Title", similar["title"])]
-    return Reply(s, _confirm_card("Log a second request?", rows, "No new request is logged yet."))
+    rows = [("Open request", similar["request_id"]), ("Title", similar["title"]), ("Note", note)]
+    return Reply(s, _confirm_card("Add a note instead?", rows, "Nothing is saved yet."))
+
+
+def note_added(t: dict[str, Any]) -> Reply:
+    s = [
+        f"Done. I've added your note to request number {t['speakable']}.",
+        f"The full request ID is {t['request_id']}. You can follow it in RMS History.",
+    ]
+    items = [_item("Request ID", t["request_id"], t["title"], "ok")]
+    return Reply(s, _list("Note added", s[0], items, RMS_HISTORY_LINK))
+
+
+def note_unconfirmed() -> Reply:
+    s = [
+        "I couldn't confirm the note was added.",
+        "Please check the request in RMS History before trying again.",
+    ]
+    return Reply(s, _message("Note not confirmed", " ".join(s), RMS_HISTORY_LINK))
 
 
 def leave_applied(leave: dict[str, Any], today: date) -> Reply:
