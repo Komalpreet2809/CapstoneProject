@@ -20,6 +20,8 @@ export async function logout(): Promise<void> {
 
 export async function acknowledge(id: string): Promise<void> {
   const staff = await requireStaff();
+  // The button is hidden for viewers, but a server action can be called directly.
+  if (staff.role !== "admin") throw new Error("Only admins can acknowledge hand-offs.");
   await desk(`escalations/${encodeURIComponent(id)}/ack?by=${encodeURIComponent(staff.user)}`, {
     method: "POST",
   });

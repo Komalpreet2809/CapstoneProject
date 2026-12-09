@@ -29,6 +29,7 @@ class FakeUms:
     def __init__(self) -> None:
         self.writes: list[tuple[str, dict[str, Any], str]] = []
         self.duplicate = False
+        self.notes_down = False
 
     def handle(self, request: httpx.Request) -> httpx.Response:
         if request.headers.get("Authorization") != f"Bearer {TOKEN}" and request.method == "POST":
@@ -46,9 +47,11 @@ class FakeUms:
             return httpx.Response(200, json={"declarations": {"version": "2026-11"}})
         if request.method == "POST":
             body = json.loads(request.content)
-            key = request.headers["Idempotency-Key"]
-            replay = any(k == key for _, _, k in self.writes)
+            key = request.headers.get("Idempotency-Key", "")
+            replay = bool(key) and any(k == key for _, _, k in self.writes)
             self.writes.append((path, body, key))
+            if path == "/me/tickets/10019/notes":
+                return httpx.Response(503) if self.notes_down else httpx.Response(200, json=SIMILAR)
             if path == "/me/tickets":
                 if self.duplicate and not body.get("allow_duplicate"):
                     return httpx.Response(409, json={"detail": "similar", "similar": SIMILAR})
@@ -146,11 +149,27 @@ async def test_similar_open_request_is_offered_first(
     assert "You already have an open request like this: number 1 0 0 1 9" in spoken
     assert card["kind"] == "confirm"
 
+    assert "Shall I add what you said to it as a note?" in spoken
+    assert ums.writes[1:] == []  # offered, nothing written yet
+
     spoken, _ = await say(client, sid, "yes")
-    assert spoken.startswith("Done.")
+    assert spoken.startswith("Done. I've added your note to request number 1 0 0 1 9.")
     first, second = ums.writes
-    assert first[2] == second[2]  # the same idempotency key for the same action
-    assert second[1]["allow_duplicate"] is True
+    assert first[0] == "/me/tickets"
+    assert second[0] == "/me/tickets/10019/notes"  # a note on the open one, not a second ticket
+    assert second[1] == {"note": first[1]["description"]}
+
+
+async def test_a_failed_note_is_not_retried(client: httpx.AsyncClient, ums: FakeUms) -> None:
+    # Notes carry no idempotency key, so a retry after a timeout could add the note twice.
+    ums.duplicate, ums.notes_down = True, True
+    sid = await session(client)
+    await say(client, sid, "my wifi keeps disconnecting")
+    await say(client, sid, "yes")
+    spoken, _ = await say(client, sid, "yes")
+    assert spoken.startswith("I couldn't confirm the note was added.")
+    await say(client, sid, "yes")
+    assert [path for path, _, _ in ums.writes].count("/me/tickets/10019/notes") == 1
 
 
 async def test_leave_asks_for_missing_details_then_applies(

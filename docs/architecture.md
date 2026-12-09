@@ -1,8 +1,8 @@
 # Architecture
 
-Status: **M3 (voice MVP)**. The Mini UMS is complete for M2; the voice pipeline answers one
-Ask feature (attendance) by voice and by text. Design decisions are in
-[decisions.md](decisions.md).
+Status: **M6 done**. The assistant covers Ask, Navigate, Do and Track, rulebook answers and
+four languages; after every turn the orchestrator checks for escalation and publishes hand-offs
+to the staff dashboard. Design decisions are in [decisions.md](decisions.md).
 
 ## Services
 
@@ -34,6 +34,7 @@ flowchart LR
   worker -- budget, latency --> redis
   api --> db
   staff --> dash
+  dash -- staff desk, live over SSE --> orch
   dash -. polls /ready .-> api & orch & gw & widget & web
 ```
 
@@ -48,7 +49,7 @@ flowchart LR
 | `gateway` | Mints LiveKit room tokens and dispatches the agent worker | M3 |
 | `gateway-worker` | VAD, end of turn, STT, TTS, barge-in, latency; calls the orchestrator | M3 |
 | `widget` | Mic button, captions, cards, text input; one JS file | M3 |
-| `dashboard` | Staff dashboard; today a live status page | M1, M6 |
+| `dashboard` | Staff dashboard: live conversations, hand-off queue, service status | M1, M6 |
 
 ## A voice turn
 

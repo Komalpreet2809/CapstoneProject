@@ -51,6 +51,11 @@ async def apply_leave(
 ) -> LeaveOut:
     fingerprint = request_hash(body)
     async with pool.acquire() as conn, conn.transaction():
+        # Lock first: a concurrent retry with the same key then waits and finds the saved leave
+        # below, instead of reading it as an overlapping one (409).
+        student = await conn.fetchrow(
+            "SELECT is_hosteller FROM students WHERE reg_no = $1 FOR UPDATE", session.reg_no
+        )
         replay = await conn.fetchrow("SELECT * FROM hostel_leaves WHERE idempotency_key = $1", key)
         if replay is not None:
             if replay["reg_no"] != session.reg_no:
@@ -63,9 +68,6 @@ async def apply_leave(
             response.status_code = status.HTTP_200_OK
             return leave_out(replay)
 
-        student = await conn.fetchrow(
-            "SELECT is_hosteller FROM students WHERE reg_no = $1 FOR UPDATE", session.reg_no
-        )
         if not student["is_hosteller"]:
             raise HTTPException(
                 status.HTTP_422_UNPROCESSABLE_CONTENT, "Hostel leave is only for hostel residents"

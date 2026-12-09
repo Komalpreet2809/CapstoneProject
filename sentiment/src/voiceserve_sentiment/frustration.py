@@ -110,17 +110,18 @@ URGENT = _words(
     "ਜਲਦੀ",
     "ਹਾਲੇ ਤੱਕ",
 )
+# A request for a person, not a mention of one: "who is the warden?" must not escalate.
+_PERSON = r"(a |an |the |some )?(human|person|someone|somebody|staff|agent|warden|office|operator)"
 HUMAN = _words(
     "human",
     "real person",
-    "a person",
     "someone real",
-    "staff",
-    "agent",
-    "warden",
-    "talk to (someone|somebody|a person|the office|staff)",
-    "call me",
+    rf"(talk|speak|chat) (to|with) {_PERSON}",
+    rf"(connect|transfer|put) me (to|with|through to) {_PERSON}",
+    "(want|need) (a |an )?(human|agent|operator)",
+    "call me back",
     "call back",
+    "someone (to )?call me",
     "insaan",
     "kisi se baat",
     "kisi aadmi se",
@@ -130,9 +131,14 @@ HUMAN = _words(
     "इंसान",
     "ਕਿਸੇ ਨਾਲ ਗੱਲ",
 )
+# Fire and smoke as events, not topics: "fire safety rules" or a "fire drill" must not page staff.
 SAFETY = _words(
-    "fire",
-    "smoke",
+    "(there is|there's|there was) (a )?(fire|smoke)",
+    "(fire|smoke) (in|at|near|on|from|coming)",
+    "(on|caught|catch|catching) fire",
+    "fire broke out",
+    "(smell|smelling|see|seeing) smoke",
+    "something is burning",
     "ragging",
     "ragged",
     "harass(ed|ment|ing)?",
@@ -148,11 +154,11 @@ SAFETY = _words(
     "hurt myself",
     "threat(ened|s)?",
     "molest(ed|ation)?",
-    "aag",
+    r"aag lag\w*",
     "रैगिंग",
-    "आग",
+    r"आग लग\w*",
     "आत्महत्या",
-    "ਅੱਗ",
+    r"ਅੱਗ ਲ\w*",
     "ਰੈਗਿੰਗ",
 )
 

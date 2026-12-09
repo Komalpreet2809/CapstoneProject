@@ -59,11 +59,34 @@ def test_fusion_weights() -> None:
         ("hostel mein aag lagi hai", "safety", "HIGH"),
         ("I want to talk to a real person", "asked_human", "NORMAL"),
         ("kisi insaan se baat karni hai", "asked_human", "NORMAL"),
+        ("my room is on fire", "safety", "HIGH"),
+        ("there is smoke coming from the lab", "safety", "HIGH"),
+        ("हॉस्टल में आग लगी है", "safety", "HIGH"),
+        ("I want to speak to the warden", "asked_human", "NORMAL"),
+        ("please connect me to staff", "asked_human", "NORMAL"),
+        ("can someone call me back", "asked_human", "NORMAL"),
     ],
 )
 def test_immediate_escalation(said: str, reason: str, priority: str) -> None:
     decision = Tracker().observe(said, failed=False)
     assert (decision.escalate, decision.reason, decision.priority) == (True, reason, priority)
+
+
+@pytest.mark.parametrize(
+    "said",
+    [
+        "Who is the hostel warden?",
+        "What are the staff room timings?",
+        "call me when my fee is updated",
+        "Can a person take leave for five days?",
+        "What is the fire safety rule in the hostel?",
+        "what is the no smoke rule",
+        "is there a fire drill today",
+        "आग से बचाव के नियम क्या हैं",
+    ],
+)
+def test_mentioning_a_person_or_fire_is_not_an_escalation(said: str) -> None:
+    assert not Tracker().observe(said, failed=False).escalate
 
 
 def test_two_failures_in_a_row_escalate() -> None:

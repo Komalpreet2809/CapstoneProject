@@ -37,6 +37,10 @@ ENGLISH = [
     "I'll log a Hostel request, Electrical, for BH-3 room 412: Fan is not working.",
     "Done. Your request number is 1 2 1 0 5.",
     "Shall I go ahead? Say yes to go ahead, or no to cancel.",
+    "Shall I add what you said to it as a note? Say yes to go ahead, or no to cancel.",
+    "Done. I've added your note to request number 1 0 0 1 9.",
+    "I couldn't confirm the note was added.",
+    "Please check the request in RMS History before trying again.",
 ]
 
 
