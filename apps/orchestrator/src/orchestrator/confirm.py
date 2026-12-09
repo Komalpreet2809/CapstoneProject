@@ -21,6 +21,8 @@ _CHANGE = r"change|edit|wrong|wait|actually|modify|not (that|this)|galat"
 _YES_RE = re.compile(rf"\b({_YES})\b", re.IGNORECASE)
 _NO_RE = re.compile(rf"\b({_NO})\b", re.IGNORECASE)
 _CHANGE_RE = re.compile(rf"\b({_CHANGE})\b", re.IGNORECASE)
+# "not sure", "not really sure", "not right now": a yes word under "not" is not a yes.
+_NEGATED_YES_RE = re.compile(rf"\bnot\s+(\w+\s+)?({_YES})\b", re.IGNORECASE)
 
 
 def parse_confirmation(text: str | None) -> Answer | None:
@@ -31,6 +33,8 @@ def parse_confirmation(text: str | None) -> Answer | None:
     said_yes = bool(_YES_RE.search(text))
     if said_change:
         return "change"
+    if _NEGATED_YES_RE.search(text):
+        return None  # hedged: ask again
     if said_yes and said_no:
         return None  # mixed: ask again
     if said_no:

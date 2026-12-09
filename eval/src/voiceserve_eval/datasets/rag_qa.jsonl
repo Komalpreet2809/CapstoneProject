@@ -1,0 +1,100 @@
+{"id": "q001", "lang": "en", "question": "Which types of classes does the attendance policy cover?", "doc": "attendance-policy", "sections": ["1"], "must_contain": "lectures, tutorials and practicals"}
+{"id": "q002", "lang": "en", "question": "who all does the attendance rule actually apply to", "doc": "attendance-policy", "sections": ["1"], "must_contain": "every student enrolled in a degree programme"}
+{"id": "q003", "lang": "en", "question": "Do tutorials come under the attendance policy, or is it only for lectures?", "doc": "attendance-policy", "sections": ["1"], "must_contain": "including lectures, tutorials and practicals"}
+{"id": "q004", "lang": "en", "question": "What is the minimum attendance required in each course?", "doc": "attendance-policy", "sections": ["2"], "must_contain": "at least 75 percent"}
+{"id": "q005", "lang": "en", "question": "if i have like 95 percent in maths can that cover up my low attendence in physics", "doc": "attendance-policy", "sections": ["2"], "must_contain": "does not make up for a shortfall in another"}
+{"id": "q006", "lang": "en", "question": "Over what period is my attendance calculated, from when to when?", "doc": "attendance-policy", "sections": ["2"], "must_contain": "from the first class of the term to the last class before the end-term examination"}
+{"id": "q007", "lang": "hi", "question": "हर course में कम से कम कितनी attendance चाहिए?", "doc": "attendance-policy", "sections": ["2"], "must_contain": "at least 75 percent"}
+{"id": "q008", "lang": "en", "question": "What happens if my attendance in a subject drops below 75 percent?", "doc": "attendance-policy", "sections": ["3"], "must_contain": "not eligible to sit the end-term examination of that course"}
+{"id": "q009", "lang": "en", "question": "I've been marked detained in one course. Do I have to take it again?", "doc": "attendance-policy", "sections": ["3"], "must_contain": "must re-register for it in a later term"}
+{"id": "q010", "lang": "hinglish", "question": "agar kisi subject mein attendance 75 se kam ho gayi toh kya hoga?", "doc": "attendance-policy", "sections": ["3"], "must_contain": "marked detained"}
+{"id": "q011", "lang": "en", "question": "Can the Dean let me write the end-term even if I'm short on attendance? By how much?", "doc": "attendance-policy", "sections": ["4"], "must_contain": "up to 10 percent"}
+{"id": "q012", "lang": "en", "question": "I have 68 percent attendance in one course because I was in hospital for two weeks. Can I still sit the end-term exam?", "doc": "attendance-policy", "sections": ["4"], "must_contain": "at least 65 percent attendance"}
+{"id": "q013", "lang": "en", "question": "On what grounds can an attendance shortfall be condoned?", "doc": "attendance-policy", "sections": ["4"], "must_contain": "documented medical reasons or official university duty"}
+{"id": "q014", "lang": "en", "question": "whats the last date to apply for condonation of attendence", "doc": "attendance-policy", "sections": ["4"], "must_contain": "before the end-term examination begins"}
+{"id": "q015", "lang": "en", "question": "I'm representing the university at an inter-college sports meet next week. How do I make sure I don't lose attendance for it?", "doc": "attendance-policy", "sections": ["5"], "must_contain": "apply for duty leave"}
+{"id": "q016", "lang": "en", "question": "What's the deadline to apply for duty leave after an event?", "doc": "attendance-policy", "sections": ["5"], "must_contain": "within 7 days of the event"}
+{"id": "q017", "lang": "en", "question": "Is there a cap on how much duty leave counts towards attendance?", "doc": "attendance-policy", "sections": ["5"], "must_contain": "up to a maximum of 10 percent"}
+{"id": "q018", "lang": "hinglish", "question": "cultural fest ke liye duty leave apply karni hai, kaunsa letter lagega?", "doc": "attendance-policy", "sections": ["5"], "must_contain": "a letter from the faculty coordinator"}
+{"id": "q019", "lang": "en", "question": "I was down with fever for a week. By when do I have to submit my medical certificate?", "doc": "attendance-policy", "sections": ["6"], "must_contain": "within 5 working days of returning to classes"}
+{"id": "q020", "lang": "en", "question": "does medical leave get counted as attendance or not", "doc": "attendance-policy", "sections": ["6"], "must_contain": "Medical leave does not count as attendance"}
+{"id": "q021", "lang": "en", "question": "Who needs to issue the medical certificate for medical leave?", "doc": "attendance-policy", "sections": ["6"], "must_contain": "a registered doctor"}
+{"id": "q022", "lang": "en", "question": "How many minutes late can I be before I'm marked absent in a class?", "doc": "attendance-policy", "sections": ["7"], "must_contain": "more than 10 minutes"}
+{"id": "q023", "lang": "en", "question": "um can I leave a lecture early if I've got somewhere to be", "doc": "attendance-policy", "sections": ["7"], "must_contain": "without the permission of the teacher"}
+{"id": "q024", "lang": "hi", "question": "अगर मैं class में 15 minute late पहुँचूँ तो क्या मेरी attendance लगेगी?", "doc": "attendance-policy", "sections": ["7"], "must_contain": "marked absent"}
+{"id": "q025", "lang": "en", "question": "How long does it take for attendance to show up on the portal after a class?", "doc": "attendance-policy", "sections": ["8"], "must_contain": "within 48 hours"}
+{"id": "q026", "lang": "en", "question": "My attendance for last Tuesday's lab shows absent but I was there. How do I get it corrected?", "doc": "attendance-policy", "sections": ["8"], "must_contain": "Attendance Discrepancy"}
+{"id": "q027", "lang": "hinglish", "question": "teen hafte purani class ki attendance galat lagi hai, kya ab correct ho sakti hai?", "doc": "attendance-policy", "sections": ["8"], "must_contain": "Corrections are not made after 7 days."}
+{"id": "q028", "lang": "en", "question": "What's the weightage of the mid-sem and end-sem exams in a theory course?", "doc": "examination-policy", "sections": ["1"], "must_contain": "mid-term examination worth 20 percent"}
+{"id": "q029", "lang": "en", "question": "how much is continuous assessment worth", "doc": "examination-policy", "sections": ["1"], "must_contain": "continuous assessment worth 30 percent"}
+{"id": "q030", "lang": "en", "question": "Do practical courses have a written end-term exam?", "doc": "examination-policy", "sections": ["1"], "must_contain": "assessed entirely through lab evaluation"}
+{"id": "q031", "lang": "en", "question": "Can I sit my end-term exam if my fees are overdue?", "doc": "examination-policy", "sections": ["2"], "must_contain": "no unpaid fees that are overdue"}
+{"id": "q032", "lang": "en", "question": "What are the eligibility conditions for appearing in the end-term examination?", "doc": "examination-policy", "sections": ["2"], "must_contain": "at least 75 percent attendance in that course"}
+{"id": "q033", "lang": "en", "question": "my attendance is fine but i still owe some fees, will they stop me from writing the end term", "doc": "examination-policy", "sections": ["2"], "must_contain": "no unpaid fees that are overdue"}
+{"id": "q034", "lang": "en", "question": "When will admit cards be released for the end-terms?", "doc": "examination-policy", "sections": ["3"], "must_contain": "7 days before the first end-term examination"}
+{"id": "q035", "lang": "en", "question": "What documents do I need to carry to the exam hall?", "doc": "examination-policy", "sections": ["3"], "must_contain": "printed admit card and their university ID card"}
+{"id": "q036", "lang": "en", "question": "I left my ID card in the hostel but I have my admit card. Will they let me into the exam?", "doc": "examination-policy", "sections": ["3"], "must_contain": "A student without both is not allowed into the examination hall."}
+{"id": "q037", "lang": "hi", "question": "admit card कब से download कर सकते हैं?", "doc": "examination-policy", "sections": ["3"], "must_contain": "7 days before the first end-term examination"}
+{"id": "q038", "lang": "en", "question": "How early should I reach the examination hall?", "doc": "examination-policy", "sections": ["4"], "must_contain": "at least 30 minutes before the examination starts"}
+{"id": "q039", "lang": "en", "question": "im running late for my exam, till what time will they still let me in", "doc": "examination-policy", "sections": ["4"], "must_contain": "No student is allowed in more than 30 minutes after the start."}
+{"id": "q040", "lang": "hinglish", "question": "exam hall mein smart watch ya phone le ja sakte hain kya?", "doc": "examination-policy", "sections": ["4"], "must_contain": "Mobile phones, smart watches and other electronic devices are not allowed"}
+{"id": "q041", "lang": "en", "question": "What is the punishment for cheating in an exam?", "doc": "examination-policy", "sections": ["5"], "must_contain": "receives zero marks in that examination"}
+{"id": "q042", "lang": "en", "question": "Does whispering to the person next to me during an exam count as unfair means?", "doc": "examination-policy", "sections": ["5"], "must_contain": "communicating with another student during an examination"}
+{"id": "q043", "lang": "en", "question": "If someone gets caught copying, who decides what happens to them after that?", "doc": "examination-policy", "sections": ["5"], "must_contain": "referred to the disciplinary committee"}
+{"id": "q044", "lang": "en", "question": "What are the passing marks for a course?", "doc": "examination-policy", "sections": ["6"], "must_contain": "at least 40 percent of the total marks of the course"}
+{"id": "q045", "lang": "en", "question": "how long after the end sems do results come out", "doc": "examination-policy", "sections": ["6"], "must_contain": "within 30 days of the last end-term examination"}
+{"id": "q046", "lang": "hi", "question": "course pass करने के लिए कितने percent marks चाहिए?", "doc": "examination-policy", "sections": ["6"], "must_contain": "at least 40 percent"}
+{"id": "q047", "lang": "en", "question": "I failed a course. How and by when do I register for the re-appear exam?", "doc": "examination-policy", "sections": ["7"], "must_contain": "within 15 days of the result"}
+{"id": "q048", "lang": "en", "question": "What is the fee for a re-appear exam?", "doc": "examination-policy", "sections": ["7"], "must_contain": "1,000 rupees per course"}
+{"id": "q049", "lang": "en", "question": "How often are reappear exams conducted?", "doc": "examination-policy", "sections": ["7"], "must_contain": "held once each term"}
+{"id": "q050", "lang": "hinglish", "question": "back paper ki fees kitni hai per subject?", "doc": "examination-policy", "sections": ["7"], "must_contain": "1,000 rupees per course"}
+{"id": "q051", "lang": "en", "question": "What's the deadline for applying for re-evaluation?", "doc": "examination-policy", "sections": ["8"], "must_contain": "within 7 days of the result"}
+{"id": "q052", "lang": "en", "question": "how much does it cost to get my answer sheet rechecked", "doc": "examination-policy", "sections": ["8"], "must_contain": "500 rupees per course"}
+{"id": "q053", "lang": "en", "question": "If my marks go up after re-evaluation, do I get the fee back?", "doc": "examination-policy", "sections": ["8"], "must_contain": "the fee is refunded"}
+{"id": "q054", "lang": "hinglish", "question": "re-evaluation ke baad marks change ho gaye toh kaunsa result final mana jayega?", "doc": "examination-policy", "sections": ["8"], "must_contain": "the revised result replaces the earlier one"}
+{"id": "q055", "lang": "hi", "question": "hostel में रात को कितने बजे तक वापस आना होता है?", "doc": "hostel-rules", "sections": ["1"], "must_contain": "by 10 PM"}
+{"id": "q056", "lang": "en", "question": "so what time do the hostel gates open in the morning", "doc": "hostel-rules", "sections": ["1"], "must_contain": "The hostel gates open at 6 AM."}
+{"id": "q057", "lang": "en", "question": "I have a late event on campus. How do I get permission to come back to the hostel after curfew?", "doc": "hostel-rules", "sections": ["1"], "must_contain": "prior permission from the warden through the portal"}
+{"id": "q058", "lang": "en", "question": "I want to go home this weekend. How early do I need to apply for hostel leave?", "doc": "hostel-rules", "sections": ["2"], "must_contain": "at least 24 hours before leaving"}
+{"id": "q059", "lang": "en", "question": "What is the maximum number of days allowed in a single hostel leave?", "doc": "hostel-rules", "sections": ["2"], "must_contain": "at most 30 days"}
+{"id": "q060", "lang": "hinglish", "question": "hostel leave kaun approve karta hai?", "doc": "hostel-rules", "sections": ["2"], "must_contain": "Leave is approved by the warden."}
+{"id": "q061", "lang": "en", "question": "Can my friends from outside visit me in the hostel?", "doc": "hostel-rules", "sections": ["3"], "must_contain": "Only parents and guardians registered at admission may visit residents."}
+{"id": "q062", "lang": "en", "question": "What are the visiting hours for parents at the hostel?", "doc": "hostel-rules", "sections": ["3"], "must_contain": "4 PM to 7 PM"}
+{"id": "q063", "lang": "en", "question": "Can my parents stay overnight in my room when they come to visit?", "doc": "hostel-rules", "sections": ["3"], "must_contain": "Visitors are not allowed in residents' rooms or to stay overnight."}
+{"id": "q064", "lang": "en", "question": "where r visitors allowed to meet residents", "doc": "hostel-rules", "sections": ["3"], "must_contain": "only in the common room"}
+{"id": "q065", "lang": "en", "question": "What are the mess timings for dinner?", "doc": "hostel-rules", "sections": ["4"], "must_contain": "dinner from 7:30 PM to 9:30 PM"}
+{"id": "q066", "lang": "en", "question": "Do I have to pay extra for mess food on top of the hostel charges?", "doc": "hostel-rules", "sections": ["4"], "must_contain": "Mess charges are part of the hostel fee."}
+{"id": "q067", "lang": "hinglish", "question": "mess se khana room mein le ja sakte hain kya?", "doc": "hostel-rules", "sections": ["4"], "must_contain": "Food may not be taken out of the mess hall."}
+{"id": "q068", "lang": "en", "question": "can i keep an electric kettel in my hostle room", "doc": "hostel-rules", "sections": ["5"], "must_contain": "electric kettles are not allowed in rooms"}
+{"id": "q069", "lang": "en", "question": "Am I allowed to use my laptop charger and a table lamp in my room?", "doc": "hostel-rules", "sections": ["5"], "must_contain": "Laptops, phone chargers, table lamps and electric shavers are allowed."}
+{"id": "q070", "lang": "en", "question": "What happens if the warden finds a room heater in my room?", "doc": "hostel-rules", "sections": ["5"], "must_contain": "Appliances found in breach of this rule are confiscated."}
+{"id": "q071", "lang": "en", "question": "The tap in my hostel bathroom is leaking. How do I get it fixed?", "doc": "hostel-rules", "sections": ["6"], "must_contain": "RMS request under Hostel or IT Services"}
+{"id": "q072", "lang": "en", "question": "wifi in my hostel room isnt working, where do i complain", "doc": "hostel-rules", "sections": ["6"], "must_contain": "Hostel or IT Services"}
+{"id": "q073", "lang": "en", "question": "The switchboard in my room is sparking. Can I just fix it myself?", "doc": "hostel-rules", "sections": ["6"], "must_contain": "Residents must not repair electrical fittings themselves."}
+{"id": "q074", "lang": "en", "question": "What action is taken against a student found guilty of ragging?", "doc": "hostel-rules", "sections": ["7"], "must_contain": "expelled from the hostel"}
+{"id": "q075", "lang": "en", "question": "How can I report ragging without revealing my identity?", "doc": "hostel-rules", "sections": ["7"], "must_contain": "reported confidentially"}
+{"id": "q076", "lang": "hinglish", "question": "seniors ragging kar rahe hain, complain kahan karun?", "doc": "hostel-rules", "sections": ["7"], "must_contain": "anti-ragging helpline"}
+{"id": "q077", "lang": "en", "question": "What's the fine for coming back to the hostel late?", "doc": "hostel-rules", "sections": ["8"], "must_contain": "fine of 500 rupees"}
+{"id": "q078", "lang": "en", "question": "What happens the first time I come in after 10 PM without permission?", "doc": "hostel-rules", "sections": ["8"], "must_contain": "written warning"}
+{"id": "q079", "lang": "en", "question": "I accidentally broke a chair in my room. Will I have to pay for it?", "doc": "hostel-rules", "sections": ["8"], "must_contain": "charged at the cost of repair"}
+{"id": "q080", "lang": "hinglish", "question": "hostel mein late entry pe kitna fine lagta hai?", "doc": "hostel-rules", "sections": ["8"], "must_contain": "500 rupees"}
+{"id": "q081", "lang": "en", "question": "What is the minimum CGPA required to sit for campus placements?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q082", "lang": "en", "question": "How do I apply for a merit scholarship?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q083", "lang": "en", "question": "What is the fine for returning a library book late?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q084", "lang": "en", "question": "Where can students park their bikes on campus?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q085", "lang": "en", "question": "How much is the hostel fee per semester?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q086", "lang": "en", "question": "Can I change my hostel room in the middle of the semester?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q087", "lang": "en", "question": "Is there a dress code for the end-term exams?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q088", "lang": "en", "question": "How do I get a duplicate university ID card if I lose mine?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q089", "lang": "en", "question": "How many credits do I need to graduate?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q090", "lang": "en", "question": "What is the late fee if I pay my tuition after the due date?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q091", "lang": "en", "question": "If two of my end-term exams are on the same day, can one be rescheduled?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q092", "lang": "en", "question": "Are grace marks given if I miss passing by one or two marks?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q093", "lang": "en", "question": "Are pets allowed in the hostel?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q094", "lang": "en", "question": "Can day scholars eat in the hostel mess?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q095", "lang": "en", "question": "How do I request an official transcript?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q096", "lang": "en", "question": "What is the plagiarism policy for assignments and projects?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q097", "lang": "en", "question": "I missed my mid-term because I was ill. Can I take it later?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q098", "lang": "hinglish", "question": "campus gym kitne baje khulta hai?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q099", "lang": "hinglish", "question": "college bus pass kaise banwana hai?", "doc": null, "sections": [], "must_contain": null}
+{"id": "q100", "lang": "hinglish", "question": "hostel mein laundry ki facility hai kya?", "doc": null, "sections": [], "must_contain": null}

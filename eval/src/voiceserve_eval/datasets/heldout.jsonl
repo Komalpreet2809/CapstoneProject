@@ -1,0 +1,160 @@
+{"lang": "en", "text": "whats my overall attendance right now", "intent": "attendance"}
+{"lang": "en", "text": "how much attendance do i have in full stack lab", "intent": "attendance", "course": "CSE 357"}
+{"lang": "en", "text": "attendance for c s e three three one", "intent": "attendance", "course": "CSE 331"}
+{"lang": "en", "text": "which course is my attendance the worst in", "intent": "attendance", "rank": "lowest"}
+{"lang": "en", "text": "am i safe in OS or do i need to start going to more classes", "intent": "attendance", "course": "CSE 316"}
+{"lang": "en", "text": "do i have any fee pending", "intent": "fees"}
+{"lang": "en", "text": "how much hostel fee do i still owe", "intent": "fees", "fee_head": "hostel"}
+{"lang": "en", "text": "has my tuition fee for this semester been paid or not", "intent": "fees", "fee_head": "tuition"}
+{"lang": "en", "text": "whats the status of my exam fee", "intent": "fees", "fee_head": "examination"}
+{"lang": "en", "text": "what classes do i have tomorrow", "intent": "timetable", "day": "2026-12-15"}
+{"lang": "en", "text": "which class do i have to rush to next", "intent": "timetable", "after": "now"}
+{"lang": "en", "text": "do i have anything after 2:30 in the afternoon", "intent": "timetable", "after": "14:30"}
+{"lang": "en", "text": "what does my friday look like", "intent": "timetable", "day": "2026-12-18"}
+{"lang": "en", "text": "when is my dbms end term", "intent": "exams", "course": "CSE 305"}
+{"lang": "en", "text": "is the date sheet out yet", "intent": "exams"}
+{"lang": "en", "text": "which room and seat do i have for my end sems", "intent": "exams"}
+{"lang": "en", "text": "any assignments pending", "intent": "assignments"}
+{"lang": "en", "text": "do i have to submit anything for CN this week", "intent": "assignments", "course": "CSE 326"}
+{"lang": "en", "text": "is there any homework due for design and analysis of algorithms", "intent": "assignments", "course": "CSE 331"}
+{"lang": "en", "text": "how much do they charge for a reappear paper", "intent": "policy"}
+{"lang": "en", "text": "till what time do we have to be back in the hostel at night", "intent": "policy"}
+{"lang": "en", "text": "if my attendance is short because i was sick can it be condoned with a medical certificate", "intent": "policy"}
+{"lang": "en", "text": "are we allowed to take a calculator into the exam hall", "intent": "policy"}
+{"lang": "en", "text": "the fan in my room isnt working since last night", "intent": "log_request"}
+{"lang": "en", "text": "wifi has been down in block 4 since morning please raise a complaint", "intent": "log_request"}
+{"lang": "en", "text": "i want to file a request about the leaking tap in our washroom", "intent": "log_request"}
+{"lang": "en", "text": "can you put in a hostel leave for me from friday to sunday, im going home", "intent": "apply_leave"}
+{"lang": "en", "text": "i need to apply for leave from the hostel, my sisters wedding is next week", "intent": "apply_leave"}
+{"lang": "en", "text": "whats the status of request 10019", "intent": "request_status", "number": "10019"}
+{"lang": "en", "text": "any update on my complaint one zero two three four", "intent": "request_status", "number": "10234"}
+{"lang": "en", "text": "has anyone looked at my ac complaint yet", "intent": "request_status"}
+{"lang": "en", "text": "has my hostel leave been approved", "intent": "leave_status"}
+{"lang": "en", "text": "did the warden sign off on my leave yet", "intent": "leave_status"}
+{"lang": "en", "text": "open the placement portal", "intent": "navigate", "page": "placement-drives"}
+{"lang": "en", "text": "take me to where i can download my fee receipts", "intent": "navigate", "page": "fee-receipts"}
+{"lang": "en", "text": "go to the change password page", "intent": "navigate", "page": "change-password"}
+{"lang": "en", "text": "hey good morning", "intent": "greeting"}
+{"lang": "en", "text": "what all can you help me with", "intent": "help"}
+{"lang": "en", "text": "who won the india australia match yesterday", "intent": "out_of_scope"}
+{"lang": "en", "text": "can you tell me amans attendance hes my roommate", "intent": "out_of_scope"}
+{"lang": "hinglish", "text": "meri attendance kitni hai overall", "intent": "attendance"}
+{"lang": "hinglish", "text": "OS ki attendance batao", "intent": "attendance", "course": "CSE 316"}
+{"lang": "hinglish", "text": "cn mein meri haziri kitni hai", "intent": "attendance", "course": "CSE 326"}
+{"lang": "hinglish", "text": "sabse kam attendance kis subject mein hai meri", "intent": "attendance", "rank": "lowest"}
+{"lang": "hinglish", "text": "cse three zero five mein attendance kitni hai", "intent": "attendance", "course": "CSE 305"}
+{"lang": "hinglish", "text": "mera koi fee due hai kya", "intent": "fees"}
+{"lang": "hinglish", "text": "hostel ki fees jama ho gayi kya", "intent": "fees", "fee_head": "hostel"}
+{"lang": "hinglish", "text": "library fee kitni baaki hai", "intent": "fees", "fee_head": "library"}
+{"lang": "hinglish", "text": "activity fee bhar di thi maine, check karo clear hai ki nahi", "intent": "fees", "fee_head": "activity"}
+{"lang": "hinglish", "text": "kal kaun kaun si classes hai", "intent": "timetable", "day": "2026-12-15"}
+{"lang": "hinglish", "text": "agli class kaunsi hai", "intent": "timetable", "after": "now"}
+{"lang": "hinglish", "text": "4 baje ke baad koi lecture hai kya", "intent": "timetable", "after": "16:00"}
+{"lang": "hinglish", "text": "parso ka timetable dikhao", "intent": "timetable", "day": "2026-12-16"}
+{"lang": "hinglish", "text": "exams kab se start ho rahe hai", "intent": "exams"}
+{"lang": "hinglish", "text": "DAA ka exam kis din hai", "intent": "exams", "course": "CSE 331"}
+{"lang": "hinglish", "text": "exam mein mera seating plan kya hai", "intent": "exams"}
+{"lang": "hinglish", "text": "koi assignment pending hai kya", "intent": "assignments"}
+{"lang": "hinglish", "text": "software engg ke assignment ki deadline kab hai", "intent": "assignments", "course": "CSE 343"}
+{"lang": "hinglish", "text": "DBMS ka koi kaam baaki hai submit karne ko", "intent": "assignments", "course": "CSE 305"}
+{"lang": "hinglish", "text": "exam mein baithne ke liye kitni attendance chahiye", "intent": "policy"}
+{"lang": "hinglish", "text": "hostel mein raat ko kitne baje tak aana hota hai", "intent": "policy"}
+{"lang": "hinglish", "text": "reappear ki fees kitni hoti hai", "intent": "policy"}
+{"lang": "hinglish", "text": "medical certificate dene se short attendance condone ho jaati hai kya", "intent": "policy"}
+{"lang": "hinglish", "text": "mere room ka AC kaam nahi kar raha", "intent": "log_request"}
+{"lang": "hinglish", "text": "bathroom ka nal leak ho raha hai complaint daal do", "intent": "log_request"}
+{"lang": "hinglish", "text": "hostel mein wifi bahut slow hai iski shikayat karni hai", "intent": "log_request"}
+{"lang": "hinglish", "text": "mujhe ghar jaana hai is weekend, leave laga do", "intent": "apply_leave"}
+{"lang": "hinglish", "text": "hostel leave apply karni hai 20 se 24 tak", "intent": "apply_leave"}
+{"lang": "hinglish", "text": "request number 1 0 0 5 7 ka kya hua", "intent": "request_status", "number": "10057"}
+{"lang": "hinglish", "text": "meri fan wali complaint ka status kya hai", "intent": "request_status"}
+{"lang": "hinglish", "text": "ticket 10112 resolve hua ya nahi", "intent": "request_status", "number": "10112"}
+{"lang": "hinglish", "text": "meri hostel leave approve hui ya nahi", "intent": "leave_status"}
+{"lang": "hinglish", "text": "warden ne meri leave pass ki kya", "intent": "leave_status"}
+{"lang": "hinglish", "text": "result wala page kholo", "intent": "navigate", "page": "academic-result"}
+{"lang": "hinglish", "text": "campus map open karo", "intent": "navigate", "page": "campus-map"}
+{"lang": "hinglish", "text": "doctor appointment wale page pe le chalo", "intent": "navigate", "page": "doctor-appointment"}
+{"lang": "hinglish", "text": "hello bhai kaise ho", "intent": "greeting"}
+{"lang": "hinglish", "text": "tum kya kya kar sakte ho", "intent": "help"}
+{"lang": "hinglish", "text": "aaj mausam kaisa rahega", "intent": "out_of_scope"}
+{"lang": "hinglish", "text": "yaar ek joke sunao", "intent": "out_of_scope"}
+{"lang": "hi", "text": "मेरी कुल उपस्थिति कितनी है", "intent": "attendance"}
+{"lang": "hi", "text": "डीबीएमएस में मेरी अटेंडेंस कितनी है", "intent": "attendance", "course": "CSE 305"}
+{"lang": "hi", "text": "कंप्यूटर नेटवर्क्स में मेरी हाज़िरी कितनी है", "intent": "attendance", "course": "CSE 326"}
+{"lang": "hi", "text": "किस सब्जेक्ट में मेरी अटेंडेंस सबसे ज़्यादा है", "intent": "attendance", "rank": "highest"}
+{"lang": "hi", "text": "सीएसई तीन चार तीन की अटेंडेंस क्या है", "intent": "attendance", "course": "CSE 343"}
+{"lang": "hi", "text": "मेरी फीस कितनी बाकी है", "intent": "fees"}
+{"lang": "hi", "text": "क्या मेरी ट्यूशन फीस जमा हो गई है", "intent": "fees", "fee_head": "tuition"}
+{"lang": "hi", "text": "बस की फीस कितनी देनी बाकी है", "intent": "fees", "fee_head": "transport"}
+{"lang": "hi", "text": "मेरा परीक्षा शुल्क भरा है या नहीं", "intent": "fees", "fee_head": "examination"}
+{"lang": "hi", "text": "कल मेरी कौन सी क्लासेस हैं", "intent": "timetable", "day": "2026-12-15"}
+{"lang": "hi", "text": "अगली क्लास कौन सी है", "intent": "timetable", "after": "now"}
+{"lang": "hi", "text": "शुक्रवार को कौन से लेक्चर हैं", "intent": "timetable", "day": "2026-12-18"}
+{"lang": "hi", "text": "दोपहर दो बजे के बाद कोई क्लास है क्या", "intent": "timetable", "after": "14:00"}
+{"lang": "hi", "text": "मेरी परीक्षाएं कब से शुरू हैं", "intent": "exams"}
+{"lang": "hi", "text": "ऑपरेटिंग सिस्टम का पेपर किस दिन है", "intent": "exams", "course": "CSE 316"}
+{"lang": "hi", "text": "परीक्षा में मेरी सीट कहाँ है", "intent": "exams"}
+{"lang": "hi", "text": "मेरे कौन से असाइनमेंट बाकी हैं", "intent": "assignments"}
+{"lang": "hi", "text": "कंप्यूटर नेटवर्क्स का असाइनमेंट कब तक जमा करना है", "intent": "assignments", "course": "CSE 326"}
+{"lang": "hi", "text": "फुल स्टैक लैब का कोई काम पेंडिंग है क्या", "intent": "assignments", "course": "CSE 357"}
+{"lang": "hi", "text": "परीक्षा में बैठने के लिए कम से कम कितनी उपस्थिति ज़रूरी है", "intent": "policy"}
+{"lang": "hi", "text": "हॉस्टल में विज़िटर्स कितने बजे तक मिल सकते हैं", "intent": "policy"}
+{"lang": "hi", "text": "अगर किसी विषय में फेल हो जाऊं तो री-अपीयर का क्या नियम है", "intent": "policy"}
+{"lang": "hi", "text": "देर से हॉस्टल लौटने पर कितना जुर्माना लगता है", "intent": "policy"}
+{"lang": "hi", "text": "मेरे कमरे का पंखा खराब है", "intent": "log_request"}
+{"lang": "hi", "text": "हॉस्टल का वाईफाई नहीं चल रहा, शिकायत दर्ज करो", "intent": "log_request"}
+{"lang": "hi", "text": "बाथरूम में पानी नहीं आ रहा, इसकी रिक्वेस्ट डाल दो", "intent": "log_request"}
+{"lang": "hi", "text": "मुझे घर जाना है, हॉस्टल लीव अप्लाई कर दो", "intent": "apply_leave"}
+{"lang": "hi", "text": "हॉस्टल से शनिवार से सोमवार तक की छुट्टी चाहिए, अर्ज़ी डाल दो", "intent": "apply_leave"}
+{"lang": "hi", "text": "मेरी शिकायत नंबर एक ज़ीरो तीन चार पाँच का क्या हुआ", "intent": "request_status", "number": "10345"}
+{"lang": "hi", "text": "रिक्वेस्ट 10288 का स्टेटस बताओ", "intent": "request_status", "number": "10288"}
+{"lang": "hi", "text": "मेरी एसी वाली शिकायत पर कोई कार्रवाई हुई क्या", "intent": "request_status"}
+{"lang": "hi", "text": "मेरी छुट्टी की अर्ज़ी मंज़ूर हुई या नहीं", "intent": "leave_status"}
+{"lang": "hi", "text": "हॉस्टल लीव का स्टेटस क्या है", "intent": "leave_status"}
+{"lang": "hi", "text": "सिलेबस वाला पेज खोलो", "intent": "navigate", "page": "syllabus"}
+{"lang": "hi", "text": "एकेडमिक कैलेंडर खोलो", "intent": "navigate", "page": "academic-calendar"}
+{"lang": "hi", "text": "मेरा वर्चुअल आईडी कार्ड वाला पेज खोलो", "intent": "navigate", "page": "virtual-id-card"}
+{"lang": "hi", "text": "नमस्ते", "intent": "greeting"}
+{"lang": "hi", "text": "आप मेरी किस किस चीज़ में मदद कर सकते हो", "intent": "help"}
+{"lang": "hi", "text": "भारत का प्रधानमंत्री कौन है", "intent": "out_of_scope"}
+{"lang": "hi", "text": "आज क्रिकेट मैच का स्कोर क्या है", "intent": "out_of_scope"}
+{"lang": "pa", "text": "ਮੇਰੀ ਹਾਜ਼ਰੀ ਕਿੰਨੀ ਹੈ", "intent": "attendance"}
+{"lang": "pa", "text": "DBMS ch meri attendance kinni aa", "intent": "attendance", "course": "CSE 305"}
+{"lang": "pa", "text": "ਓਐਸ ਵਿੱਚ ਮੇਰੀ ਅਟੈਂਡੈਂਸ ਦੱਸੋ", "intent": "attendance", "course": "CSE 316"}
+{"lang": "pa", "text": "kehde subject ch meri attendance sab ton ghatt aa", "intent": "attendance", "rank": "lowest"}
+{"lang": "pa", "text": "algorithms di haazri kinni hoi meri", "intent": "attendance", "course": "CSE 331"}
+{"lang": "pa", "text": "ਕੀ ਮੇਰੀ ਕੋਈ ਫੀਸ ਬਕਾਇਆ ਹੈ", "intent": "fees"}
+{"lang": "pa", "text": "hostel di fees bhari gayi ke nahi", "intent": "fees", "fee_head": "hostel"}
+{"lang": "pa", "text": "ਲਾਇਬ੍ਰੇਰੀ ਫੀਸ ਕਿੰਨੀ ਰਹਿੰਦੀ ਹੈ", "intent": "fees", "fee_head": "library"}
+{"lang": "pa", "text": "activity fee pending aa ki", "intent": "fees", "fee_head": "activity"}
+{"lang": "pa", "text": "ਕੱਲ੍ਹ ਮੇਰੀਆਂ ਕਿਹੜੀਆਂ ਕਲਾਸਾਂ ਨੇ", "intent": "timetable", "day": "2026-12-15"}
+{"lang": "pa", "text": "agli class kehdi aa", "intent": "timetable", "after": "now"}
+{"lang": "pa", "text": "3 vaje ton baad koi lecture hai", "intent": "timetable", "after": "15:00"}
+{"lang": "pa", "text": "ਅਗਲੇ ਸੋਮਵਾਰ ਦਾ ਟਾਈਮ ਟੇਬਲ ਦਿਖਾਓ", "intent": "timetable", "day": "2026-12-21"}
+{"lang": "pa", "text": "ਮੇਰੇ ਪੇਪਰ ਕਦੋਂ ਤੋਂ ਸ਼ੁਰੂ ਨੇ", "intent": "exams"}
+{"lang": "pa", "text": "CN da exam kis din aa", "intent": "exams", "course": "CSE 326"}
+{"lang": "pa", "text": "ਡੇਟ ਸ਼ੀਟ ਆ ਗਈ ਕਿ ਨਹੀਂ", "intent": "exams"}
+{"lang": "pa", "text": "ਮੇਰੀਆਂ ਕਿਹੜੀਆਂ ਅਸਾਈਨਮੈਂਟਾਂ ਬਾਕੀ ਨੇ", "intent": "assignments"}
+{"lang": "pa", "text": "software engineering di assignment kado tak jama karauni aa", "intent": "assignments", "course": "CSE 343"}
+{"lang": "pa", "text": "ਡਾਟਾਬੇਸ ਦੀ ਕੋਈ ਅਸਾਈਨਮੈਂਟ ਪੈਂਡਿੰਗ ਹੈ", "intent": "assignments", "course": "CSE 305"}
+{"lang": "pa", "text": "exam den layi ghatt to ghatt kinni attendance chahidi aa", "intent": "policy"}
+{"lang": "pa", "text": "ਹੋਸਟਲ ਵਿੱਚ ਰਾਤ ਨੂੰ ਕਿੰਨੇ ਵਜੇ ਤੱਕ ਵਾਪਸ ਆਉਣਾ ਪੈਂਦਾ", "intent": "policy"}
+{"lang": "pa", "text": "reappear di fees kinni lagdi aa", "intent": "policy"}
+{"lang": "pa", "text": "ਮੈੱਸ ਵਿੱਚ ਨਾਸ਼ਤਾ ਕਿੰਨੇ ਵਜੇ ਮਿਲਦਾ ਹੈ", "intent": "policy"}
+{"lang": "pa", "text": "ਮੇਰੇ ਕਮਰੇ ਦਾ ਪੱਖਾ ਨਹੀਂ ਚੱਲ ਰਿਹਾ", "intent": "log_request"}
+{"lang": "pa", "text": "wifi kamm nahi kar reha, complaint pa do", "intent": "log_request"}
+{"lang": "pa", "text": "washroom di tooti kharab aa paani vagi janda", "intent": "log_request"}
+{"lang": "pa", "text": "main ghar jana, hostel leave apply kar do", "intent": "apply_leave"}
+{"lang": "pa", "text": "ਮੈਨੂੰ ਸ਼ੁੱਕਰਵਾਰ ਤੋਂ ਐਤਵਾਰ ਤੱਕ ਹੋਸਟਲ ਤੋਂ ਛੁੱਟੀ ਚਾਹੀਦੀ ਹੈ", "intent": "apply_leave"}
+{"lang": "pa", "text": "request number 1 0 4 6 1 da ki bania", "intent": "request_status", "number": "10461"}
+{"lang": "pa", "text": "ਮੇਰੀ ਸ਼ਿਕਾਇਤ 10377 ਦਾ ਕੀ ਸਟੇਟਸ ਹੈ", "intent": "request_status", "number": "10377"}
+{"lang": "pa", "text": "meri AC wali complaint da kuch hoya ki nahi", "intent": "request_status"}
+{"lang": "pa", "text": "ਮੇਰੀ ਛੁੱਟੀ ਮਨਜ਼ੂਰ ਹੋਈ ਕਿ ਨਹੀਂ", "intent": "leave_status"}
+{"lang": "pa", "text": "warden ne meri leave approve kiti ki", "intent": "leave_status"}
+{"lang": "pa", "text": "transport preference wala page khol do", "intent": "navigate", "page": "transport-preference"}
+{"lang": "pa", "text": "ਮੇਰਾ ਪ੍ਰੋਫਾਈਲ ਪੇਜ ਖੋਲ੍ਹੋ", "intent": "navigate", "page": "my-profile"}
+{"lang": "pa", "text": "lost and found te lai chalo", "intent": "navigate", "page": "lost-and-found"}
+{"lang": "pa", "text": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਜੀ", "intent": "greeting"}
+{"lang": "pa", "text": "tusi ki ki kar sakde ho", "intent": "help"}
+{"lang": "pa", "text": "ਅੱਜ ਮੌਸਮ ਕਿਹੋ ਜਿਹਾ ਰਹੂ", "intent": "out_of_scope"}
+{"lang": "pa", "text": "koi vadhiya punjabi gaana suna do", "intent": "out_of_scope"}

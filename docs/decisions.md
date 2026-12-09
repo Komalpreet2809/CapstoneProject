@@ -415,3 +415,43 @@ counts reminders not yet seen in this browser session; opening the panel lists t
 urgent first, and tapping one asks the matching question through the normal turn path. No
 push notifications and nothing stored server-side. The ticket board and analytics are left for
 after M7 unless time allows.
+
+### D-046 — Escalate on a request for a person or a safety event, not on a mention
+*Hardening · 2026-12-09 · Accepted (amends D-043)*
+
+Bare words in the person and safety lists raised false hand-offs: "Who is the hostel warden?"
+read as asking for a person, and "What is the fire safety rule?" raised a HIGH safety alert.
+The person list now needs a request ("talk to the warden", "connect me to staff", "call me
+back"); fire and smoke need an event ("there is a fire", "smoke coming from…", "aag lagi").
+Ragging, harassment, self-harm and medical words stay single words: a missed one costs more
+than a false alarm.
+
+### D-047 — Back-end host ports listen on localhost only
+*Hardening · 2026-12-09 · Accepted*
+
+`make up` published Postgres, Redis (no password), the three APIs and the staff dashboard on
+every interface, with dev-default keys, so anyone on the same Wi-Fi could reach them. They are
+now bound to 127.0.0.1. The portal, the widget and LiveKit stay reachable from other devices
+(`LIVEKIT_NODE_IP` exists for that). The public demo image already sets `ENVIRONMENT=prod` and a
+random internal key, and doesn't ship the dashboard.
+
+### D-048 — By voice, a similar open request gets a note, not a second request
+*Hardening · 2026-12-09 · Accepted (as planned in M4 part 3)*
+
+When a similar request is already open, the assistant now offers to add what the student said
+to it as a note, read back with its own yes, instead of "log a new one anyway". The notes API
+takes no idempotency key, so a note that fails in transit is reported ("check RMS History
+before trying again") and never retried; one attempt can't add it twice. A second request of
+the same kind can still be logged from the RMS page, which offers both choices.
+
+### D-049 — M7 fix round: hedged answers are never a yes; wider emergency and person lists
+*M7 · 2026-12-09 · Accepted (amends D-043 and D-046)*
+
+The M7 simulator found that "not sure" confirmed a write, because "sure" is a yes word; a yes
+word under "not" now means "not confirmed" (rule 2). The held-out escalation set showed missed
+self-harm statements, medical emergencies, violence and threats, and requests such as "connect
+me to the hostel warden" (D-046 wanted the article right before the person). The lists now
+cover those in all four languages and allow one describing word before the person. These
+changes were made after reading held-out misses, so plan.md M7 reports the escalation figures
+with that caveat. The seed's "fee due soon" instalment moved from 10 to 5 days, inside the
+assistant's 7-day reminder window.

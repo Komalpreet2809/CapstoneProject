@@ -41,7 +41,7 @@ services:
       - pgdata:/var/lib/postgresql/data
       - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
     ports:
-      - "${DB_HOST_PORT:-5433}:5432"
+      - "127.0.0.1:${DB_HOST_PORT:-5433}:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 3s
@@ -52,7 +52,7 @@ services:
   redis:
     image: redis:7.4.12-alpine
     ports:
-      - "${REDIS_HOST_PORT:-6380}:6379"
+      - "127.0.0.1:${REDIS_HOST_PORT:-6380}:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 3s
@@ -84,7 +84,7 @@ services:
       <<: *common-env
       DATABASE_URL: postgresql://${POSTGRES_USER:-voiceserve}:${POSTGRES_PASSWORD:-voiceserve}@db:5432/${POSTGRES_DB:-voiceserve}
     ports:
-      - "${MINI_UMS_API_PORT:-8001}:8000"
+      - "127.0.0.1:${MINI_UMS_API_PORT:-8001}:8000"
     healthcheck: *python-healthcheck
     depends_on:
       db: { condition: service_healthy }
@@ -104,7 +104,7 @@ services:
       LLM_MODEL: ${LLM_MODEL:-claude-haiku-5-5}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     ports:
-      - "${ORCHESTRATOR_PORT:-8002}:8000"
+      - "127.0.0.1:${ORCHESTRATOR_PORT:-8002}:8000"
     healthcheck: *python-healthcheck
     depends_on:
       redis: { condition: service_healthy }
@@ -128,7 +128,7 @@ services:
       LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-secret}
       DEEPGRAM_API_KEY: ${DEEPGRAM_API_KEY:-}
     ports:
-      - "${GATEWAY_PORT:-8003}:8000"
+      - "127.0.0.1:${GATEWAY_PORT:-8003}:8000"
     healthcheck: *python-healthcheck
     depends_on:
       orchestrator: { condition: service_healthy }
@@ -214,7 +214,7 @@ services:
       STAFF_SESSION_SECRET: ${STAFF_SESSION_SECRET:-dev-staff-session-secret}
       STAFF_ACCOUNTS: ${STAFF_ACCOUNTS:-admin:Staff@1234:admin,viewer:Staff@1234:viewer}
     ports:
-      - "${DASHBOARD_PORT:-3001}:3000"
+      - "127.0.0.1:${DASHBOARD_PORT:-3001}:3000"
     healthcheck: *node-healthcheck
     depends_on:
       gateway: { condition: service_healthy }

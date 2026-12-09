@@ -500,7 +500,7 @@ def _fees(ds: Dataset, s: _Student) -> None:
             head="Hostel Fee (2nd instalment)",
             amount=Decimal(20000),
             paid=Decimal(0),
-            due_date=today + timedelta(days=10),
+            due_date=today + timedelta(days=5),  # inside the 7-day reminder window (nudges.py)
         )
 
 
