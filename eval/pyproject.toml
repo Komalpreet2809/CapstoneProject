@@ -3,11 +3,24 @@ name = "voiceserve-eval"
 version = "0.1.0"
 description = "Evaluation harness: datasets, metrics, simulator and reports"
 requires-python = ">=3.11,<3.12"
-dependencies = ["orchestrator", "voiceserve-language"]
+dependencies = [
+  "orchestrator",
+  "voiceserve-language",
+  "voiceserve-rag",
+  "voiceserve-sentiment",
+  "pyyaml>=6",
+  "fakeredis>=2.30",
+]
+
+[project.optional-dependencies]
+# Dense retrieval for the rulebook ablation only; never a dependency of a running service.
+ablation = ["fastembed>=0.7"]
 
 [tool.uv.sources]
 orchestrator = { workspace = true }
 voiceserve-language = { workspace = true }
+voiceserve-rag = { workspace = true }
+voiceserve-sentiment = { workspace = true }
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14"]

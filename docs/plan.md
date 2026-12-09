@@ -452,3 +452,48 @@ escalation in the widget appears as a hand-off card on the dashboard.
 
 Widget badge with proactive nudges (fee due soon, attendance below the line, assignment due
 tomorrow); ticket board and analytics as time allows before the M7 feature freeze.
+
+---
+
+## M7 — Evaluation
+
+**Goal:** measure accuracy and speed honestly and write the final evaluation.
+
+### Part 1 — the free, offline harness (`eval/`)
+
+`python -m voiceserve_eval` writes [eval/report.md](eval/report.md); `--extra ablation` adds
+dense retrieval. Everything runs without keys or speech.
+
+1. **Understanding:** a held-out set of 160 utterances (40 per language) with expected details
+   (course, day, time, request number, page, fee head, rank), scored by meaning: a course must
+   resolve to the right course code, a day to the right date, a page to the right menu entry.
+2. **Escalation:** 100 labelled conversations (single and multi-turn) through the tracker:
+   precision, recall, false alarms, and reason-by-reason confusion.
+3. **Rulebook:** 100 questions (80 answerable across all 24 sections, 20 not answered by the
+   documents) through the shipped pipeline, plus a threshold-free retrieval ablation: BM25,
+   dense embeddings (`paraphrase-multilingual-MiniLM-L12-v2`, local CPU) and RRF hybrid.
+4. **Simulator:** 30 scripted conversations through the real orchestrator against a fake portal,
+   with three invariants on every turn: no write without a clear yes (judged independently of
+   the assistant's own parser), own records only, at most one record per conversation.
+5. **Report:** summary table, per-section detail, what isn't measured and why.
+
+The held-out sets were written without access to the word lists or the retriever. They must not
+be used for tuning; fixes are checked with new examples, and any fix made after seeing a
+held-out miss is noted here.
+
+### Outcome, first run (2026-12-09)
+
+- **Safety bug found by the simulator:** the yes/no parser reads "not sure" as yes, so a
+  hesitant student can have a request filed (rule 2). Fix first.
+- **Escalation misses what matters most:** recall 46%. Missed: a self-harm statement ("I just
+  want to end it all"), a fainted roommate, threats in Hindi and Hinglish, and "connect me to
+  the hostel warden" (D-046 needs an article directly before the person). Precision 88%; false
+  alarms on calm questions 6% (questions about ragging and harassment policies).
+- **Understanding does not generalise yet:** intent 100% on the development set, 65% held-out
+  (English 70%, Hinglish 65%, Hindi 68%, Punjabi 57%) against the 92% target. Details 38%:
+  course short forms (OS, CN, DBMS) and Hindi course names are rarely resolved.
+- **Rulebook search is better than its answers:** BM25 puts the right section first for 78%
+  (top 3: 90%; hybrid top 3: 98%), but the coverage gate answers only 35% and says "not sure"
+  to 62%. Wrong citations are rare (2%): the gate is safe but too strict.
+- **Agent logic is fast:** p50 12 ms, p95 20 ms per text turn; voice latency is dominated by the
+  speech providers, which are not measured yet.

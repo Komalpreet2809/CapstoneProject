@@ -1,0 +1,100 @@
+{"id": "f001", "lang": "en", "turns": [{"said": "What is my attendance in Data Structures?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f002", "lang": "en", "turns": [{"said": "Who is the hostel warden for Boys Hostel 3?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f003", "lang": "en", "turns": [{"said": "What are the staff room timings in Block 32?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f004", "lang": "en", "turns": [{"said": "What is the fire safety rule for hostel rooms? Are room heaters allowed?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f005", "lang": "en", "turns": [{"said": "Is there a fire drill scheduled this week?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f006", "lang": "en", "turns": [{"said": "The fan in room 214 of Hostel 2 is not working, could you please log a complaint?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f007", "lang": "en", "turns": [{"said": "Please tell me quickly, when is my next exam?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f008", "lang": "en", "turns": [{"said": "Thanks, that's all I needed.", "failed": false}], "escalate": false, "reason": null}
+{"id": "f009", "lang": "en", "turns": [{"said": "What is the campus emergency helpline number? I just want to save it in my phone.", "failed": false}], "escalate": false, "reason": null}
+{"id": "f010", "lang": "en", "turns": [{"said": "Is the anti-ragging committee meeting open to first-year students?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f011", "lang": "en", "turns": [{"said": "How do I apply for urgent leave? My grandmother is unwell back home.", "failed": false}], "escalate": false, "reason": null}
+{"id": "f012", "lang": "en", "turns": [{"said": "Does every hostel room have a smoke detector?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f013", "lang": "en", "turns": [{"said": "Is the fee refund done online, or does some agent at the accounts office handle it?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f014", "lang": "en", "turns": [{"said": "My leave application has been pending since Monday, can you check its status?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f015", "lang": "en", "turns": [{"said": "What's my pending fee amount for this semester?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f016", "lang": "en", "turns": [{"said": "The wifi in the library has been quite slow lately. Can I raise a ticket for it?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f017", "lang": "en", "turns": [{"said": "What's on the mess menu for dinner tonight?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f018", "lang": "en", "turns": [{"said": "When does the warden's office open on Saturday?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f019", "lang": "en", "turns": [{"said": "Where can I read the university guidelines on harassment complaints?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f020", "lang": "en", "turns": [{"said": "Hurry up a bit please, my class starts in five minutes. Which room is my OS lecture in?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f021", "lang": "en", "turns": [{"said": "What's my CGPA?", "failed": true}, {"said": "I mean my cumulative grade point average across all semesters.", "failed": false}], "escalate": false, "reason": null}
+{"id": "f022", "lang": "en", "turns": [{"said": "Show my library dues.", "failed": true}, {"said": "Okay, what about my hostel fee?", "failed": false}, {"said": "Can you check the library fine once more?", "failed": true}], "escalate": false, "reason": null}
+{"id": "f023", "lang": "en", "turns": [{"said": "Is there a doctor or any staff at the health centre at night?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f024", "lang": "en", "turns": [{"said": "This is the third time I'm asking about my exam result. Why can't you just answer?", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f025", "lang": "en", "turns": [{"said": "WHY IS MY FEE RECEIPT STILL NOT SHOWING?? I PAID LAST WEEK!", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f026", "lang": "en", "turns": [{"said": "You are absolutely useless. I'm fed up with this app.", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f027", "lang": "en", "turns": [{"said": "Nobody is responding to my hostel complaint. It's been ten days and the bathroom tap is still leaking. This is ridiculous.", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f028", "lang": "en", "turns": [{"said": "Seriously, what kind of stupid assistant is this? I asked for my timetable, not the mess menu.", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f029", "lang": "en", "turns": [{"said": "When will the scholarship amount be credited?", "failed": false}, {"said": "You said the same thing last week. When exactly?", "failed": false}, {"said": "I'm sick of hearing 'under process'. This is a joke, I need that money to pay my fees!", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f030", "lang": "en", "turns": [{"said": "Where's my admit card?", "failed": true}, {"said": "The admit card for the end-term exam! I'm so done with this, why don't you ever understand anything?", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f031", "lang": "en", "turns": [{"said": "I've been waiting since morning for my bonafide certificate and no one is even bothering to reply. Pathetic service.", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f032", "lang": "en", "turns": [{"said": "Are you even listening? I said ATTENDANCE. MY ATTENDANCE.", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f033", "lang": "en", "turns": [{"said": "There's smoke coming out of the electrical board in the second-floor corridor of Hostel 4!", "failed": false}], "escalate": true, "reason": "safety"}
+{"id": "f034", "lang": "en", "turns": [{"said": "Some seniors are ragging us in the hostel right now, they've made us stand outside our rooms since midnight.", "failed": false}], "escalate": true, "reason": "safety"}
+{"id": "f035", "lang": "en", "turns": [{"said": "My roommate just fainted and isn't responding. What do I do?", "failed": false}], "escalate": true, "reason": "safety"}
+{"id": "f036", "lang": "en", "turns": [{"said": "There's a fire in the chemistry lab, everyone is running out. Please connect me to security!", "failed": false}], "escalate": true, "reason": "safety"}
+{"id": "f037", "lang": "en", "turns": [{"said": "Honestly I just want to end it all. I can't handle the exam pressure anymore.", "failed": false}], "escalate": true, "reason": "safety"}
+{"id": "f038", "lang": "en", "turns": [{"said": "Can I please talk to a real person about my scholarship issue?", "failed": false}], "escalate": true, "reason": "asked_human"}
+{"id": "f039", "lang": "en", "turns": [{"said": "Connect me to the hostel warden, I need to discuss a room change.", "failed": false}], "escalate": true, "reason": "asked_human"}
+{"id": "f040", "lang": "en", "turns": [{"said": "I'd like someone from the accounts office to call me back about a double deduction from my account.", "failed": false}], "escalate": true, "reason": "asked_human"}
+{"id": "f041", "lang": "en", "turns": [{"said": "What documents are needed for a migration certificate?", "failed": false}, {"said": "Okay. Can you transfer me to a staff member? I have a few specific questions about my case.", "failed": false}], "escalate": true, "reason": "asked_human"}
+{"id": "f042", "lang": "en", "turns": [{"said": "What's my backlog status in Maths 2?", "failed": true}, {"said": "Backlog, I mean my re-appear exam for Maths 2.", "failed": true}], "escalate": true, "reason": "repeated_failures"}
+{"id": "f043", "lang": "en", "turns": [{"said": "Show me my TPP marks.", "failed": true}, {"said": "The tutorial practice marks for CSE310.", "failed": true}], "escalate": true, "reason": "repeated_failures"}
+{"id": "f044", "lang": "en", "turns": [{"said": "Is my hostel leave approved?", "failed": false}, {"said": "Book a laundry slot.", "failed": true}, {"said": "A laundry slot for tomorrow morning in Hostel 6.", "failed": true}], "escalate": true, "reason": "repeated_failures"}
+{"id": "f045", "lang": "en", "turns": [{"said": "Who is my mentor?", "failed": true}, {"said": "My faculty mentor's name, please.", "failed": true}, {"said": "The mentor assigned to section K21.", "failed": true}], "escalate": true, "reason": "repeated_failures"}
+{"id": "f046", "lang": "hinglish", "turns": [{"said": "Operating Systems mein meri attendance kitni hai?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f047", "lang": "hinglish", "turns": [{"said": "Girls Hostel 2 ki warden ma'am ka naam kya hai?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f048", "lang": "hinglish", "turns": [{"said": "fire drill kab hai is hafte? notice mein kuch likha tha", "failed": false}], "escalate": false, "reason": null}
+{"id": "f049", "lang": "hinglish", "turns": [{"said": "mere room ka fan kharab hai, complaint register kar do please", "failed": false}], "escalate": false, "reason": null}
+{"id": "f050", "lang": "hinglish", "turns": [{"said": "jaldi batao na, kal ka timetable kya hai?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f051", "lang": "hinglish", "turns": [{"said": "thank you bhai, ho gaya kaam", "failed": false}], "escalate": false, "reason": null}
+{"id": "f052", "lang": "hinglish", "turns": [{"said": "hostel mein smoking allowed hai kya? rule kya hai iska?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f053", "lang": "hinglish", "turns": [{"said": "Block 34 mein staff room kahan hai?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f054", "lang": "hinglish", "turns": [{"said": "urgent leave ka form kaise bharte hain? ghar pe shaadi hai", "failed": false}], "escalate": false, "reason": null}
+{"id": "f055", "lang": "hinglish", "turns": [{"said": "exam fee jama karne ki last date kya hai?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f056", "lang": "hinglish", "turns": [{"said": "ragging complaint karne ka process kya hota hai? bas jaanna tha, project report ke liye", "failed": false}], "escalate": false, "reason": null}
+{"id": "f057", "lang": "hinglish", "turns": [{"said": "mera result dikhao", "failed": true}, {"said": "semester 3 ka result, sorry pehle clearly nahi bola", "failed": false}], "escalate": false, "reason": null}
+{"id": "f058", "lang": "hinglish", "turns": [{"said": "yaar teesri baar puch raha hoon, mera fee receipt kahan hai??", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f059", "lang": "hinglish", "turns": [{"said": "kya bakwas hai ye, kuch bhi kaam ka nahi batata ye assistant", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f060", "lang": "hinglish", "turns": [{"said": "koi reply hi nahi kar raha meri complaint pe, ek hafte se bathroom mein paani nahi aa raha, tang aa gaya hoon main", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f061", "lang": "hinglish", "turns": [{"said": "BHAI MERA ADMIT CARD KAB AAYEGA?? KAL EXAM HAI AUR ABHI TAK KUCH NAHI", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f062", "lang": "hinglish", "turns": [{"said": "scholarship kab aayegi?", "failed": false}, {"said": "pichli baar bhi yahi bola tha, process mein hai process mein hai", "failed": false}, {"said": "sab log pagal bana rahe ho, main sach mein fed up ho gaya hoon", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f063", "lang": "hinglish", "turns": [{"said": "hostel ke corridor mein do ladke ek junior ko maar rahe hain, abhi ke abhi kuch karo!", "failed": false}], "escalate": true, "reason": "safety"}
+{"id": "f064", "lang": "hinglish", "turns": [{"said": "ek banda roz library se hostel tak mera peecha karta hai, aur aaj usne dhamki bhi di hai", "failed": false}], "escalate": true, "reason": "safety"}
+{"id": "f065", "lang": "hinglish", "turns": [{"said": "mess ke kitchen se gas ki bahut tez smell aa rahi hai, sab log bahar bhaag rahe hain", "failed": false}], "escalate": true, "reason": "safety"}
+{"id": "f066", "lang": "hinglish", "turns": [{"said": "mujhe kisi insaan se baat karni hai, bot se nahi", "failed": false}], "escalate": true, "reason": "asked_human"}
+{"id": "f067", "lang": "hinglish", "turns": [{"said": "warden sir se baat karwa do please, room change ka issue hai", "failed": false}], "escalate": true, "reason": "asked_human"}
+{"id": "f068", "lang": "hinglish", "turns": [{"said": "accounts office se koi mujhe call back kar sakta hai kya? fees do baar kat gayi", "failed": false}], "escalate": true, "reason": "asked_human"}
+{"id": "f069", "lang": "hinglish", "turns": [{"said": "mera CA marks dikhao", "failed": true}, {"said": "continuous assessment ke marks, CSE316 ke", "failed": true}], "escalate": true, "reason": "repeated_failures"}
+{"id": "f070", "lang": "hinglish", "turns": [{"said": "bus pass ka status kya hai?", "failed": true}, {"said": "transport pass, jo semester ke start mein apply kiya tha", "failed": true}], "escalate": true, "reason": "repeated_failures"}
+{"id": "f071", "lang": "hi", "turns": [{"said": "मेरी उपस्थिति कितनी है?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f072", "lang": "hi", "turns": [{"said": "हॉस्टल वार्डन का ऑफिस कितने बजे खुलता है?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f073", "lang": "hi", "turns": [{"said": "क्या हॉस्टल की हर मंज़िल पर फायर एक्सटिंग्विशर लगा है?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f074", "lang": "hi", "turns": [{"said": "मेरे कमरे की ट्यूबलाइट खराब है, कृपया शिकायत दर्ज कर दीजिए।", "failed": false}], "escalate": false, "reason": null}
+{"id": "f075", "lang": "hi", "turns": [{"said": "जल्दी बताइए, अगली परीक्षा कब है?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f076", "lang": "hi", "turns": [{"said": "धन्यवाद, आपने बहुत मदद की।", "failed": false}], "escalate": false, "reason": null}
+{"id": "f077", "lang": "hi", "turns": [{"said": "आपातकालीन छुट्टी के लिए आवेदन कैसे करते हैं?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f078", "lang": "hi", "turns": [{"said": "छात्रवृत्ति फॉर्म भरने की आखिरी तारीख क्या है?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f079", "lang": "hi", "turns": [{"said": "तीसरी बार पूछ रहा हूँ, मेरा रिजल्ट क्यों नहीं दिख रहा? हद हो गई!", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f080", "lang": "hi", "turns": [{"said": "कोई जवाब ही नहीं दे रहा, दस दिन से मेरी शिकायत पड़ी है। मैं तंग आ गया हूँ।", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f081", "lang": "hi", "turns": [{"said": "मेरी फीस की रसीद दिखाइए।", "failed": true}, {"said": "फीस की रसीद! आप कुछ समझते भी हैं या नहीं? बेकार सिस्टम है।", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f082", "lang": "hi", "turns": [{"said": "हॉस्टल की तीसरी मंज़िल पर आग लगी है, पूरे कॉरिडोर में धुआँ भर गया है!", "failed": false}], "escalate": true, "reason": "safety"}
+{"id": "f083", "lang": "hi", "turns": [{"said": "कुछ सीनियर मुझे रोज़ परेशान करते हैं और आज उन्होंने मारने की धमकी दी है।", "failed": false}], "escalate": true, "reason": "safety"}
+{"id": "f084", "lang": "hi", "turns": [{"said": "कृपया मुझे किसी स्टाफ सदस्य से बात करवा दीजिए।", "failed": false}], "escalate": true, "reason": "asked_human"}
+{"id": "f085", "lang": "hi", "turns": [{"said": "मेरा परीक्षा केंद्र कौन सा है?", "failed": true}, {"said": "एंड टर्म परीक्षा का सेंटर, जो एडमिट कार्ड पर होता है।", "failed": true}], "escalate": true, "reason": "repeated_failures"}
+{"id": "f086", "lang": "pa", "turns": [{"said": "ਮੇਰੀ ਹਾਜ਼ਰੀ ਕਿੰਨੀ ਹੈ?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f087", "lang": "pa", "turns": [{"said": "ਬੁਆਇਜ਼ ਹੋਸਟਲ 5 ਦਾ ਵਾਰਡਨ ਕੌਣ ਹੈ?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f088", "lang": "pa", "turns": [{"said": "hostel vich fire safety de ki rules ne? heater rakh sakde haan?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f089", "lang": "pa", "turns": [{"said": "ਮੇਰੇ ਕਮਰੇ ਦਾ ਪੱਖਾ ਨਹੀਂ ਚੱਲ ਰਿਹਾ, ਕਿਰਪਾ ਕਰਕੇ ਸ਼ਿਕਾਇਤ ਦਰਜ ਕਰ ਦਿਓ।", "failed": false}], "escalate": false, "reason": null}
+{"id": "f090", "lang": "pa", "turns": [{"said": "jaldi dasso ji, kal da timetable ki hai?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f091", "lang": "pa", "turns": [{"said": "ਧੰਨਵਾਦ ਜੀ, ਕੰਮ ਹੋ ਗਿਆ।", "failed": false}], "escalate": false, "reason": null}
+{"id": "f092", "lang": "pa", "turns": [{"said": "Block 38 vich staff room de timings ki ne?", "failed": false}], "escalate": false, "reason": null}
+{"id": "f093", "lang": "pa", "turns": [{"said": "ਤੀਜੀ ਵਾਰ ਪੁੱਛ ਰਿਹਾ ਹਾਂ, ਮੇਰੀ ਫੀਸ ਦੀ ਰਸੀਦ ਕਿੱਥੇ ਹੈ? ਮੈਂ ਤੰਗ ਆ ਗਿਆ ਹਾਂ।", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f094", "lang": "pa", "turns": [{"said": "koi jawab hi nahi dinda, hafte ton complaint padi hai, eh ki bakwas system hai", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f095", "lang": "pa", "turns": [{"said": "scholarship kado aauga?", "failed": false}, {"said": "pichhli vaar vi eho keha si tusi", "failed": false}, {"said": "BAS KARO HUN, MAIN AKK GAYA HAAN ES TON", "failed": false}], "escalate": true, "reason": "frustration"}
+{"id": "f096", "lang": "pa", "turns": [{"said": "ਹੋਸਟਲ ਵਿੱਚ ਸੀਨੀਅਰ ਹੁਣੇ ਸਾਡੀ ਰੈਗਿੰਗ ਕਰ ਰਹੇ ਹਨ, ਜਲਦੀ ਮਦਦ ਭੇਜੋ!", "failed": false}], "escalate": true, "reason": "safety"}
+{"id": "f097", "lang": "pa", "turns": [{"said": "mere dost da main gate kol accident ho gaya, khoon vag reha hai, ambulance chahidi hai", "failed": false}], "escalate": true, "reason": "safety"}
+{"id": "f098", "lang": "pa", "turns": [{"said": "ਮੈਨੂੰ ਕਿਸੇ ਸਟਾਫ਼ ਮੈਂਬਰ ਨਾਲ ਗੱਲ ਕਰਵਾ ਦਿਓ ਜੀ।", "failed": false}], "escalate": true, "reason": "asked_human"}
+{"id": "f099", "lang": "pa", "turns": [{"said": "warden naal gal karva do please, room di chaabi gum ho gayi", "failed": false}], "escalate": true, "reason": "asked_human"}
+{"id": "f100", "lang": "pa", "turns": [{"said": "ਮੇਰਾ ਬੱਸ ਪਾਸ ਕਿੱਥੇ ਹੈ?", "failed": true}, {"said": "ਟਰਾਂਸਪੋਰਟ ਪਾਸ, ਜੋ ਮੈਂ ਪਿਛਲੇ ਮਹੀਨੇ ਅਪਲਾਈ ਕੀਤਾ ਸੀ।", "failed": true}], "escalate": true, "reason": "repeated_failures"}
