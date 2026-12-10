@@ -194,6 +194,10 @@ async def turn(session_id: str, body: TurnIn, request: Request) -> StreamingResp
             await pending_store.clear(session_id)
         reply = state["reply"]
         language = await _reply_language(redis, session_id, body.text)
+        if body.channel == "voice" and language == "hi":
+            # The voice is English-first and can't read Devanagari aloud (D-041 limits):
+            # spoken Hindi gets romanised Hinglish, which it can. Typed Hindi keeps the script.
+            language = "hinglish"
         if requested_language(body.text) and state["intent"].intent == "out_of_scope":
             # "Hindi mein bolo" on its own: acknowledge the switch instead of refusing.
             reply = Reply([SWITCHED[language]], {"kind": "message", "title": "Language",

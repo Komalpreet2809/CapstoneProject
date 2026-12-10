@@ -24,6 +24,8 @@ from voiceserve_common.budget import BudgetExceeded, BudgetGuard
         ("what's my attendance in computer networks?", "attendance", "computer networks"),
         ("Am I short in any course?", "attendance", None),
         ("How many classes can I miss in CSE 316?", "attendance", "CSE 316"),
+        ("How many classes can I leave in CSE 305?", "attendance", "CSE 305"),
+        ("how many lectures can I skip", "attendance", None),
         ("attendance for cse326", "attendance", "cse326"),
         ("meri hazri kitni hai", "attendance", None),
         ("Hello", "greeting", None),
@@ -48,6 +50,30 @@ async def test_rules(text: str, intent: str, course: str | None) -> None:
     assert result.intent == intent
     if intent == "attendance":
         assert result.course == course
+
+
+# Spoken questions about one course, in many wordings and with speech-to-text slips: all are
+# about that course's attendance. Questions with a day or time stay timetable questions.
+@pytest.mark.parametrize(
+    ("text", "intent"),
+    [
+        ("In CSC three two six, how many classes can I do?", "attendance"),
+        ("How many classes can I leave?", "attendance"),
+        ("how many lectures could I skip in c s e three zero five", "attendance"),
+        ("how many more classes can I afford to bunk", "attendance"),
+        ("In CSC three zero five?", "attendance"),
+        ("what about CSE 316", "attendance"),
+        ("CSE three one six classes", "attendance"),
+        ("c s e three two six", "attendance"),
+        ("How many classes do I have today?", "timetable"),
+        ("when is my CSE 326 class", "timetable"),
+        ("CSE 305 class tomorrow", "timetable"),
+        ("when is the CSE 316 exam", "exams"),
+        ("is the CSE 343 assignment due", "assignments"),
+    ],
+)
+async def test_rules_course_questions_in_any_wording(text: str, intent: str) -> None:
+    assert (await RulesClassifier().classify(text)).intent == intent
 
 
 async def test_rules_questions_go_to_the_rulebook() -> None:

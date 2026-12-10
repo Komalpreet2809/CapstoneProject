@@ -1,13 +1,16 @@
 """Deterministic course matching: what the student said -> one of their registered courses.
 
 Handles codes in any spacing or case ("cse 326", "CSE-326", "326"), titles and partial titles
-("computer networks", "networks"), and acronyms ("dbms", "os"). Never guesses between two
+("computer networks", "networks"), acronyms ("dbms", "os"), and codes as speech-to-text writes
+them ("c s e three zero five", "CSE three oh five"). Never guesses between two
 equally good matches; the reply asks instead.
 """
 
 import re
 from dataclasses import dataclass, field
 from typing import Any
+
+from voiceserve_language.numbers import replace_number_words
 
 _CODE = re.compile(r"^\s*([A-Za-z]{2,4})\s*-?\s*(\d{3})\s*$")
 _DIGITS = re.compile(r"^\s*(\d{3})\s*$")
@@ -25,6 +28,16 @@ def spoken_code(code: str) -> str:
     """'CSE326' -> 'CSE 326', which text-to-speech reads as letters then a number."""
     match = re.match(r"^([A-Z]+)(\d+)$", code)
     return f"{match.group(1)} {match.group(2)}" if match else code
+
+
+# Letters spoken one at a time: "c s e" / "C.S.E." -> "cse".
+_SPELLED = re.compile(r"\b[A-Za-z](?:[\s.]+[A-Za-z]\b){1,3}\.?")
+
+
+def from_speech(mention: str) -> str:
+    """'c s e three zero five' -> 'cse 305': spelled letters joined, number words as digits."""
+    text = replace_number_words(mention)
+    return _SPELLED.sub(lambda m: re.sub(r"[\s.]", "", m.group()), text)
 
 
 def _words(text: str) -> list[str]:
@@ -62,10 +75,16 @@ def match_course(mention: str | None, courses: list[dict[str, Any]]) -> CourseMa
     """`courses` are attendance rows with `course_code` and `course_title`."""
     if not mention or not mention.strip():
         return CourseMatch()
+    mention = from_speech(mention)
 
     if code := normalise_code(mention):
         exact = [c for c in courses if c["course_code"] == code]
-        return CourseMatch(course=exact[0]) if exact else CourseMatch()
+        if exact:
+            return CourseMatch(course=exact[0])
+        # Speech-to-text often slips a letter ("CSC 305" for CSE 305); the number still picks
+        # the course when exactly one of the student's courses has it.
+        same_number = [c for c in courses if c["course_code"][-3:] == code[-3:]]
+        return CourseMatch(course=same_number[0]) if len(same_number) == 1 else CourseMatch()
 
     if digits := _DIGITS.match(mention):
         found = [c for c in courses if c["course_code"].endswith(digits.group(1))]

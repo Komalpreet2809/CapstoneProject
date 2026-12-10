@@ -188,7 +188,7 @@ def _message(title: str, body: str, link: dict[str, str] | None = None) -> dict[
 
 def greeting(first_name: str) -> Reply:
     s = [
-        f"Hi {first_name}!",
+        f"Hi {first_name}! How can I help?",
         "Ask me about your attendance, fees, timetable, exams or assignments.",
     ]
     return Reply(s, _message("VoiceServe", " ".join(s)))

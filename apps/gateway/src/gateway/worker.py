@@ -61,6 +61,8 @@ class VoiceAgent(Agent):
 # Portal words a general speech model tends to miss. With the student's course titles they go to
 # Deepgram as key terms, which bias recognition toward them (D-040).
 PORTAL_TERMS = ["attendance", "Univra", "RMS", "timetable", "hostel", "fee", "exam"]
+# Safety words must never be misheard ("ragging" came out as "tagging"): they skip the score.
+SAFETY_TERMS = ["ragging", "harassment", "fire", "medical emergency", "ambulance"]
 
 
 def _speech(replay: bool, vad: Any, course_titles: list[str]) -> tuple[Any, Any]:
@@ -70,7 +72,7 @@ def _speech(replay: bool, vad: Any, course_titles: list[str]) -> tuple[Any, Any]
         deepgram.STT(
             model=settings.stt_model,
             language=settings.stt_language,
-            keyterm=[*PORTAL_TERMS, *course_titles],
+            keyterm=[*PORTAL_TERMS, *SAFETY_TERMS, *course_titles],
             api_key=settings.deepgram_api_key,
         ),
         deepgram.TTS(model=settings.tts_voice, api_key=settings.deepgram_api_key),
@@ -123,8 +125,13 @@ async def entrypoint(ctx: JobContext) -> None:
         # silence instead, so the final transcript comes at once rather than an interim guess.
         session.input.set_audio_enabled(False)
         transcript = await session.commit_user_turn(transcript_timeout=5.0)
-        # Nothing heard and nothing being answered: the widget says so rather than wait.
-        if not transcript.strip() and session.agent_state == "listening":
+        if not transcript.strip():
+            # A pause may already have ended the turn: then the answer is on its way and the
+            # tap found nothing new. Only say "didn't catch that" if nothing starts answering.
+            for _ in range(15):
+                if session.agent_state != "listening":
+                    return "committed"
+                await asyncio.sleep(0.1)
             return "empty"
         return "committed"
 
@@ -170,6 +177,9 @@ async def entrypoint(ctx: JobContext) -> None:
         tts=tts_provider,
         turn_handling=TurnHandlingOptions(
             turn_detection="vad",
+            # Students pause mid-question ("how many classes can I miss ... in CSE 305"); half a
+            # second split those into two turns. Tapping the mic still ends a turn at once.
+            endpointing={"min_delay": 1.2},
             interruption={"enabled": True, "min_duration": 0.3},
         ),
     )
@@ -192,9 +202,13 @@ async def entrypoint(ctx: JobContext) -> None:
 
     @session.on("agent_state_changed")
     def on_agent_state(event: AgentStateChangedEvent) -> None:
-        # Mic input is only taken while the student talks or could interrupt a reply.
+        nonlocal user_turn_open
+        # While a reply plays the mic is off: speakers echoing into it, or the room, cut
+        # replies short mid-sentence. The student's turn is over by now (a tap or a pause);
+        # tapping the mic interrupts (start_turn) and turns it back on.
         if event.new_state == "speaking":
-            session.input.set_audio_enabled(True)
+            user_turn_open = False
+            session.input.set_audio_enabled(False)
         elif event.old_state == "speaking" and not user_turn_open:
             session.input.set_audio_enabled(False)
 

@@ -255,7 +255,8 @@ RULES: list[tuple[str, Templates, dict[str, Callable[[str, str], str]]]] = [
     (r"I'm sorry this has been frustrating\.",
      {"hi": "मुझे खेद है कि आपको परेशानी हुई।", "hinglish": "Sorry, aapko pareshani hui."}, {}),
     # general
-    (r"Hi (?P<x>[\w ]+)!", {"hi": "नमस्ते {x}!", "hinglish": "Namaste {x}!"}, {}),
+    (r"Hi (?P<x>[\w ]+)! How can I help\?",
+     {"hi": "नमस्ते {x}! मैं कैसे मदद करूँ?", "hinglish": "Namaste {x}! Main kaise madad karoon?"}, {}),
     (r"Ask me about your attendance, fees, timetable, exams or assignments\.",
      {"hi": "मुझसे अपनी अटेंडेंस, फीस, टाइमटेबल, परीक्षा या असाइनमेंट के बारे में पूछें।",
       "hinglish": "Mujhse apni attendance, fees, timetable, exams ya assignments ke baare mein poochiye."}, {}),

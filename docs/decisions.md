@@ -415,3 +415,16 @@ counts reminders not yet seen in this browser session; opening the panel lists t
 urgent first, and tapping one asks the matching question through the normal turn path. No
 push notifications and nothing stored server-side. The ticket board and analytics are left for
 after M7 unless time allows.
+
+### D-046 — Demo-rehearsal fixes: speech in any wording, mic only on tap
+*2026-12-10 · Accepted*
+
+A live rehearsal on real speech showed the rules were tuned to typed text. Speech-to-text now
+runs Nova-3 `multi` (English and Hindi mixed; `en-IN` heard "meri fees kitni baaki hai" as
+English words), with the safety words as key terms. Every transcript is read as the portal
+writes it before classifying ("c s e three two six" -> "cse 326"); a course named with no day
+or time is about its attendance, whatever the verb; a misheard code prefix is matched by its
+number when only one course has it. Spoken Hindi replies are romanised Hinglish, since the
+English-first voice can't read Devanagari (D-041 limits); typed Hindi keeps the script.
+The panel no longer listens on open, the mic is off while a reply plays (echo and the room cut
+replies short), and barge-in is a tap. Turns end after 1.2 s of silence, not 0.5 s.

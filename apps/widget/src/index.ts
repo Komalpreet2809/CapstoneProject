@@ -160,7 +160,11 @@ function mount(): VoiceServeApi {
   }
 
   function card(data: unknown) {
-    log.append(renderCard(data as Card, (text) => void ask(text)));
+    const c = data as Card;
+    // A plain message card says exactly what the reply bubble already says; showing both
+    // reads as the assistant answering twice.
+    if (c.kind === "message" && !c.link) return;
+    log.append(renderCard(c, (text) => void ask(text)));
     scroll();
   }
 
@@ -382,8 +386,10 @@ function mount(): VoiceServeApi {
     if (!panel.hidden) return setOpen(false);
     setOpen(true);
     showReminders();
+    // Opening the panel never listens: a busy room would be heard as a question. Listening
+    // starts only from the mic inside the panel; the session is set up now so it starts fast.
     const s = await ensureSession();
-    if (s?.voice) await toggleTalk(); // voice first: tapping the mic starts listening
+    if (s?.voice) mic.focus();
     else input.focus();
   });
   mic.addEventListener("click", () => void toggleTalk());

@@ -18,6 +18,9 @@ test("voice: a spoken question gets a spoken answer and a card; tapping the mic 
   test.skip(!body.voice, "needs voice: REPLAY_MODE or provider keys in .env");
 
   const panel = page.getByRole("dialog", { name: "VoiceServe assistant" });
+  // Opening the panel doesn't listen; the mic inside it does.
+  await expect(panel.getByRole("status")).toHaveText(/Tap the mic/);
+  await panel.getByRole("button", { name: "Start speaking" }).click();
   await expect(panel.getByRole("status")).toHaveText(/Listening/, { timeout: 15_000 });
 
   // The student stops talking -> end of turn -> reply sentences (spoken) and the card.
@@ -46,6 +49,9 @@ test("voice: tapping again ends the turn, and it is answered", async ({ page }) 
   test.skip(body.voice?.mode !== "live", "needs live voice: provider keys in .env");
 
   const panel = page.getByRole("dialog", { name: "VoiceServe assistant" });
+  // Opening the panel doesn't listen; the mic inside it does.
+  await expect(panel.getByRole("status")).toHaveText(/Tap the mic/);
+  await panel.getByRole("button", { name: "Start speaking" }).click();
   await expect(panel.getByRole("status")).toHaveText(/Listening/, { timeout: 15_000 });
   // Tap "done" while the question is still playing, before the agent could hear a pause.
   await expect(panel.locator(".bubble.user").first()).toContainText(/attendance/i, {

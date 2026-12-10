@@ -19,6 +19,7 @@ from typing import Literal, Protocol
 import anthropic
 from pydantic import BaseModel, Field
 
+from orchestrator.courses import from_speech
 from orchestrator.dates import find_after, find_day
 from voiceserve_common.budget import BudgetExceeded, BudgetGuard
 from voiceserve_common.pricing import llm_cost
@@ -136,8 +137,8 @@ class Classifier(Protocol):
 
 _ATTENDANCE = re.compile(
     r"\b(attendance|attended|present|absent|haa?zi?ri|short(age)?|bunk|"
-    r"miss(ed)?\s+(any\s+)?(more\s+)?(class|classes|lecture|lectures)|"
-    r"(classes|lectures)\s+(can|should)\s+i\s+miss|percentage|75\s*%?)\b",
+    r"(miss(ed)?|skip|leave)\s+(any\s+)?(more\s+)?(class|classes|lecture|lectures)|"
+    r"(classes|lectures)\s+(can|should)\s+i\s+(miss|skip|leave|bunk)|percentage|75\s*%?)\b",
     re.IGNORECASE,
 )
 _GREETING = re.compile(
@@ -155,6 +156,18 @@ _ASK: tuple[tuple[re.Pattern[str], IntentName], ...] = (
 )
 # UMS features not built yet, with the name the reply uses (none left after M5).
 _FEATURES: tuple[tuple[re.Pattern[str], str], ...] = ()
+# Asking what a course allows: "how many classes can I miss / skip / afford / do in CSE 326".
+# "How many classes do I have today" has no can/could/should, so it stays a timetable question.
+_CAN_I = re.compile(
+    r"\bhow\s+many\s+(?:more\s+)?(?:classes|lectures)\b.{0,30}?\b(?:can|could|should|may)\s+i\b",
+    re.IGNORECASE,
+)
+# When a question is about time, a course in it is about its schedule, not its attendance.
+_TIMING = re.compile(
+    r"\b(when|what\s+time|timings?|schedule|time\s*table|today|tomorrow|tonight|kal|aaj|next|"
+    r"now|week|room|where)\b",
+    re.IGNORECASE,
+)
 _RULES_WORD = re.compile(r"\b(rule|rules|policy|policies|niyam)\b", re.IGNORECASE)
 _CODE = re.compile(r"\b[A-Za-z]{2,4}\s*-?\s*\d{3}\b")
 _COURSE_PHRASE = re.compile(
@@ -266,6 +279,9 @@ class RulesClassifier:
     name = "rules"
 
     async def classify(self, text: str) -> Intent:
+        # Speech-to-text writes codes and numbers as words ("c s e three two six"); read them
+        # as the portal writes them before any rule looks at the text.
+        text = from_speech(text)
         if _GREETING.search(text):
             return Intent(intent="greeting")
         if nav := _NAVIGATE.match(text):
@@ -281,11 +297,22 @@ class RulesClassifier:
         tracking, number = _TRACK.search(text), _NUMBER.search(text)
         if ((tracking or number) and _REQUEST_WORD.search(text)) or (tracking and number):
             return Intent(intent="request_status", number=request_number(text))
-        if _ATTENDANCE.search(text):
+        if _ATTENDANCE.search(text) or _CAN_I.search(text):
             rank = attendance_rank(text)
             if rank is not None and not _CODE.search(text):
                 return Intent(intent="attendance", rank=rank)
             return Intent(intent="attendance", course=_course_mention(text))
+        # A course named with no day or time, and not about its exams, assignments or fees:
+        # attendance is the only other thing the portal keeps per course. This covers any
+        # wording ("can I do", "what about CSC 305", a bare "In CSE 305?") without listing verbs.
+        code = _CODE.search(text)
+        if (
+            code
+            and not _TIMING.search(text)
+            and find_day(text) is None
+            and not any(p.search(text) for p, name in _ASK if name != "timetable")
+        ):
+            return Intent(intent="attendance", course=code.group(0))
         for pattern, feature in _FEATURES:  # requests/leave/policies win over "classes"
             if pattern.search(text):
                 return Intent(intent="unsupported", feature=feature)
